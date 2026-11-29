@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="exam">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IB MAI HL Past Papers</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lexend:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="katex.css">
+<style>
+/* VOICE: calm study tool, a revision booklet that knows where you are.
+   IDEA: two rooms. A front desk for choosing (Find), a quiet desk for working (Practise).
+   PICTURE: the question itself; on Find, three large start tiles.
+   COLOUR and TYPE: Ben's five site themes, unchanged; body font per theme, UI font per theme.
+   LAYOUT: Find scrolls as a page. Practise is one 56px bar, then stem | parts | markscheme. */
+:root,[data-theme=exam]{color-scheme:light;--bg:#eef0f3;--surface:#fff;--ink:#15181d;--muted:#525b67;--line:#d7dce3;--accent:#1d4f91;--on-accent:#fff;--accent-soft:#e4edf8;--ms-bg:#fbfaf4;--warn:#b42318;--img-bg:#fff;--body:"Source Serif 4",Georgia,serif;--ui:Inter,system-ui,sans-serif}
+[data-theme=night]{color-scheme:dark;--bg:#0e1115;--surface:#161a20;--ink:#e9ecf0;--muted:#a1aab5;--line:#2b323c;--accent:#f2b84b;--on-accent:#1b1300;--accent-soft:#2a2416;--ms-bg:#12161b;--warn:#ff8a7a;--img-bg:#f4f4f2;--body:Inter,system-ui,sans-serif;--ui:Inter,system-ui,sans-serif}
+[data-theme=mint]{color-scheme:light;--bg:#eaf4ef;--surface:#fff;--ink:#10241b;--muted:#46604f;--line:#cbe0d4;--accent:#0b7350;--on-accent:#fff;--accent-soft:#d8efe3;--ms-bg:#f5fbf8;--warn:#b42318;--img-bg:#fff;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--ui:var(--body)}
+[data-theme=blueprint]{color-scheme:dark;--bg:#0c2640;--surface:#11314f;--ink:#eaf2fb;--muted:#a9c1da;--line:#2a5079;--accent:#7fd1ff;--on-accent:#05223a;--accent-soft:#183f66;--ms-bg:#0f2c48;--warn:#ffb4a8;--img-bg:#f5f8fc;--body:"IBM Plex Sans",system-ui,sans-serif;--ui:var(--body)}
+[data-theme=sunrise]{color-scheme:light;--bg:#fff4e8;--surface:#fff;--ink:#2a1708;--muted:#6b5140;--line:#f0d8c0;--accent:#b83d0b;--on-accent:#fff;--accent-soft:#ffe4cf;--ms-bg:#fffaf4;--warn:#9f1d1d;--img-bg:#fff;--body:Lexend,system-ui,sans-serif;--ui:"Space Grotesk",system-ui,sans-serif}
+:root{--mono:"IBM Plex Mono",ui-monospace,monospace;--r:12px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--ui);overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--surface);cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ghost{background:transparent;border-color:transparent}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.code{color:var(--accent);font-weight:700}
+.view{position:absolute;inset:0;display:flex;flex-direction:column}
+.bar{flex:none;display:flex;align-items:center;gap:10px;height:56px;padding:0 clamp(10px,2vw,22px);background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{flex:none;font-weight:800;letter-spacing:-.02em;font-size:17px;white-space:nowrap}
+#bankInfo{min-width:0;flex:0 1 auto}
+.spacer{flex:1}
+.pop{position:absolute;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px -18px rgba(0,0,0,.45);padding:10px}
+.themes{display:grid;gap:6px;width:200px}
+.themes button{display:flex;gap:10px;align-items:center;text-align:left;font-weight:500}
+.themes button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:grid;place-items:center}
+.sw i{width:9px;height:9px;border-radius:50%}
+
+/* ---------- FIND ---------- */
+#find main{flex:1;overflow-y:auto;padding-bottom:110px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.035em;margin:30px 0 6px;text-wrap:balance}
+.hero p.lede{margin:0 0 20px;color:var(--muted);font-size:16px;max-width:70ch}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.tile h2{margin:0;font-size:19px;letter-spacing:-.02em}
+.tile .sub{margin:-8px 0 0;color:var(--muted);font-size:13.5px}
+.tile .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);font-weight:600}
+.tile select{width:100%;padding:0 8px}
+.tile .go{margin-top:auto}
+.topics{display:grid;gap:6px}
+.topics button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;font-weight:500;padding:0 12px}
+.topics b{color:var(--accent);font-family:var(--mono)}
+.topics span.n{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
+.topics button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.mylist{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px}
+.mylist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+.mylist li span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px}
+.twobtn{display:flex;gap:8px;flex-wrap:wrap}
+.twobtn .primary{flex:1}
+.browse-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:34px 0 12px}
+.browse-head h2{margin:0 auto 0 0;font-size:22px;letter-spacing:-.02em}
+.filters{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:12px}
+#codesBtn{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.count{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%}
+.chips:empty{display:none}
+.chip{min-height:32px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--accent-soft);border-color:transparent}
+#codePanel{width:min(440px,calc(100vw - 24px));top:52px;left:0}
+#codeSearch{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+#codeList{max-height:min(46vh,420px);overflow:auto;margin:8px 0}
+#codeList fieldset{border:0;margin:0;padding:6px 0;border-top:1px solid var(--line)}
+#codeList legend{padding:0}
+#codeList label{display:flex;gap:10px;align-items:center;min-height:40px;padding:0 4px;font-size:14px;cursor:pointer}
+#codeList label.topicall{font-weight:700}
+#codeList .n{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.group-h{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:13px;font-weight:700;color:var(--muted);text-transform:none}
+.group-h:first-child{margin-top:0}
+.group-h hr{flex:1;border:0;border-top:1px solid var(--line)}
+.group-h button{min-height:32px;font-size:12.5px;padding:0 10px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.card:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.card:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.card input{margin-top:2px}
+.card .t{font-weight:700;font-size:15px;line-height:1.3}
+.card .d{font-size:12.5px}
+.card .s{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.card .c{font-size:12px;color:var(--muted)}
+.tray{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);max-width:calc(100vw - 24px)}
+.tray strong{white-space:nowrap}
+.note{font-size:12.5px;color:var(--muted);margin:24px 0 0}
+
+/* ---------- PRACTISE ---------- */
+#practise .bar{gap:8px}
+#back{white-space:nowrap}
+.setname{display:flex;flex-direction:column;line-height:1.2;max-width:240px;flex:none}
+.setname b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.setname span{font-size:12px;color:var(--muted);font-family:var(--mono)}
+#stops{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px;scroll-behavior:smooth}
+.stop{flex:0 0 38px;min-height:38px;padding:0;border-radius:9px;font:600 13px var(--mono);border-style:dashed;color:var(--muted)}
+.stop.seen{border-style:solid;background:var(--accent-soft);color:var(--ink)}
+.stop[aria-current=step]{border:2px solid var(--accent);background:var(--accent);color:var(--on-accent)}
+#tip{position:absolute;z-index:50;width:300px;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);display:grid;gap:1px;font-size:12.5px}
+#tip .code{font-size:12px}
+#tip .s{font-family:var(--mono);font-size:11px;color:var(--muted)}
+#tip .t{font-weight:600;font-size:13.5px}
+.menu{display:grid;gap:6px;width:220px}
+.menu button{text-align:left;font-weight:500}
+#work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);transition:grid-template-columns .25s ease}
+#work.revealed{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#stem,#partsCol{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#stem{border-right:1px solid var(--line);padding:clamp(16px,2.6vw,36px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px}
+.meta .src{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.tag.top{background:var(--accent);color:var(--on-accent)}
+.qinfo{display:inline-block;vertical-align:.12em;margin-left:.3em}
+.qinfo-btn{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;display:inline-grid;place-items:center;color:var(--muted);background:transparent;border:1px solid var(--line)}
+.qinfo-btn:hover,.qinfo.open .qinfo-btn,.qinfo-btn:focus-visible{color:var(--accent);border-color:var(--accent)}
+.qinfo-btn svg{width:17px;height:17px}
+.qinfo-tip{display:none;position:absolute;z-index:40;top:calc(100% + 8px);left:0;width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35);font:400 13px/1.45 var(--ui);letter-spacing:0}
+.qinfo:hover .qinfo-tip,.qinfo:focus-within .qinfo-tip,.qinfo.open .qinfo-tip{display:flex;flex-wrap:wrap;gap:6px 8px}
+.qinfo-tip .src{width:100%;font-family:var(--mono);font-size:12px;color:var(--muted)}
+#stem{position:relative}
+#qTitle{position:relative;margin:0 0 14px;font:700 clamp(24px,2.8vw,34px)/1.1 var(--ui);letter-spacing:-.035em;text-wrap:balance}
+#stemBody,#parts{font:400 clamp(16px,1.45vw,18px)/1.55 var(--body)}
+#stemBody p{margin:0 0 .8em}
+.actions{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px clamp(10px,1.6vw,18px);background:var(--surface);border-bottom:1px solid var(--line)}
+.timer{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:0 2px 0 10px;min-height:44px}
+#clock{font:700 15px var(--mono);min-width:52px}
+#clock.over{color:var(--warn)}
+#target{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.timer button{min-height:36px;padding:0 10px;border:0;background:var(--accent-soft);font-size:13px}
+.timer button.icon{background:transparent;width:36px;padding:0}
+.check{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;white-space:nowrap}
+.check:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.aligned{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);transition:grid-template-columns .25s ease}
+.revealed .aligned{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.colhead{font:700 12px var(--ui);letter-spacing:.04em;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--line)}
+.colhead div{padding:9px clamp(10px,1.6vw,18px)}
+.colhead .scheme{padding-block:9px}
+.part-row,.lead{border-bottom:1px solid var(--line)}
+.lead{padding:12px clamp(10px,1.6vw,18px)}
+.revealed .lead{width:50%;border-right:1px solid var(--line)}
+.prompt{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:6px;padding:13px clamp(10px,1.6vw,18px)}
+/* With the markscheme open, a part's question stays in view while its markscheme scrolls */
+.revealed .part-row .prompt{position:sticky;top:var(--stick,52px);align-self:start;z-index:2;background:var(--surface)}
+.plabel,.pmarks,.mark-code{white-space:nowrap;font:600 13px/1.6 var(--mono);padding-top:.15em}
+.plabel,.mark-code{color:var(--accent)}
+.pmarks{color:var(--muted)}
+.cell p{margin:0 0 .6em}.cell p:last-child{margin:0}
+.scheme{min-width:0;overflow:hidden;visibility:hidden;background:var(--ms-bg)}
+.revealed .scheme{visibility:visible;border-left:1px solid var(--line)}
+.scheme-inner{padding:10px clamp(10px,1.6vw,18px);font-size:.94em}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 0}
+.steps li+li{border-top:1px dashed var(--line)}
+.xfig{margin-top:1.4em;padding-top:.9em;border-top:1px solid var(--line)}
+.xfig-for{font:700 12.5px/1.4 var(--ui);color:var(--muted);margin:0 0 .3em!important;letter-spacing:.01em}
+.xfig.on .xfig-for{color:var(--accent)}
+.infig{display:none}
+.check .cicon{display:none;width:16px;height:16px}
+.check:has(input:checked) .cicon path{fill:currentColor}
+#msFull{position:fixed;inset:0;z-index:60;background:var(--surface);display:flex;flex-direction:column}
+#msFull[hidden]{display:none}
+.ms-bar{flex:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ms-title{flex:1;min-width:0;font:700 15px/1.3 var(--ui)}
+.ms-body{flex:1;overflow-y:auto;overscroll-behavior:contain;background:var(--ms-bg);font:400 16px/1.55 var(--body)}
+.ms-part{border-bottom:1px solid var(--line)}
+.ms-head{display:flex;justify-content:space-between;padding:10px 14px 0}
+.steps li.sh{display:block;font:700 12.5px/1.6 var(--ui);letter-spacing:.02em;padding-top:9px}
+.steps li.sn{display:block;font-size:.95em;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;margin:4px 0}
+.steps li.sn::before{content:"Note: ";font-weight:700}
+.steps li.sn,.steps li.sn+li,.steps li+li.sn{border-top:1px solid var(--line)}
+p.nts{text-align:right;font:600 12.5px var(--ui);margin-bottom:0}
+.scheme-note{margin-top:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.pnav{display:flex;justify-content:space-between;gap:8px;padding:14px}
+figure{margin:12px 0}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto;padding:4px;background:var(--img-bg);border-radius:6px}
+figcaption{color:var(--muted);font-size:.85em;text-align:center;margin-top:4px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;margin-inline:auto;font-size:.94em}
+th,td{padding:.25em .55em;border:1px solid var(--line);text-align:center}
+th{background:var(--accent-soft)}
+.katex{color:var(--ink)}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.cell,.steps li div{min-width:0;overflow-x:auto}
+#done{position:absolute;inset:56px 0 0;z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);display:grid;place-items:center;padding:20px}
+#done .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:460px;display:grid;gap:12px;text-align:center}
+#done h2{margin:0;font-size:24px;letter-spacing:-.02em}
+dialog{width:min(520px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+#qrDlg{width:min(560px,calc(100vw - 24px))}
+.qrbox{display:grid;gap:12px;justify-items:center;text-align:center;padding:6px 4px}
+.qrbox h2{margin:0;font-size:20px}
+.qrbox p{margin:0;font-size:14px}
+#qrCode{width:min(420px,70vmin);aspect-ratio:1;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line)}
+#qrCode svg{width:100%;height:100%;display:block}#qrCode[hidden]{display:none}
+.qrwarn{color:var(--warn)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font:13px var(--mono)}
+#toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--surface);padding:9px 14px;border-radius:10px;font-size:14px}
+@media(max-width:900px){#back .long{display:none}}
+@media(max-width:980px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tile.mine{grid-column:1/-1}.setname{max-width:150px}}
+@media(max-width:700px){.tiles{grid-template-columns:minmax(0,1fr)}#back .long{display:none}.setname{display:none}}
+@media(max-width:599px){
+  #work,#work.revealed{display:block;overflow:auto}
+  #stem,#partsCol{overflow:visible;border:0}#stem{border-bottom:1px solid var(--line)}
+  .aligned,.revealed .aligned{display:block}.scheme,.colhead .scheme{display:none}
+  .revealed .part-row .scheme{display:none}
+  #work.revealed{grid-template-columns:none}
+  .xfig{display:none}.infig{display:block}
+  #qrBtn{display:none}
+  #partsCol .actions{flex-wrap:nowrap;gap:4px;padding:6px}
+  #partsCol .actions .spacer{display:none}#target{display:none}
+  #partsCol .actions button{min-height:36px;padding:0 7px;font-size:13px;white-space:nowrap}
+  #partsCol .actions .timer{gap:3px;padding:0 2px 0 7px}
+  #partsCol .actions label.check{font-size:13px;white-space:nowrap;gap:5px;padding:0 8px}
+  #partsCol .actions > *{flex:none}
+  #partsCol .actions .ctext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #partsCol .actions .cicon{display:block;color:var(--accent)}
+  #reveal{margin-left:auto}
+  .revealed .lead{width:auto;border:0}.tray{left:12px;right:12px;transform:none}
+}
+@media(prefers-reduced-motion:reduce){#work,.aligned{transition:none}#stops{scroll-behavior:auto}}
+@media print{.qinfo-btn{display:none}.qinfo-tip{display:flex!important;position:static;box-shadow:none;border:0;padding:0;margin-top:6px}body{overflow:visible}.view{position:static}.bar,.actions,.pnav,#find,.colhead{display:none!important}#work,#work.revealed{display:block}#stem,#partsCol{overflow:visible}.aligned{display:block}}
+</style>
+</head>
+<body>
+
+<!-- ======================= FIND ======================= -->
+<section id="find" class="view" aria-label="Find questions">
+  <div class="bar">
+    <a href="../index.html" style="flex:none;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none">← Home</a>
+    <span class="brand">IB MAI HL Past Papers</span>
+    <span class="muted" id="bankInfo" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
+    <span class="spacer"></span>
+    <button id="resume" hidden></button>
+    <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
+  </div>
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <h1>What do you want to practise?</h1>
+        <p class="lede">Start a full paper, pick a topic, or tick exactly the questions you want below. Every question has a worked markscheme.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile">
+          <h2>A full paper</h2>
+          <p class="sub">Work through a paper in exam order.</p>
+          <div class="row">
+            <label class="f">Session<select id="pSession"></select></label>
+            <label class="f">Time zone<select id="pZone"></select></label>
+            <label class="f">Paper<select id="pPaper"></select></label>
+          </div>
+          <ul class="mylist" id="pList" aria-label="Questions in this paper"></ul>
+          <button class="primary go" id="pStart"></button>
+        </div>
+        <div class="tile">
+          <h2>A topic</h2>
+          <p class="sub">Shows every question in that topic below. Narrow it or start straight away.</p>
+          <div class="topics" id="topics"></div>
+        </div>
+        <div class="tile mine">
+          <h2>My set</h2>
+          <p class="sub" id="mySub"></p>
+          <div id="myBody"></div>
+        </div>
+      </div>
+
+      <div class="browse-head" id="browse">
+        <h2>Browse questions</h2>
+      </div>
+      <div class="filters" id="filters">
+        <div style="position:relative">
+          <button id="codesBtn" aria-haspopup="true" aria-expanded="false" aria-controls="codePanel">All syllabus codes</button>
+          <div id="codePanel" class="pop" hidden>
+            <input id="codeSearch" type="search" placeholder="Search codes, e.g. 4.17 or Poisson" aria-label="Search syllabus codes">
+            <div id="codeList"></div>
+            <div class="twobtn"><button id="codeClear">Clear</button><button class="primary" id="codeDone">Done</button></div>
+          </div>
+        </div>
+        <select id="fSession" aria-label="Session"></select>
+        <select id="fPaper" aria-label="Paper"><option value="">All papers</option><option value="1">Paper 1</option><option value="2">Paper 2</option><option value="3">Paper 3</option></select>
+        <button class="ghost" id="fClear">Clear filters</button>
+        <span class="count" id="count" role="status"></span>
+        <span class="spacer"></span>
+        <button id="startMatches" class="primary"></button>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="grid" id="cards"></div>
+      <p class="note">Ticks are saved in this browser.</p>
+    </div>
+  </main>
+  <div class="tray" id="tray" hidden>
+    <strong id="trayText"></strong><span class="muted" id="trayMeta" style="font-size:13px"></span>
+    <button id="trayClear">Clear</button>
+    <button class="primary" id="trayStart">Start my set</button>
+  </div>
+</section>
+
+<!-- ======================= PRACTISE ======================= -->
+<section id="practise" class="view" aria-label="Practise" hidden>
+  <div class="bar">
+    <button id="back" title="Back to Find questions">←<span class="long">&nbsp;Change questions</span></button>
+    <div class="setname"><b id="setName"></b><span id="setPos"></span></div>
+    <nav id="stops" aria-label="Questions in this set"></nav>
+    <button id="prevQ" aria-label="Previous question" style="width:44px;padding:0">←</button>
+    <button id="nextQ" aria-label="Next question" style="width:44px;padding:0">→</button>
+    <button id="qrBtn" aria-haspopup="dialog" aria-label="Open this set on your phone" title="Open this set on your phone" style="width:44px;padding:0"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M2 2h7v7H2zm1.6 1.6v3.8h3.8V3.6zM11 2h7v7h-7zm1.6 1.6v3.8h3.8V3.6zM2 11h7v7H2zm1.6 1.6v3.8h3.8v-3.8zM4.6 4.6h1.8v1.8H4.6zm8 0h1.8v1.8h-1.8zm-8 8h1.8v1.8H4.6zM11 11h2v2h-2zm2 2h2v2h-2zm2-2h3v2h-3zm-4 4h2v3h-2zm4 0h3v3h-2v-1h-1z"/></svg></button>
+    <button id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-label="More options" style="width:44px;padding:0">⋯</button>
+  </div>
+  <div id="tip" hidden></div>
+  <div class="pop menu" id="menu" hidden>
+    <button data-act="theme">Theme…</button>
+    <button data-act="print">Print this question</button>
+    <button data-act="link">Copy set link</button>
+    <button data-act="keys">Keyboard: ← → move, M markscheme</button>
+  </div>
+  <article id="work" aria-label="Current question">
+    <section id="stem" tabindex="0" aria-labelledby="qTitle">
+      <h2 id="qTitle"></h2>
+      <div id="stemBody"></div>
+      <div id="stemPad" aria-hidden="true"></div>
+    </section>
+    <section id="partsCol" tabindex="0" aria-label="Parts and markscheme">
+      <div class="actions">
+        <div class="timer"><span id="clock">0:00</span><span id="target"></span><button id="tick">Start</button><button id="reset" class="icon" aria-label="Reset timer">↺</button></div>
+        <label class="check" title="Add to custom set"><input type="checkbox" id="inSet"> <span class="ctext">Add to custom set</span><svg class="cicon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></label>
+        <span class="spacer"></span>
+        <button class="primary" id="reveal" aria-pressed="false">Show markscheme</button>
+      </div>
+      <div class="aligned colhead"><div id="partCount"></div><div class="scheme">Markscheme</div></div>
+      <div id="parts"></div>
+      <div class="pnav"><button id="prevB">← Previous</button><button class="primary" id="nextB">Next question →</button></div>
+    </section>
+    <section id="msFull" role="dialog" aria-modal="true" aria-label="Markscheme" hidden>
+      <div class="ms-bar"><span class="ms-title"></span><button class="primary" id="msClose">Hide markscheme</button></div>
+      <div class="ms-body"></div>
+    </section>
+  </article>
+  <div id="done" hidden><div class="box"><h2>Set complete</h2><p class="muted" id="doneText"></p><button class="primary" id="doneFind">Choose more questions</button><button id="doneStay">Stay on this question</button></div></div>
+</section>
+
+<div class="pop themes" id="themes" hidden></div>
+<dialog id="qrDlg" aria-labelledby="qrTitle"><form method="dialog" class="qrbox">
+  <h2 id="qrTitle">Open this set on your phone</h2>
+  <p class="muted" id="qrSub"></p>
+  <div id="qrCode"></div>
+  <p class="qrwarn" id="qrLocal" hidden>This page is running on this computer (localhost), so the code will only open once the site is published.</p>
+  <button class="primary" value="close">Done</button>
+</form></dialog>
+<dialog id="share"><form method="dialog" style="display:grid;gap:10px"><h2 style="margin:0;font-size:18px">Set link</h2><p class="muted" style="margin:0;font-size:13.5px">On your published site this link opens straight into this set. Copy it from the box.</p><input id="shareUrl" readonly aria-label="Set link"><button class="primary">Done</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="gate" aria-labelledby="gateTitle"><form id="gateForm" style="display:grid;gap:12px;padding:6px 4px">
+  <h2 id="gateTitle" style="margin:0;font-size:20px">IB MAI HL Past Papers</h2>
+  <label for="gatePw" class="muted" style="font-size:14px">Enter the password to open the questions.</label>
+  <input id="gatePw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+  <p id="gateErr" role="alert" style="margin:0;color:var(--warn);font-size:13.5px" hidden></p>
+  <button class="primary" id="gateGo">Open</button>
+  <a href="../index.html" style="font-size:13.5px;color:var(--accent);text-align:center">Back to the course site</a>
+</form></dialog>
+<script>
+const vault = (() => {
+  const cache = new Map();
+  const casing = v => { const l = v.toLowerCase(); return v === l || v === v.toUpperCase() || v === l.charAt(0).toUpperCase() + l.slice(1); };
+  let key, open;
+  const unlocked = new Promise(r => open = r);
+  async function derive(pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('ib-mai-hl-past-papers'), iterations: 310000},
+      base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  }
+  async function bytes(path) {
+    const r = await fetch(path + '.enc');
+    if (!r.ok) throw new Error(path + ' ' + r.status);
+    const b = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
+  }
+  const json = async path => JSON.parse(new TextDecoder().decode(await bytes(path)));
+  const url = path => {
+    if (!cache.has(path)) cache.set(path, bytes(path).then(b => URL.createObjectURL(new Blob([b], {type: 'image/png'}))));
+    return cache.get(path);
+  };
+  // swaps each figure of one question for its decrypted picture
+  function hydrate(o) {
+    const jobs = [];
+    const walk = x => {
+      if (!x || typeof x !== 'object') return;
+      if (x.type === 'figure' && String(x.src).startsWith('img/')) jobs.push(url(x.src).then(u => { x.src = u; }));
+      Object.values(x).forEach(walk);
+    };
+    walk(o);
+    return Promise.all(jobs);
+  }
+  const dlg = document.getElementById('gate'), pw = document.getElementById('gatePw'), err = document.getElementById('gateErr'), go = document.getElementById('gateGo');
+  const say = m => { err.textContent = m; err.hidden = !m; };
+  async function attempt(value) {
+    if (!value || !casing(value)) return false;
+    key = await derive(value);
+    try { await bytes('data/manifest.json'); }
+    catch (e) { if (e.name === 'OperationError') return false; throw e; }
+    try { sessionStorage.setItem('mai-pp:pw', value); } catch (e) {}
+    open();
+    dlg.dataset.open = '1'; dlg.close();
+    return true;
+  }
+  dlg.addEventListener('cancel', e => e.preventDefault());
+  dlg.addEventListener('close', () => { if (!dlg.dataset.open) dlg.showModal(); });
+  document.getElementById('gateForm').addEventListener('submit', async e => {
+    e.preventDefault(); say(''); go.disabled = true;
+    try { if (!await attempt(pw.value.trim())) { say('That password is not right.'); pw.select(); } }
+    catch (x) { say('The questions could not load. Check your connection and try again.'); }
+    go.disabled = false;
+  });
+  let kept = null;
+  try { kept = sessionStorage.getItem('mai-pp:pw'); } catch (e) {}
+  dlg.showModal();
+  if (kept) attempt(kept).catch(() => {});
+  return {unlocked, json, hydrate};
+})();
+</script>
+<script src="katex.js"></script>
+<script src="auto-render.js"></script>
+<script src="qr.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, f) { try { const v = JSON.parse(localStorage.getItem('mai-pp:' + k)); return v ?? f; } catch (e) { return f; } },
+  set(k, v) { try { localStorage.setItem('mai-pp:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const THEMES = {exam:['Exam Paper','#eef0f3','#1d4f91'],night:['Night Study','#0e1115','#f2b84b'],mint:['Mint','#eaf4ef','#0b7350'],blueprint:['Blueprint','#0c2640','#7fd1ff'],sunrise:['Sunrise','#fff4e8','#b83d0b']};
+const TOPICS = {1:'Number and algebra',2:'Functions',3:'Geometry and trigonometry',4:'Statistics and probability',5:'Calculus'};
+const S = {
+  Q: [], SY: {}, byId: new Map(), full: new Map(), files: {}, loaded: new Set(), saved: new Set(store.get('saved', [])),
+  f: {codes: new Set(), session: '', paper: ''}, topic: null,
+  set: store.get('set', null), idx: 0, seen: new Set(), revealed: false,
+  timer: {el: 0, t0: null}, theme: store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'exam')
+};
+
+/* ---------- helpers ---------- */
+const num = c => { const [a, b] = c.split(' ')[1].split('.').map(Number); return a * 100 + b; };
+const topicOf = c => Math.floor(num(c) / 100);
+const top = q => q.topCode || q.codes.reduce((a, b) => (b.startsWith('AHL') * 1000 + num(b)) > (a.startsWith('AHL') * 1000 + num(a)) ? b : a);
+const short = s => s.replace('November', 'Nov');
+const src = q => [short(q.session), q.zone, 'Paper ' + q.paper, 'Q' + q.number].filter(Boolean).join(' · ');
+const toast = m => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); };
+function math(el) {
+  if (!window.renderMathInElement) return;
+  const D = '', w1 = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (w1.nextNode()) { const n = w1.currentNode; if (n.data.includes('\\$')) n.data = n.data.replaceAll('\\$', D); }
+  renderMathInElement(el, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false,
+    preProcess: t => t.replaceAll(D, '\\$').replaceAll('\\,^', '\\,{}^')});
+  const w2 = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (w2.nextNode()) { const n = w2.currentNode; if (n.data.includes(D)) n.data = n.data.replaceAll(D, '$'); }
+}
+/* Rich question HTML comes only from the owner's own question bank (text, tables, $TeX$). */
+function block(b) {
+  if (b.type === 'figure') return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy"${b.w ? ` style="width:${(b.w / 11).toFixed(2)}em"` : ''}><figcaption>${b.caption || ''}</figcaption></figure>`;
+  if (b.type === 'table') return `<div class="table-wrap">${b.html}</div>`;
+  if (b.type === 'math') return `<div class="math-block">${b.html}</div>`;
+  return `<p${b.class ? ` class="${esc(b.class)}"` : ''}>${b.html}</p>`;
+}
+function step(s) {
+  if (s.heading) return `<li class="sh">${s.html}</li>`;
+  if (s.note) return `<li class="sn">${s.html}</li>`;
+  const extra = (s.figure ? block(s.figure) : '') + (s.table ? block(s.table) : '');
+  return `<li><div>${s.html}${extra}</div><strong class="mark-code">${esc(s.mark)}</strong></li>`;
+}
+function popover(pop, btn, place) {
+  const open = pop.hidden;
+  closePops();
+  if (!open) return;
+  pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
+  if (place) { const r = btn.getBoundingClientRect(); pop.style.top = (r.bottom + 6) + 'px'; pop.style.left = Math.max(10, Math.min(r.right - pop.offsetWidth, innerWidth - pop.offsetWidth - 10)) + 'px'; }
+  pop._btn = btn;
+}
+function closePops() { for (const p of document.querySelectorAll('.pop')) { if (!p.hidden && p._btn) p._btn.setAttribute('aria-expanded', 'false'); p.hidden = true; } }
+
+/* ---------- theme ---------- */
+function applyTheme(k) { S.theme = k; document.documentElement.dataset.theme = k; store.set('theme', k); renderThemes(); }
+function renderThemes() {
+  $('themes').innerHTML = Object.entries(THEMES).map(([k, [n, bg, ac]]) =>
+    `<button data-k="${k}" aria-pressed="${k === S.theme}"><span class="sw" style="background:${bg}"><i style="background:${ac}"></i></span>${n}</button>`).join('');
+}
+
+/* ---------- FIND ---------- */
+function matches() {
+  const {codes, session, paper} = S.f;
+  return S.Q.filter(q => (!session || q.session === session) && (!paper || String(q.paper) === paper) && (!codes.size || q.codes.some(c => codes.has(c))));
+}
+function sessions() { return [...new Set(S.Q.map(q => q.session))]; }
+function paperQs(s, z, p) { return S.Q.filter(q => q.session === s && (q.zone || '') === z && String(q.paper) === p).sort((a, b) => a.number - b.number); }
+function renderPaperTile() {
+  const s = $('pSession').value, zones = [...new Set(S.Q.filter(q => q.session === s).map(q => q.zone || ''))];
+  const avail = [1, 2, 3].filter(n => S.Q.some(q => q.session === s && q.paper === n)).map(String);
+  if (avail.length && !avail.includes($('pPaper').value)) $('pPaper').value = avail[0];
+  const zSel = $('pZone'), keepZ = zSel.value;
+  zSel.innerHTML = zones.map(z => `<option value="${esc(z)}">${z ? esc(z) : 'Single paper'}</option>`).join('');
+  zSel.value = zones.includes(keepZ) ? keepZ : zones[0]; zSel.disabled = zones.length < 2;
+  const qs = paperQs(s, zSel.value, $('pPaper').value), mk = qs.reduce((a, q) => a + q.marks, 0);
+  $('pStart').textContent = qs.length ? `Start · ${qs.length} questions · ${mk} marks` : 'No questions for this paper';
+  $('pStart').disabled = !qs.length;
+  $('pList').innerHTML = qs.slice(0, 5).map(q => `<li><span>Q${q.number} · ${esc(q.title)}</span><span class="muted mono" style="font-size:12px">${q.marks}</span></li>`).join('') + (qs.length > 5 ? `<li class="muted"><span>and ${qs.length - 5} more</span></li>` : '');
+}
+function renderTopics() {
+  $('topics').innerHTML = Object.entries(TOPICS).map(([t, n]) => {
+    const c = S.Q.filter(q => q.codes.some(x => topicOf(x) == t)).length;
+    return `<button data-t="${t}" aria-pressed="${S.topic == t}"><b>${t}</b><span>${n}</span><span class="n">${c} Qs</span></button>`;
+  }).join('');
+}
+function renderMine() {
+  const ids = [...S.saved].filter(id => S.byId.has(id)), qs = ids.map(id => S.byId.get(id));
+  $('mySub').textContent = qs.length ? `${qs.length} question${qs.length > 1 ? 's' : ''} ticked · ${qs.reduce((a, q) => a + q.marks, 0)} marks` : 'Tick questions in the list below to build your own set.';
+  $('myBody').innerHTML = qs.length
+    ? `<ul class="mylist">${qs.slice(0, 4).map(q => `<li><span>${esc(q.title)}</span><span class="muted mono" style="font-size:12px">${esc(top(q))}</span></li>`).join('')}${qs.length > 4 ? `<li class="muted"><span>and ${qs.length - 4} more</span></li>` : ''}</ul>
+       <div class="twobtn"><button id="myClear">Clear</button><button class="primary" id="myStart">Start my set</button></div>`
+    : `<div class="empty">Nothing ticked yet. Your ticks are kept on this device, so you can come back later.</div>`;
+  const tray = $('tray');
+  tray.hidden = !qs.length;
+  $('trayText').textContent = `${qs.length} in my set`;
+  $('trayMeta').textContent = `${qs.reduce((a, q) => a + q.marks, 0)} marks · about ${qs.reduce((a, q) => a + q.marks, 0)} min`;
+}
+function renderCodeList() {
+  const term = $('codeSearch').value.trim().toLowerCase();
+  const codes = Object.keys(S.SY).sort((a, b) => num(a) - num(b));
+  const html = Object.entries(TOPICS).map(([t, name]) => {
+    const list = codes.filter(c => topicOf(c) == t && (!term || (c + ' ' + S.SY[c]).toLowerCase().includes(term)));
+    if (!list.length) return '';
+    const all = list.every(c => S.f.codes.has(c));
+    return `<fieldset><legend class="muted" style="font-size:12px;font-weight:700;padding:4px 4px 0">Topic ${t} · ${name}</legend>
+      <label class="topicall"><input type="checkbox" data-topic="${t}" ${all ? 'checked' : ''}> All of topic ${t}</label>
+      ${list.map(c => `<label><input type="checkbox" value="${esc(c)}" ${S.f.codes.has(c) ? 'checked' : ''}><span><b class="code">${esc(c)}</b> · ${esc(S.SY[c])}</span><span class="n">${S.Q.filter(q => q.codes.includes(c)).length}</span></label>`).join('')}</fieldset>`;
+  }).join('');
+  $('codeList').innerHTML = html || '<p class="muted" style="padding:8px">No codes match.</p>';
+}
+function renderFilters() {
+  const n = S.f.codes.size;
+  $('codesBtn').textContent = n ? `${n} syllabus code${n > 1 ? 's' : ''}` : 'All syllabus codes';
+  const chips = [], used = new Set();
+  for (const t of Object.keys(TOPICS)) {
+    const all = Object.keys(S.SY).filter(c => topicOf(c) == t);
+    if (all.length && all.every(c => S.f.codes.has(c))) { all.forEach(c => used.add(c)); chips.push(`<button class="chip" data-topicchip="${t}" aria-label="Remove topic ${t}">Topic ${t} · ${esc(TOPICS[t])} ×</button>`); }
+  }
+  [...S.f.codes].filter(c => !used.has(c)).sort((a, b) => num(a) - num(b)).forEach(c => chips.push(`<button class="chip" data-code="${esc(c)}" aria-label="Remove ${esc(c)}">${esc(c)} · ${esc(S.SY[c])} ×</button>`));
+  $('chips').innerHTML = chips.join('');
+  $('fSession').value = S.f.session; $('fPaper').value = S.f.paper;
+}
+function renderCards() {
+  const m = matches();
+  $('count').textContent = `${m.length} of ${S.Q.length} questions`;
+  $('startMatches').textContent = `Practise these ${m.length}`;
+  $('startMatches').disabled = !m.length;
+  let html = '', last = '';
+  for (const q of m) {
+    const g = `${q.session}${q.zone ? ' · ' + q.zone : ''} · Paper ${q.paper}`;
+    if (g !== last) { html += `<div class="group-h"><span>${esc(g)}</span><hr><button data-tickgroup="${esc(g)}">Tick all</button></div>`; last = g; }
+    const t = top(q);
+    html += `<label class="card"><input type="checkbox" value="${esc(q.id)}" ${S.saved.has(q.id) ? 'checked' : ''}>
+      <span style="display:grid;gap:2px"><span class="d"><b class="code">${esc(t)}</b> · ${esc(S.SY[t])}</span>
+      <span class="t">${esc(q.title)}</span><span class="s">${esc(src(q))} · ${q.marks} marks</span>
+      <span class="c">${q.codes.length > 1 ? 'Also: ' + esc(q.codes.filter(c => c !== t).join(', ')) : ''}</span></span></label>`;
+  }
+  $('cards').innerHTML = html || '<div class="empty" style="grid-column:1/-1">No questions match these filters. Try clearing one.</div>';
+}
+function renderFind() {
+  $('bankInfo').textContent = `${S.Q.length} questions · ${sessions().map(short).join(', ')}`;
+  const r = $('resume');
+  if (S.set && S.set.ids.length) { r.hidden = false; r.textContent = `Resume: ${S.set.name} (${S.set.idx + 1}/${S.set.ids.length})`; } else r.hidden = true;
+  renderTopics(); renderMine(); renderFilters(); renderCards(); renderPaperTile();
+}
+function refreshFind() { renderTopics(); renderFilters(); renderCards(); }
+
+/* ---------- PRACTISE ---------- */
+/* Set links are packed so the QR code stays easy to scan: m26z1p1.1-16_m25z2p2.3.5 */
+function packIds(ids) {
+  const groups = [];
+  for (const id of ids) {
+    const m = /^([mn]\d\d)-tz(\d)-p(\d)-q(\d+)$/.exec(id);
+    if (!m) return null;
+    const key = `${m[1]}z${m[2]}p${m[3]}`, n = +m[4];
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== key) groups.push(g = {key, runs: []});
+    const r = g.runs[g.runs.length - 1];
+    if (r && n === r[1] + 1) r[1] = n; else g.runs.push([n, n]);
+  }
+  return groups.map(g => [g.key, ...g.runs.map(([a, b]) => a === b ? a : `${a}-${b}`)].join('.')).join('_');
+}
+function unpackIds(text) {
+  return text.split('_').flatMap(group => {
+    const [key, ...runs] = group.split('.'), m = /^([mn]\d\d)z(\d)p(\d)$/.exec(key);
+    if (!m) return [];
+    return runs.flatMap(run => {
+      const [a, b = a] = run.split('-').map(Number);
+      if (!(a > 0 && b >= a && b - a < 100)) return [];
+      return Array.from({length: b - a + 1}, (_, i) => `${m[1]}-tz${m[2]}-p${m[3]}-q${a + i}`);
+    });
+  });
+}
+function setLink() {
+  const u = new URL(location.origin + location.pathname);
+  const packed = packIds(S.set.ids);
+  if (packed) u.searchParams.set('s', packed); else u.searchParams.set('set', S.set.ids.join(','));
+  if (S.set.idx) u.searchParams.set('q', String(S.set.idx + 1));
+  u.searchParams.set('n', S.set.name);
+  return u.toString() + '#practise';
+}
+function startSet(ids, name, idx = 0) {
+  if (!ids.length) return;
+  S.set = {ids, name, idx}; S.seen = new Set(); S.revealed = false; store.set('set', S.set);
+  if (location.hash === '#practise') route(); else location.hash = 'practise';
+}
+const cur = () => S.full.get(S.set.ids[S.set.idx]);
+function ensure(ids) {
+  return ensureData(ids).then(() => Promise.all(ids.map(id => vault.hydrate(S.full.get(id)))));
+}
+function ensureData(ids) {
+  const need = new Set(ids.filter(id => !S.full.has(id)).map(id => S.byId.get(id)?.session).filter(Boolean));
+  return Promise.all([...need].map(s => S.files[s]).filter(f => !S.loaded.has(f)).map(f => vault.json(f).then(d => {
+    S.loaded.add(f); for (const q of d.questions) S.full.set(q.id, q);
+  })));
+}
+function renderStops() {
+  $('stops').innerHTML = S.set.ids.map((id, i) => `<button class="stop${S.seen.has(id) ? ' seen' : ''}" data-i="${i}" ${i === S.set.idx ? 'aria-current="step"' : ''} aria-label="Question ${i + 1}: ${esc(S.byId.get(id).title)}">${i + 1}</button>`).join('');
+  const c = $('stops').querySelector('[aria-current]');
+  if (c) c.scrollIntoView({inline: 'center', block: 'nearest'});
+}
+function renderQuestion() {
+  const q = cur(), t = top(q);
+  $('setName').textContent = S.set.name;
+  $('setPos').textContent = `Q${S.set.idx + 1} of ${S.set.ids.length}`;
+  renderStops();
+  const info = `<span class="src">${esc(src(q))} · ${q.marks} marks</span>` +
+    [t, ...q.codes.filter(c => c !== t)].map((c, i) => `<span class="tag${i ? '' : ' top'}">${esc(c)} · ${esc(S.SY[c])}</span>`).join('');
+  $('qTitle').innerHTML = `${q.title}<span class="qinfo"><button class="qinfo-btn" aria-label="Question details" aria-describedby="qinfoTip" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9v5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="qinfo-tip" role="tooltip" id="qinfoTip">${info}</span></span>`;
+  // Figures that belong to a part are shown in the stem pane only (with their "not to scale" line)
+  const xfigs = [], take = (blocks, pi) => {
+    const keep = [];
+    blocks.forEach(b => {
+      if (b.type === 'figure') {
+        const prev = keep[keep.length - 1], nts = prev && prev.class === 'nts' ? keep.pop() : null, html = (nts ? block(nts) : '') + block(b);
+        xfigs.push({pi, html}); keep.push({raw: `<div class="infig">${html}</div>`});
+      } else keep.push(b);
+    });
+    return keep;
+  };
+  const view = q.parts.map((p, i) => ({lead: take(p.lead || [], i), prompt: take(p.prompt, i)}));
+  const rb = b => b.raw || block(b);
+  const fmt = l => `(${l[0]})` + (l.length > 1 ? `(${l.slice(1)})` : '');
+  const forText = f => q.parts[f.pi].label ? `For part ${fmt(q.parts[f.pi].label)}${f.pi < q.parts.length - 1 ? ' onwards' : ''}` : 'For this question';
+  $('stemBody').innerHTML = q.stem.map(block).join('') + xfigs.map(f => `<div class="xfig" data-pi="${f.pi}"><p class="xfig-for">${forText(f)}</p>${f.html}</div>`).join('');
+  $('partCount').textContent = `${q.parts.length} part${q.parts.length > 1 ? 's' : ''} · ${q.marks} mark${q.marks > 1 ? 's' : ''}`;
+  let rows = '';
+  q.parts.forEach((p, i) => {
+    if (view[i].lead.length) rows += `<div class="lead" data-pi="${i}">${view[i].lead.map(rb).join('')}</div>`;
+    rows += `<section class="part-row aligned" data-pi="${i}" aria-label="${p.label ? 'Part ' + esc(p.label) : 'Question'}"><div class="prompt"><span class="plabel">${p.label ? esc(p.label) + ')' : ''}</span><div class="cell">${view[i].prompt.map(rb).join('')}</div><span class="pmarks">[${p.marks}]</span></div><div class="scheme" data-i="${i}"></div></section>`;
+  });
+  if (q.tail && q.tail.length) rows += `<div class="lead">${q.tail.map(block).join('')}</div>`;
+  $('parts').innerHTML = rows;
+  math($('stem')); math($('parts'));
+  $('inSet').checked = S.saved.has(q.id);
+  $('nextB').textContent = S.set.idx < S.set.ids.length - 1 ? 'Next question →' : 'Finish set';
+  $('prevB').disabled = $('prevQ').disabled = S.set.idx === 0;
+  S.timer = {el: 0, t0: null}; renderTimer();
+  renderReveal();
+  $('stemPad').style.height = '0px';
+  $('stem').scrollTop = $('partsCol').scrollTop = 0; S.figAt = -1;
+}
+/* Scrolling the parts pane brings the stem pane to the figure the current part uses */
+function syncStem(picked) {
+  const col = $('partsCol'), stem = $('stem');
+  if ($('practise').hidden || stem.scrollHeight <= stem.clientHeight + 4) return;
+  const figs = [...stem.querySelectorAll('.xfig')];
+  if (!figs.length) return;
+  const box = col.getBoundingClientRect(), atEnd = col.scrollTop + col.clientHeight >= col.scrollHeight - 2;
+  // the part at the reading line (35% down); at the end of the pane, the last part in view
+  const line = atEnd ? box.bottom - 40 : box.top + col.clientHeight * 0.35;
+  let active = -1;
+  if (picked !== undefined) active = picked;
+  else if (col.scrollTop > 0) { for (const el of $('parts').querySelectorAll('[data-pi]')) if (el.getBoundingClientRect().top <= line) active = +el.dataset.pi; }
+  const fig = figs.filter(f => +f.dataset.pi <= active).pop();
+  const k = fig ? figs.indexOf(fig) : -1;
+  if (k === S.figAt) return;
+  S.figAt = k;
+  figs.forEach((f, j) => f.classList.toggle('on', j === k));
+  if (fig) { const room = stem.clientHeight - (stem.scrollHeight - $('stemPad').offsetHeight - fig.offsetTop) + 16; $('stemPad').style.height = Math.max(0, room) + 'px'; }
+  stem.scrollTo({top: fig ? Math.max(0, fig.offsetTop - 16) : 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+function renderReveal() {
+  const q = cur();
+  $('work').classList.toggle('revealed', S.revealed);
+  $('reveal').textContent = PHONE.matches ? 'Markscheme' : S.revealed ? 'Hide markscheme' : 'Show markscheme';
+  $('reveal').setAttribute('aria-label', S.revealed ? 'Hide markscheme' : 'Show markscheme');
+  $('reveal').setAttribute('aria-pressed', String(S.revealed));
+  $('reveal').className = S.revealed ? '' : 'primary';
+  $('partsCol').style.setProperty('--stick', document.querySelector('#partsCol .actions').offsetHeight + 'px');
+  const inner = p => `<div class="scheme-inner"><ol class="steps">${p.scheme.map(step).join('')}</ol>${(p.extras || []).map(x => x.type === 'p' ? `<p class="scheme-note">${x.html}</p>` : block(x)).join('')}</div>`;
+  const onPhone = PHONE.matches;
+  for (const cell of $('parts').querySelectorAll('.scheme')) {
+    const p = q.parts[+cell.dataset.i];
+    cell.setAttribute('aria-hidden', String(!S.revealed || onPhone));
+    if (!S.revealed || onPhone) { cell.innerHTML = ''; continue; }
+    cell.innerHTML = inner(p);
+    math(cell);
+  }
+  const sheet = $('msFull'), open = S.revealed && onPhone;
+  sheet.hidden = !open;
+  if (!open) { sheet.querySelector('.ms-body').innerHTML = ''; return; }
+  sheet.querySelector('.ms-title').textContent = `Markscheme · Q${S.set.idx + 1} ${q.title}`;
+  const body = sheet.querySelector('.ms-body');
+  body.innerHTML = q.parts.map((p, i) => `<section class="ms-part" data-i="${i}"><div class="ms-head"><span class="plabel">${p.label ? esc(p.label) + ')' : ''}</span><span class="pmarks">[${p.marks}]</span></div>${inner(p)}</section>`).join('');
+  math(body);
+  // open at the part the student was reading
+  const rowsNow = [...$('parts').querySelectorAll('.part-row')], here = rowsNow.findIndex(r => r.getBoundingClientRect().bottom > 80);
+  body.scrollTop = here > 0 ? body.querySelector(`[data-i="${here}"]`).offsetTop - body.offsetTop : 0;
+  $('msClose').focus();
+}
+const PHONE = matchMedia('(max-width: 599px)');
+function go(i) {
+  if (!S.set) return;
+  if (i >= S.set.ids.length) { finish(); return; }
+  if (i < 0) return;
+  S.seen.add(S.set.ids[S.set.idx]); S.set.idx = i; S.revealed = false; store.set('set', S.set); renderQuestion();
+}
+function finish() {
+  S.seen.add(S.set.ids[S.set.idx]); renderStops();
+  $('doneText').textContent = `You worked through all ${S.set.ids.length} questions in ${S.set.name}.`;
+  $('done').hidden = false; $('doneFind').focus();
+}
+function elapsed() { return S.timer.el + (S.timer.t0 ? Date.now() - S.timer.t0 : 0); }
+function renderTimer() {
+  const q = cur(), s = Math.floor(elapsed() / 1000), tgt = q.marks * 60, f = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+  $('clock').textContent = f(s); $('clock').classList.toggle('over', s > tgt);
+  $('target').textContent = '/ ' + f(tgt);
+  $('tick').textContent = S.timer.t0 ? 'Pause' : (S.timer.el ? 'Resume' : 'Start');
+}
+function showTip(btn) {
+  const q = S.byId.get(S.set.ids[+btn.dataset.i]), t = top(q), tip = $('tip');
+  tip.innerHTML = `<span class="code">Q${+btn.dataset.i + 1} · ${esc(t)}</span><span class="muted">${esc(S.SY[t])}</span><span class="s">${esc(src(q))} · ${q.marks} marks</span><span class="t">${esc(q.title)}</span>`;
+  tip.hidden = false;
+  const r = btn.getBoundingClientRect();
+  tip.style.top = (r.bottom + 8) + 'px'; tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - 150, innerWidth - 308)) + 'px';
+}
+
+/* ---------- routing ---------- */
+function route() {
+  closePops(); $('tip').hidden = true; $('done').hidden = true;
+  const practise = location.hash === '#practise' && S.set && S.set.ids.length;
+  $('find').hidden = !!practise; $('practise').hidden = !practise;
+  if (practise) ensure(S.set.ids).then(() => { S.set.ids = S.set.ids.filter(id => S.full.has(id)); renderQuestion(); })
+    .catch(() => toast('This set could not load. Check your connection and try again.'));
+  else renderFind();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!e.target.closest('.pop') && !e.target.closest('[aria-haspopup]')) closePops();
+  if (!e.target.closest('.qinfo')) document.querySelectorAll('.qinfo.open').forEach(x => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  if (!b) return;
+  if (b.classList.contains('qinfo-btn')) { const w = b.parentElement, o = !w.classList.contains('open'); w.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); }
+  else if (b.classList.contains('themeBtn')) popover($('themes'), b, true);
+  else if (b.closest('#themes')) { applyTheme(b.dataset.k); }
+  else if (b.id === 'codesBtn') { popover($('codePanel'), b); renderCodeList(); $('codeSearch').focus(); }
+  else if (b.id === 'codeDone') closePops();
+  else if (b.id === 'codeClear') { S.f.codes.clear(); S.topic = null; renderCodeList(); refreshFind(); }
+  else if (b.dataset.topicchip) { for (const c of Object.keys(S.SY).filter(c => topicOf(c) == b.dataset.topicchip)) S.f.codes.delete(c); S.topic = null; refreshFind(); }
+  else if (b.dataset.code) { S.f.codes.delete(b.dataset.code); S.topic = null; refreshFind(); }
+  else if (b.id === 'fClear') { S.f = {codes: new Set(), session: '', paper: ''}; S.topic = null; refreshFind(); }
+  else if (b.dataset.t) {
+    const t = b.dataset.t;
+    S.topic = S.topic == t ? null : t;
+    S.f.codes = new Set(S.topic ? Object.keys(S.SY).filter(c => topicOf(c) == t) : []);
+    refreshFind();
+    if (S.topic) $('browse').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  else if (b.dataset.tickgroup) {
+    const qs = matches().filter(q => `${q.session}${q.zone ? ' · ' + q.zone : ''} · Paper ${q.paper}` === b.dataset.tickgroup);
+    const all = qs.every(q => S.saved.has(q.id));
+    qs.forEach(q => all ? S.saved.delete(q.id) : S.saved.add(q.id)); store.set('saved', [...S.saved]); renderCards(); renderMine();
+  }
+  else if (b.id === 'pStart') { const qs = paperQs($('pSession').value, $('pZone').value, $('pPaper').value); startSet(qs.map(q => q.id), [short($('pSession').value), $('pZone').value, 'Paper ' + $('pPaper').value].filter(Boolean).join(' · ')); }
+  else if (b.id === 'startMatches') {
+    const m = matches(); let name = 'Filtered set';
+    if (S.topic) name = `Topic ${S.topic} · ${TOPICS[S.topic]}`;
+    else if (S.f.codes.size === 1) name = [...S.f.codes][0] + ' · ' + S.SY[[...S.f.codes][0]];
+    else if (S.f.codes.size) name = `${S.f.codes.size} syllabus codes`;
+    if (S.f.paper) name += ` · P${S.f.paper}`;
+    startSet(m.map(q => q.id), name);
+  }
+  else if (b.id === 'myStart' || b.id === 'trayStart') startSet(S.Q.filter(q => S.saved.has(q.id)).map(q => q.id), 'My set');
+  else if (b.id === 'myClear' || b.id === 'trayClear') { S.saved.clear(); store.set('saved', []); renderMine(); renderCards(); }
+  else if (b.id === 'resume') { location.hash = 'practise'; route(); }
+  else if (b.id === 'back' || b.id === 'doneFind') { location.hash = 'find'; route(); }
+  else if (b.id === 'doneStay') $('done').hidden = true;
+  else if (b.classList.contains('stop')) go(+b.dataset.i);
+  else if (b.id === 'prevQ' || b.id === 'prevB') go(S.set.idx - 1);
+  else if (b.id === 'nextQ' || b.id === 'nextB') go(S.set.idx + 1);
+  else if (b.id === 'reveal' || b.id === 'msClose') { S.revealed = !S.revealed; renderReveal(); }
+  else if (b.id === 'tick') { S.timer = S.timer.t0 ? {el: elapsed(), t0: null} : {el: S.timer.el, t0: Date.now()}; renderTimer(); }
+  else if (b.id === 'reset') { S.timer = {el: 0, t0: null}; renderTimer(); }
+  else if (b.id === 'qrBtn') {
+    closePops();
+    const url = setLink();
+    let code = '';
+    try { code = QR.svg(url, {label: 'QR code for this set'}); } catch (x) {}
+    $('qrCode').innerHTML = code;
+    $('qrCode').hidden = !code;
+    $('qrSub').textContent = code ? `Scan with your phone camera to open ${S.set.name} at question ${S.set.idx + 1} of ${S.set.ids.length}.`
+      : 'This set is too large for a QR code. Use "Copy set link" in the ⋯ menu, or choose fewer questions.';
+    $('qrLocal').hidden = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    $('qrDlg').showModal();
+  }
+  else if (b.id === 'moreBtn') popover($('menu'), b, true);
+  else if (b.dataset.act === 'theme') popover($('themes'), $('moreBtn'), true);
+  else if (b.dataset.act === 'print') { closePops(); try { window.print(); } catch (err) {} toast('Printing works on your published site.'); }
+  else if (b.dataset.act === 'link') { closePops(); $('shareUrl').value = setLink(); $('share').showModal(); $('shareUrl').select(); }
+  else if (b.dataset.act === 'keys') closePops();
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.closest('#cards') && el.type === 'checkbox') { el.checked ? S.saved.add(el.value) : S.saved.delete(el.value); store.set('saved', [...S.saved]); renderMine(); }
+  else if (el.id === 'inSet') { const id = cur().id; el.checked ? S.saved.add(id) : S.saved.delete(id); store.set('saved', [...S.saved]); toast(el.checked ? 'Added to my set' : 'Removed from my set'); }
+  else if (el.closest('#codeList')) {
+    if (el.dataset.topic) { const t = el.dataset.topic; for (const c of Object.keys(S.SY).filter(c => topicOf(c) == t)) el.checked ? S.f.codes.add(c) : S.f.codes.delete(c); }
+    else el.checked ? S.f.codes.add(el.value) : S.f.codes.delete(el.value);
+    S.topic = null; renderCodeList(); refreshFind();
+  }
+  else if (el.id === 'fSession') { S.f.session = el.value; refreshFind(); }
+  else if (el.id === 'fPaper') { S.f.paper = el.value; refreshFind(); }
+  else if (el.id === 'pSession' || el.id === 'pZone' || el.id === 'pPaper') renderPaperTile();
+});
+$('codeSearch').addEventListener('input', renderCodeList);
+$('stops').addEventListener('pointerover', e => { const b = e.target.closest('.stop'); if (b) showTip(b); });
+$('stops').addEventListener('pointerout', () => $('tip').hidden = true);
+$('stops').addEventListener('focusin', e => { const b = e.target.closest('.stop'); if (b) showTip(b); });
+$('stops').addEventListener('focusout', () => $('tip').hidden = true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('msFull').hidden) { S.revealed = false; renderReveal(); $('reveal').focus(); return; }
+  if (e.key === 'Escape') { const open = [...document.querySelectorAll('.pop')].find(p => !p.hidden); closePops(); if (open && open._btn) open._btn.focus(); return; }
+  if ($('practise').hidden || e.target.closest('input,select,textarea,dialog')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(S.set.idx + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.set.idx - 1); }
+  else if (e.key.toLowerCase() === 'm' && !e.repeat) { S.revealed = !S.revealed; renderReveal(); }
+});
+addEventListener('hashchange', route);
+PHONE.addEventListener('change', () => { if (S.set && !$('practise').hidden) { renderReveal(); S.figAt = -1; $('stemPad').style.height = '0px'; } });
+$('parts').addEventListener('click', e => { const el = e.target.closest('[data-pi]'); if (el && !e.target.closest('a,button,input')) { S.figAt = -2; syncStem(+el.dataset.pi); } });
+$('partsCol').addEventListener('scroll', () => { if (!S.syncing) { S.syncing = true; requestAnimationFrame(() => { S.syncing = false; syncStem(); }); } }, {passive: true});
+setInterval(() => { if (S.timer.t0 && !$('practise').hidden) renderTimer(); }, 500);
+
+/* ---------- boot ---------- */
+vault.unlocked.then(() => vault.json('data/manifest.json')).then(d => {
+  S.Q = d.index; S.SY = d.syllabus; for (const q of S.Q) S.byId.set(q.id, q);
+  for (const s of d.sessions) S.files[s.session] = s.file;
+  const qs = new URLSearchParams(location.search), packed = qs.get('s'), plain = qs.get('set');
+  if (packed || plain) {
+    const ids = (packed ? unpackIds(packed) : plain.split(',')).filter(id => S.byId.has(id));
+    if (ids.length) {
+      const idx = Math.min(ids.length - 1, Math.max(0, (parseInt(qs.get('q'), 10) || 1) - 1));
+      S.set = {ids, name: (qs.get('n') || 'Shared set').slice(0, 80), idx}; store.set('set', S.set);
+      history.replaceState(null, '', location.pathname + '#practise');
+    }
+  }
+  if (S.set) S.set.ids = S.set.ids.filter(id => S.byId.has(id));
+  const ss = sessions();
+  $('pSession').innerHTML = ss.map(s => `<option>${esc(s)}</option>`).join('');
+  $('pPaper').innerHTML = [1, 2, 3].map(p => `<option value="${p}">Paper ${p}</option>`).join('');
+  $('fSession').innerHTML = '<option value="">All sessions</option>' + ss.map(s => `<option>${esc(s)}</option>`).join('');
+  applyTheme(S.theme);
+  route();
+}).catch(() => { document.querySelector('#find main .wrap').insertAdjacentHTML('afterbegin', '<div class="empty" style="margin-top:20px">The question bank could not load.</div>'); });
+}
+</script>
+</body>
+</html>
