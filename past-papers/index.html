@@ -89,6 +89,17 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .lp-code .cd{font:700 11.5px var(--mono);color:var(--accent);margin-right:6px}
 .lp-code[aria-pressed=false] .cd{color:var(--muted)}
 .ptile:disabled{opacity:.4;border-style:dashed}
+.ptile{display:grid;place-items:center;align-content:center;gap:1px;line-height:1.1}
+.ptile small{font:600 10.5px var(--mono);color:var(--muted)}
+.ptile[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-soft)}
+.pick{margin-top:22px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;gap:10px;max-width:640px}
+.pick h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.pick .big{margin:0;font-size:15.5px}
+.pick ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.pick li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
+.pick li .q{font:700 12.5px var(--mono);color:var(--muted)}
+.pick li .why{grid-column:2;font-size:12.5px;color:var(--muted)}
+.pick .row{display:flex;flex-wrap:wrap;gap:8px}
 .ptable-wrap{overflow-x:auto}
 .ptable{border-collapse:collapse;margin:0}
 .ptable th,.ptable td{border:0;background:none;padding:0}
@@ -342,7 +353,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
     <div class="wrap">
       <div class="hero"><h1>Choose a paper</h1></div>
       <div class="papers-layout">
-        <div id="paperGrid"></div>
+        <div><div id="paperGrid"></div><section id="paperPick" class="pick" aria-live="polite" hidden></section></div>
         <aside class="lpane" aria-labelledby="learnTitle">
           <div class="lp-h">
             <h2 id="learnTitle">Topics you've learned</h2>
@@ -647,9 +658,24 @@ function renderPapers() {
   const zname = z => z || 'One paper set';
   const head = `<tr><th scope="col"><span class="sr">Session</span></th>${zones.map(z => `<th scope="colgroup" colspan="3" class="zh">${esc(zname(z))}</th>`).join('')}</tr>`;
   const rows = ss.map(s => `<tr><th scope="row">${esc(s)}</th>${zones.map(z => [1, 2, 3].map((p, j) => `<td${j === 0 ? ' class="gs"' : ''}>${paperQs(s, z, p).length
-    ? (n => `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" ${n ? '' : 'disabled title="Every question uses a topic you haven\'t learned"'} aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}${n ? '' : ', no questions on topics you have learned'}">P${p}</button>`)(fullPaperQs(s, z, p).length) : ''}</td>`).join('')).join('')}</tr>`).join('');
+    ? ((n, tot) => `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" aria-pressed="${!!S.pick && S.pick.s === s && S.pick.z === z && S.pick.p == p}" ${n ? '' : 'disabled title="Every question uses a topic you haven\'t learned"'} aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}${n === tot ? '' : n ? `, ${n} of ${tot} questions` : ', no questions on topics you have learned'}">P${p}${n && n < tot ? `<small>${n}/${tot}</small>` : ''}</button>`)(fullPaperQs(s, z, p).length, paperQs(s, z, p).length) : ''}</td>`).join('')).join('')}</tr>`).join('');
   $('paperGrid').innerHTML = `<div class="ptable-wrap"><table class="ptable"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
-  renderLearn();
+  renderLearn(); renderPick();
+}
+/* the chosen paper: what will be included, what is skipped and why, then Start */
+const paperName = (s, z, p) => [short(s), z, 'Paper ' + p].filter(Boolean).join(' · ');
+function renderPick() {
+  const box = $('paperPick');
+  if (!S.pick) { box.hidden = true; box.innerHTML = ''; return; }
+  const {s, z, p} = S.pick, all = paperQs(s, z, p), keep = all.filter(learnedQ), gone = all.filter(q => !learnedQ(q));
+  const mk = list => list.reduce((a, q) => a + (+q.marks || 0), 0);
+  box.hidden = false;
+  box.innerHTML = `<h3>${esc(paperName(s, z, p))}</h3>
+    <p class="big"><b>${keep.length} of ${all.length}</b> questions · ${mk(keep)} of ${mk(all)} marks</p>
+    ${gone.length ? `<p class="muted" style="margin:0;font-size:14px">${gone.length === all.length ? 'Every question uses a topic you haven\'t ticked.' : `Skipped because ${gone.length === 1 ? 'it uses' : 'they use'} a topic you haven't ticked:`}</p>
+    <ul>${gone.map(q => `<li><span class="q">Q${q.number}</span><span>${esc(q.title)}</span><span class="why">${q.codes.filter(c => L.off.has(c)).map(c => esc(c + ' ' + desc(c))).join(', ')}</span></li>`).join('')}</ul>`
+    : '<p class="muted" style="margin:0;font-size:14px">Nothing skipped: you have ticked every topic this paper uses.</p>'}
+    <div class="row"><button class="primary" id="pickStart" ${keep.length ? '' : 'disabled'}>Start paper →</button><button id="pickCancel">Cancel</button></div>`;
 }
 
 /* ---------- TOPIC MAP ---------- */
@@ -726,7 +752,7 @@ function mapGo() {
     location.hash = 'practise';
     toast(`Added ${n} question${n === 1 ? '' : 's'} to the end of your set`);
   } else {
-    startSet(r.strong.concat(r.weak), mapName(ticked()), 0, M.partial && r.weak.length ? r.strong.length : null);
+    startSet(r.strong.concat(r.weak), mapName(ticked()), 0, M.partial && r.weak.length ? r.strong.length : null, {from: 'topics'});
   }
 }
 
@@ -765,12 +791,13 @@ function setLink() {
   u.searchParams.set('n', S.set.name);
   return u.toString() + '#practise';
 }
-function startSet(ids, name, idx = 0, split = null) {
+function startSet(ids, name, idx = 0, split = null, extra = {}) {
   if (!ids.length) return;
-  S.set = {ids, name, idx, split}; S.seen = new Set(); S.revealed = false; store.set('set', S.set);
+  S.set = Object.assign({ids, name, idx, split}, extra); S.seen = new Set(); S.revealed = false; store.set('set', S.set);
   if (location.hash === '#practise') route(); else location.hash = 'practise';
 }
 const cur = () => S.full.get(S.set.ids[S.set.idx]);
+const posText = () => `Q${S.set.idx + 1} of ${S.set.ids.length}` + (S.set.skipped ? ` · ${S.set.skipped} skipped` : '');
 function ensure(ids) {
   return ensureData(ids).then(() => Promise.all(ids.map(id => vault.hydrate(S.full.get(id)))));
 }
@@ -817,7 +844,7 @@ function moveStop(from, to, group, focus) {
   }
   arr.splice(to, 0, id);
   s.ids = arr; s.idx = arr.indexOf(curId); saveSet();
-  renderStops(focus ? to : null); $('setPos').textContent = `Q${s.idx + 1} of ${s.ids.length}`;
+  renderStops(focus ? to : null); $('setPos').textContent = posText();
 }
 function regroup(i) {
   const s = S.set; if (s.split == null) return;
@@ -832,7 +859,7 @@ function removeStop(i) {
   s.ids.splice(i, 1);
   if (s.split != null && i < s.split) s.split--;
   if (s.ids.indexOf(curId) < 0) { s.idx = Math.min(i, s.ids.length - 1); S.revealed = false; saveSet(); renderQuestion(); }
-  else { s.idx = s.ids.indexOf(curId); saveSet(); renderStops(); $('setPos').textContent = `Q${s.idx + 1} of ${s.ids.length}`; }
+  else { s.idx = s.ids.indexOf(curId); saveSet(); renderStops(); $('setPos').textContent = posText(); }
   toast(`Removed "${title}"`, undo);
 }
 function openStopMenu(i) {
@@ -886,7 +913,7 @@ function dragEnd(apply) {
 function renderQuestion() {
   const q = cur(), t = top(q);
   $('setName').textContent = S.set.name;
-  $('setPos').textContent = `Q${S.set.idx + 1} of ${S.set.ids.length}`;
+  $('setPos').textContent = posText();
   renderStops();
   const info = `<span class="src">${esc(src(q))} · ${q.marks} marks</span>` +
     [t, ...q.codes.filter(c => c !== t)].map((c, i) => `<span class="tag${i ? '' : ' top'}">${esc(c)} · ${esc(S.SY[c])}</span>`).join('');
@@ -1034,10 +1061,15 @@ document.addEventListener('click', e => {
   else if (b.dataset.strand) { const t = b.dataset.strand; toggleCodes(allCodes().filter(c => topicOf(c) == t && usable(c))); renderMap(t); }
   else if (b.dataset.col) { const [t, lv] = b.dataset.col.split('|'); toggleCodes(allCodes().filter(c => topicOf(c) == t && level(c) === lv && usable(c))); renderMap(b.dataset.col); }
   else if (b.classList.contains('ptile')) {
-    const {s, z, p} = b.dataset, all = paperQs(s, z, p), keep = all.filter(learnedQ), skip = all.length - keep.length;
-    startSet(keep.map(q => q.id), [short(s), z, 'Paper ' + p].filter(Boolean).join(' · ') + (skip ? ` · ${skip} skipped` : ''));
-    if (skip) toast(`Skipped ${skip} question${skip === 1 ? '' : 's'} on topics you haven't learned`);
+    const {s, z, p} = b.dataset; S.pick = {s, z, p}; renderPapers();
+    $('paperPick').scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    $('pickStart').disabled ? $('pickCancel').focus() : $('pickStart').focus();
   }
+  else if (b.id === 'pickStart') {
+    const {s, z, p} = S.pick, all = paperQs(s, z, p), keep = all.filter(learnedQ);
+    startSet(keep.map(q => q.id), paperName(s, z, p), 0, null, {from: 'papers', skipped: all.length - keep.length});
+  }
+  else if (b.id === 'pickCancel') { S.pick = null; renderPapers(); }
   else if (b.id === 'learnAll') { const codes = allCodes(); if (codes.every(c => !L.off.has(c))) codes.forEach(c => L.off.add(c)); else L.off.clear(); saveL(); renderPapers(); $('learnAll').focus(); }
   else if (b.dataset.ls) { const list = allCodes().filter(c => topicOf(c) == b.dataset.ls), all = list.every(c => !L.off.has(c)); list.forEach(c => all ? L.off.add(c) : L.off.delete(c)); saveL(); const k = b.dataset.ls; renderPapers(); renderLearn(k); }
   else if (b.dataset.lc) { const c = b.dataset.lc; L.off.has(c) ? L.off.delete(c) : L.off.add(c); saveL(); renderPapers(); renderLearn(c); }
@@ -1050,7 +1082,7 @@ document.addEventListener('click', e => {
     else if (b.dataset.sm === 'group') regroup(i);
   }
   else if (b.id === 'resume') { location.hash = 'practise'; route(); }
-  else if (b.id === 'back' || b.id === 'doneFind') { location.hash = 'home'; route(); }
+  else if (b.id === 'back' || b.id === 'doneFind') { location.hash = {papers: 'papers', topics: 'topics'}[S.set && S.set.from] || 'home'; route(); }
   else if (b.id === 'doneStay') $('done').hidden = true;
   else if (b.classList.contains('stop')) { if (!D.just) go(+b.dataset.i); }
   else if (b.id === 'prevQ' || b.id === 'prevB') go(S.set.idx - 1);
