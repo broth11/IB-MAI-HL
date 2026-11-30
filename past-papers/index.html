@@ -656,11 +656,14 @@ function renderLearn(focusKey) {
 function renderPapers() {
   const ss = sessions();
   if (!ss.length) { $('paperGrid').innerHTML = '<div class="empty">No papers in the bank yet.</div>'; return; }
-  const zones = [...new Set(S.Q.map(q => q.zone || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, undefined, {numeric: true}));
+  const all = [...new Set(S.Q.map(q => q.zone || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, undefined, {numeric: true}));
+  const timed = all.filter(z => z), zones = timed.length ? timed : all;
+  /* a session with no time zones (November) sits under the first column */
+  const zoneAt = (s, z, i) => timed.length && S.Q.every(q => q.session !== s || !q.zone) ? (i ? null : '') : z;
   const zname = z => z || 'One paper set';
   const head = `<tr><th scope="col"><span class="sr">Session</span></th>${zones.map(z => `<th scope="colgroup" colspan="3" class="zh">${esc(zname(z))}</th>`).join('')}</tr>`;
-  const rows = ss.map(s => `<tr><th scope="row">${esc(s)}</th>${zones.map(z => [1, 2, 3].map((p, j) => `<td${j === 0 ? ' class="gs"' : ''}>${paperQs(s, z, p).length
-    ? ((n, tot) => `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" aria-pressed="${!!S.pick && S.pick.s === s && S.pick.z === z && S.pick.p == p}" ${n ? '' : 'disabled title="Every question uses a topic you haven\'t learned"'} aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}, ${n ? `${n} of ${tot} questions` : 'no questions on topics you have learned'}">P${p}<small>${n}/${tot}</small></button>`)(fullPaperQs(s, z, p).length, paperQs(s, z, p).length) : ''}</td>`).join('')).join('')}</tr>`).join('');
+  const rows = ss.map(s => `<tr><th scope="row">${esc(s)}</th>${zones.map((col, i) => { const z = zoneAt(s, col, i); return [1, 2, 3].map((p, j) => `<td${j === 0 ? ' class="gs"' : ''}>${z !== null && paperQs(s, z, p).length
+    ? ((n, tot) => `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" aria-pressed="${!!S.pick && S.pick.s === s && S.pick.z === z && S.pick.p == p}" ${n ? '' : 'disabled title="Every question uses a topic you haven\'t learned"'} aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}, ${n ? `${n} of ${tot} questions` : 'no questions on topics you have learned'}">P${p}<small>${n}/${tot}</small></button>`)(fullPaperQs(s, z, p).length, paperQs(s, z, p).length) : ''}</td>`).join(''); }).join('')}</tr>`).join('');
   $('paperGrid').innerHTML = `<div class="ptable-wrap"><table class="ptable"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
   renderLearn(); renderPick();
 }
