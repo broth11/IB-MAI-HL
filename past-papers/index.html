@@ -239,7 +239,8 @@ p.nts{text-align:right;font:600 12.5px var(--ui);margin-bottom:0}
 figure{margin:12px 0}
 figure img{max-width:100%;height:auto;display:block;margin:0 auto;padding:4px;background:var(--img-bg);border-radius:6px}
 figcaption{color:var(--muted);font-size:.85em;text-align:center;margin-top:4px}
-.table-wrap{overflow-x:auto;margin:12px 0}
+/* relative: keeps the hidden maths text of a wide table inside its box, so a phone page cannot scroll sideways */
+.table-wrap{position:relative;overflow-x:auto;margin:12px 0}
 table{border-collapse:collapse;margin-inline:auto;font-size:.94em}
 th,td{padding:.25em .55em;border:1px solid var(--line);text-align:center}
 th{background:var(--accent-soft)}
