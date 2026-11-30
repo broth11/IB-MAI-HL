@@ -52,18 +52,15 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
 .wrap.narrow{max-width:980px}
 .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.035em;margin:30px 0 6px;text-wrap:balance}
-.hero p.lede{margin:0 0 20px;color:var(--muted);font-size:16px;max-width:70ch}
 .backlink{flex:none;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .empty{border:1.5px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px}
 .count{color:var(--muted);font-size:14px;white-space:nowrap}
 .count b{color:var(--ink)}
-.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
-.bigcard{display:flex;flex-direction:column;gap:10px;min-height:240px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.bigcard{display:flex;align-items:center;gap:16px;padding:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none}
 .bigcard:hover{border-color:var(--accent)}
-.bigcard svg{width:44px;height:44px;color:var(--accent)}
-.bigcard h2{margin:6px 0 0;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em}
-.bigcard p{margin:0;color:var(--muted);font-size:16px;max-width:36ch}
-.bigcard .go{margin-top:auto;color:var(--accent);font-weight:700}
+.bigcard svg{flex:none;width:44px;height:44px;color:var(--accent)}
+.bigcard h2{margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.15;letter-spacing:-.03em}
 .resume-row{margin:18px 0 0}
 #resume{font-weight:600}
 .papers-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
@@ -321,21 +318,16 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   <main class="pane">
     <div class="wrap narrow">
       <div class="hero">
-        <h1>What do you want to practise?</h1>
-        <p class="lede">Every question comes with its markscheme, shown beside it when you ask for it.</p>
+        <h1>What do you want to practice?</h1>
       </div>
       <div class="cards2">
         <a class="bigcard" href="#papers">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 22h14M18 29h14M18 36h9"/></svg>
-          <h2>Full paper</h2>
-          <p>Sit a past paper in exam order, one question at a time.</p>
-          <span class="go">Choose a paper →</span>
+          <h2>Full Past Paper</h2>
         </a>
         <a class="bigcard" href="#topics" id="toTopics">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="13" rx="3"/><rect x="27" y="8" width="15" height="13" rx="3"/><rect x="6" y="27" width="15" height="13" rx="3"/><rect x="27" y="27" width="15" height="13" rx="3"/><path d="M10 14.5l3 3 5-6M31 33.5l3 3 5-6" stroke-linecap="round"/></svg>
-          <h2>Choose topics</h2>
-          <p>Tick syllabus topics and practise every past-paper question on them.</p>
-          <span class="go">Open the topic map →</span>
+          <h2>Choose Syllabus Topics</h2>
         </a>
       </div>
       <p class="resume-row"><button id="resume" hidden></button></p>
