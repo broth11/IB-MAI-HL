@@ -14,11 +14,11 @@
    PICTURE: the question itself; on Find, three large start tiles.
    COLOUR and TYPE: Ben's five site themes, unchanged; body font per theme, UI font per theme.
    LAYOUT: Find scrolls as a page. Practise is one 56px bar, then stem | parts | markscheme. */
-:root,[data-theme=exam]{color-scheme:light;--bg:#eef0f3;--surface:#fff;--ink:#15181d;--muted:#525b67;--line:#d7dce3;--accent:#1d4f91;--on-accent:#fff;--accent-soft:#e4edf8;--ms-bg:#fbfaf4;--warn:#b42318;--img-bg:#fff;--body:"Source Serif 4",Georgia,serif;--ui:Inter,system-ui,sans-serif}
-[data-theme=night]{color-scheme:dark;--bg:#0e1115;--surface:#161a20;--ink:#e9ecf0;--muted:#a1aab5;--line:#2b323c;--accent:#f2b84b;--on-accent:#1b1300;--accent-soft:#2a2416;--ms-bg:#12161b;--warn:#ff8a7a;--img-bg:#f4f4f2;--body:Inter,system-ui,sans-serif;--ui:Inter,system-ui,sans-serif}
-[data-theme=mint]{color-scheme:light;--bg:#eaf4ef;--surface:#fff;--ink:#10241b;--muted:#46604f;--line:#cbe0d4;--accent:#0b7350;--on-accent:#fff;--accent-soft:#d8efe3;--ms-bg:#f5fbf8;--warn:#b42318;--img-bg:#fff;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--ui:var(--body)}
-[data-theme=blueprint]{color-scheme:dark;--bg:#0c2640;--surface:#11314f;--ink:#eaf2fb;--muted:#a9c1da;--line:#2a5079;--accent:#7fd1ff;--on-accent:#05223a;--accent-soft:#183f66;--ms-bg:#0f2c48;--warn:#ffb4a8;--img-bg:#f5f8fc;--body:"IBM Plex Sans",system-ui,sans-serif;--ui:var(--body)}
-[data-theme=sunrise]{color-scheme:light;--bg:#fff4e8;--surface:#fff;--ink:#2a1708;--muted:#6b5140;--line:#f0d8c0;--accent:#b83d0b;--on-accent:#fff;--accent-soft:#ffe4cf;--ms-bg:#fffaf4;--warn:#9f1d1d;--img-bg:#fff;--body:Lexend,system-ui,sans-serif;--ui:"Space Grotesk",system-ui,sans-serif}
+:root,[data-theme=exam]{--pz-a:#6b9ad6;--pz-b:#d9731a;color-scheme:light;--bg:#eef0f3;--surface:#fff;--ink:#15181d;--muted:#525b67;--line:#d7dce3;--accent:#1d4f91;--on-accent:#fff;--accent-soft:#e4edf8;--ms-bg:#fbfaf4;--warn:#b42318;--img-bg:#fff;--body:"Source Serif 4",Georgia,serif;--ui:Inter,system-ui,sans-serif}
+[data-theme=night]{--pz-a:#6cc4ff;--pz-b:#f07a5a;color-scheme:dark;--bg:#0e1115;--surface:#161a20;--ink:#e9ecf0;--muted:#a1aab5;--line:#2b323c;--accent:#f2b84b;--on-accent:#1b1300;--accent-soft:#2a2416;--ms-bg:#12161b;--warn:#ff8a7a;--img-bg:#f4f4f2;--body:Inter,system-ui,sans-serif;--ui:Inter,system-ui,sans-serif}
+[data-theme=mint]{--pz-a:#5cbf98;--pz-b:#d9731a;color-scheme:light;--bg:#eaf4ef;--surface:#fff;--ink:#10241b;--muted:#46604f;--line:#cbe0d4;--accent:#0b7350;--on-accent:#fff;--accent-soft:#d8efe3;--ms-bg:#f5fbf8;--warn:#b42318;--img-bg:#fff;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--ui:var(--body)}
+[data-theme=blueprint]{--pz-a:#4aa3df;--pz-b:#ffb454;color-scheme:dark;--bg:#0c2640;--surface:#11314f;--ink:#eaf2fb;--muted:#a9c1da;--line:#2a5079;--accent:#7fd1ff;--on-accent:#05223a;--accent-soft:#183f66;--ms-bg:#0f2c48;--warn:#ffb4a8;--img-bg:#f5f8fc;--body:"IBM Plex Sans",system-ui,sans-serif;--ui:var(--body)}
+[data-theme=sunrise]{--pz-a:#e98d5b;--pz-b:#2563a8;color-scheme:light;--bg:#fff4e8;--surface:#fff;--ink:#2a1708;--muted:#6b5140;--line:#f0d8c0;--accent:#b83d0b;--on-accent:#fff;--accent-soft:#ffe4cf;--ms-bg:#fffaf4;--warn:#9f1d1d;--img-bg:#fff;--body:Lexend,system-ui,sans-serif;--ui:"Space Grotesk",system-ui,sans-serif}
 :root{--mono:"IBM Plex Mono",ui-monospace,monospace;--r:12px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -47,62 +47,61 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:grid;place-items:center}
 .sw i{width:9px;height:9px;border-radius:50%}
 
-/* ---------- FIND ---------- */
-#find main{flex:1;overflow-y:auto;padding-bottom:110px}
+/* ---------- HOME, PAPERS, TOPICS ---------- */
+.pane{flex:1;overflow-y:auto;padding-bottom:80px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.wrap.narrow{max-width:980px}
 .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.035em;margin:30px 0 6px;text-wrap:balance}
 .hero p.lede{margin:0 0 20px;color:var(--muted);font-size:16px;max-width:70ch}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.tile h2{margin:0;font-size:19px;letter-spacing:-.02em}
-.tile .sub{margin:-8px 0 0;color:var(--muted);font-size:13.5px}
-.tile .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);font-weight:600}
-.tile select{width:100%;padding:0 8px}
-.tile .go{margin-top:auto}
-.topics{display:grid;gap:6px}
-.topics button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;font-weight:500;padding:0 12px}
-.topics b{color:var(--accent);font-family:var(--mono)}
-.topics span.n{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
-.topics button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
-.mylist{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px}
-.mylist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
-.mylist li span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.backlink{flex:none;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .empty{border:1.5px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px}
-.twobtn{display:flex;gap:8px;flex-wrap:wrap}
-.twobtn .primary{flex:1}
-.browse-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:34px 0 12px}
-.browse-head h2{margin:0 auto 0 0;font-size:22px;letter-spacing:-.02em}
-.filters{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:12px}
-#codesBtn{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.count{color:var(--muted);font-size:13.5px;white-space:nowrap}
-.chips{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%}
-.chips:empty{display:none}
-.chip{min-height:32px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--accent-soft);border-color:transparent}
-#codePanel{width:min(440px,calc(100vw - 24px));top:52px;left:0}
-#codeSearch{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
-#codeList{max-height:min(46vh,420px);overflow:auto;margin:8px 0}
-#codeList fieldset{border:0;margin:0;padding:6px 0;border-top:1px solid var(--line)}
-#codeList legend{padding:0}
-#codeList label{display:flex;gap:10px;align-items:center;min-height:40px;padding:0 4px;font-size:14px;cursor:pointer}
-#codeList label.topicall{font-weight:700}
-#codeList .n{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
-.group-h{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:13px;font-weight:700;color:var(--muted);text-transform:none}
-.group-h:first-child{margin-top:0}
-.group-h hr{flex:1;border:0;border-top:1px solid var(--line)}
-.group-h button{min-height:32px;font-size:12.5px;padding:0 10px}
-.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
-.card:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
-.card:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-.card input{margin-top:2px}
-.card .t{font-weight:700;font-size:15px;line-height:1.3}
-.card .d{font-size:12.5px}
-.card .s{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.card .c{font-size:12px;color:var(--muted)}
-.tray{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);max-width:calc(100vw - 24px)}
-.tray strong{white-space:nowrap}
-.note{font-size:12.5px;color:var(--muted);margin:24px 0 0}
+.count{color:var(--muted);font-size:14px;white-space:nowrap}
+.count b{color:var(--ink)}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.bigcard{display:flex;flex-direction:column;gap:10px;min-height:240px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none}
+.bigcard:hover{border-color:var(--accent)}
+.bigcard svg{width:44px;height:44px;color:var(--accent)}
+.bigcard h2{margin:6px 0 0;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em}
+.bigcard p{margin:0;color:var(--muted);font-size:16px;max-width:36ch}
+.bigcard .go{margin-top:auto;color:var(--accent);font-weight:700}
+.resume-row{margin:18px 0 0}
+#resume{font-weight:600}
+.ptable-wrap{overflow-x:auto}
+.ptable{border-collapse:collapse;margin:0}
+.ptable th,.ptable td{border:0;background:none;padding:0}
+.ptable thead th.zh{font:700 13px var(--mono);color:var(--muted);text-align:center;padding:0 0 8px 6px}
+.ptable thead th.zh span{display:block}
+.ptable thead th.zh::after{content:"";display:block;height:2px;margin-top:6px;border-radius:1px;background:var(--line)}
+.ptable tbody th{text-align:left;font-size:17px;letter-spacing:-.01em;white-space:nowrap;padding:12px 28px 12px 0}
+.ptable tbody tr+tr th,.ptable tbody tr+tr td{border-top:1px solid var(--line)}
+.ptable td{padding:12px 3px;text-align:center}
+.ptable td.gs{padding-left:24px}
+.ptable thead th.zh{padding-left:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ptile{width:60px;min-height:52px;padding:0;font-size:16px;border-radius:12px}
+.ptile:hover{background:var(--accent-soft)}
+.tsum{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:10px}
+.switch{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.hint{font-size:13.5px;margin:0 0 16px;max-width:80ch}
+.strand{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden}
+.strand-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--accent-soft);padding:8px 18px;text-align:left}
+.strand-h b{font-size:18px;letter-spacing:-.01em}
+.strand-h span,.col-h span{font-size:12.5px;color:var(--muted);font-weight:500}
+.strand-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.col{padding:12px;display:grid;gap:8px;align-content:start}
+.col+.col{border-left:1px solid var(--line)}
+.col-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;min-height:40px;padding:4px 12px;text-align:left}
+.col-h b{font-size:14px;color:var(--accent)}
+.ctile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:54px}
+.ctile:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.ctile:focus-within{outline:3px solid var(--accent);outline-offset:1px}
+.ctile>span{display:grid;line-height:1.3}
+.ctile .cd{font:700 12px var(--mono);color:var(--accent)}
+.ctile .nm{font-size:14px}
+.ctile .ne{font-size:11.5px;color:var(--muted)}
+.ctile.off{cursor:not-allowed;border-style:dashed;background:transparent}
+.ctile.off .cd,.ctile.off .nm{color:var(--muted)}
+@media(max-width:760px){.cards2,.strand-cols{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}}
 
 /* ---------- PRACTISE ---------- */
 #practise .bar{gap:8px}
@@ -113,6 +112,23 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 #stops{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px;scroll-behavior:smooth}
 .stop{flex:0 0 38px;min-height:38px;padding:0;border-radius:9px;font:600 13px var(--mono);border-style:dashed;color:var(--muted)}
 .stop.seen{border-style:solid;background:var(--accent-soft);color:var(--ink)}
+/* Timeline: one fixed square per question, the row scrolls sideways; puzzle icons mark main (matching) and partial (mismatched) matches */
+#stops{position:relative;align-items:center}
+.stop{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;align-content:center;gap:1px;line-height:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.grp{flex:0 0 44px;width:44px;height:44px;display:block}
+.grp svg{width:44px;height:44px;display:block}
+.grp .a,.grp .b{fill:var(--pz-a);stroke:var(--surface);stroke-width:1.5}.grp.weak .b{fill:var(--pz-b)}
+.divider{flex:0 0 2px;width:2px;height:44px;margin:0 6px;border-radius:1px;background:var(--muted);opacity:.6}
+.stop.dragging{opacity:.3}
+.editbtn{flex:none;width:44px;padding:0;display:grid;place-items:center}
+.editbtn svg{width:18px;height:18px}
+#delQ:hover:not(:disabled){color:var(--warn);border-color:var(--warn)}
+#ins{position:absolute;top:2px;bottom:2px;width:3px;border-radius:2px;background:var(--accent);pointer-events:none;z-index:3}
+.ghost-stop{position:fixed;z-index:80;pointer-events:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--on-accent);font:700 14px var(--mono);box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transform:translate(-50%,-115%)}
+#delDlg .row{display:flex;gap:8px;justify-content:flex-end}
+#delDlg .danger{background:var(--warn);border-color:var(--warn);color:#fff}
+#stopMenu{display:grid;gap:6px;width:230px}#stopMenu button{text-align:left;font-weight:500}
+#toast button{min-height:30px;margin-left:10px;padding:0 10px;background:transparent;color:inherit;border-color:currentColor}
 .stop[aria-current=step]{border:2px solid var(--accent);background:var(--accent);color:var(--on-accent)}
 #tip{position:absolute;z-index:50;width:300px;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);display:grid;gap:1px;font-size:12.5px}
 #tip .code{font-size:12px}
@@ -211,11 +227,28 @@ dialog{width:min(520px,calc(100vw - 24px));background:var(--surface);color:var(-
 #qrCode svg{width:100%;height:100%;display:block}#qrCode[hidden]{display:none}
 .qrwarn{color:var(--warn)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
+/* Password gate: the lock opens, then the gate and its opaque backdrop fade to reveal the site */
+#gate::backdrop{background:var(--bg)}
+#gate,#gate::backdrop{transition:opacity .7s ease}
+#gate.fading,#gate.fading::backdrop{opacity:0}
+.lock{display:block;width:76px;height:95px;margin:6px auto 2px;color:var(--accent);overflow:visible}
+.lock .shackle,.lock .kh{transform-box:view-box}
+.lock .shackle{transform-origin:46px 44px}
+.lock .kh{transform-origin:32px 55px}
+#gate.unlocking .lock .kh{animation:kh .35s ease-in-out forwards}
+#gate.unlocking .lock .shackle{animation:lift 1s .3s cubic-bezier(.45,0,.25,1) forwards}
+#gate.unlocking form > :not(.lock){opacity:.35;transition:opacity .4s ease}
+@keyframes kh{to{transform:rotate(90deg)}}
+/* pop up, then spin horizontally about the right leg so the shackle swings to the other side */
+@keyframes lift{35%{transform:translateY(-12px) scaleX(1)}100%{transform:translateY(-12px) scaleX(-1)}}
+.lock.shake{animation:shake .42s ease}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){#gate,#gate::backdrop{transition:none}.lock.shake{animation:none}}
 dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font:13px var(--mono)}
 #toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--surface);padding:9px 14px;border-radius:10px;font-size:14px}
 @media(max-width:900px){#back .long{display:none}}
-@media(max-width:980px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tile.mine{grid-column:1/-1}.setname{max-width:150px}}
-@media(max-width:700px){.tiles{grid-template-columns:minmax(0,1fr)}#back .long{display:none}.setname{display:none}}
+@media(max-width:980px){.setname{max-width:150px}}
+@media(max-width:700px){#back .long{display:none}.setname{display:none}}
 @media(max-width:599px){
   #work,#work.revealed{display:block;overflow:auto}
   #stem,#partsCol{overflow:visible;border:0}#stem{border-bottom:1px solid var(--line)}
@@ -233,102 +266,114 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   #partsCol .actions .ctext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #partsCol .actions .cicon{display:block;color:var(--accent)}
   #reveal{margin-left:auto}
-  .revealed .lead{width:auto;border:0}.tray{left:12px;right:12px;transform:none}
+  .revealed .lead{width:auto;border:0}
 }
 @media(prefers-reduced-motion:reduce){#work,.aligned{transition:none}#stops{scroll-behavior:auto}}
-@media print{.qinfo-btn{display:none}.qinfo-tip{display:flex!important;position:static;box-shadow:none;border:0;padding:0;margin-top:6px}body{overflow:visible}.view{position:static}.bar,.actions,.pnav,#find,.colhead{display:none!important}#work,#work.revealed{display:block}#stem,#partsCol{overflow:visible}.aligned{display:block}}
+@media print{#home,#papers,#topics{display:none!important}.qinfo-btn{display:none}.qinfo-tip{display:flex!important;position:static;box-shadow:none;border:0;padding:0;margin-top:6px}body{overflow:visible}.view{position:static}.bar,.actions,.pnav,.colhead{display:none!important}#work,#work.revealed{display:block}#stem,#partsCol{overflow:visible}.aligned{display:block}}
 </style>
 </head>
 <body>
 
-<!-- ======================= FIND ======================= -->
-<section id="find" class="view" aria-label="Find questions">
+<!-- ======================= HOME ======================= -->
+<section id="home" class="view" aria-label="Past papers">
   <div class="bar">
-    <a href="../index.html" style="flex:none;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none">← Home</a>
+    <a href="../index.html" class="backlink">← Home</a>
     <span class="brand">IB MAI HL Past Papers</span>
     <span class="muted" id="bankInfo" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
     <span class="spacer"></span>
-    <button id="resume" hidden></button>
     <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
   </div>
-  <main>
-    <div class="wrap">
+  <main class="pane">
+    <div class="wrap narrow">
       <div class="hero">
         <h1>What do you want to practise?</h1>
-        <p class="lede">Start a full paper, pick a topic, or tick exactly the questions you want below. Every question has a worked markscheme.</p>
+        <p class="lede">Every question comes with its markscheme, shown beside it when you ask for it.</p>
       </div>
-      <div class="tiles">
-        <div class="tile">
-          <h2>A full paper</h2>
-          <p class="sub">Work through a paper in exam order.</p>
-          <div class="row">
-            <label class="f">Session<select id="pSession"></select></label>
-            <label class="f">Time zone<select id="pZone"></select></label>
-            <label class="f">Paper<select id="pPaper"></select></label>
-          </div>
-          <ul class="mylist" id="pList" aria-label="Questions in this paper"></ul>
-          <button class="primary go" id="pStart"></button>
-        </div>
-        <div class="tile">
-          <h2>A topic</h2>
-          <p class="sub">Shows every question in that topic below. Narrow it or start straight away.</p>
-          <div class="topics" id="topics"></div>
-        </div>
-        <div class="tile mine">
-          <h2>My set</h2>
-          <p class="sub" id="mySub"></p>
-          <div id="myBody"></div>
-        </div>
+      <div class="cards2">
+        <a class="bigcard" href="#papers">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 22h14M18 29h14M18 36h9"/></svg>
+          <h2>Full paper</h2>
+          <p>Sit a past paper in exam order, one question at a time.</p>
+          <span class="go">Choose a paper →</span>
+        </a>
+        <a class="bigcard" href="#topics" id="toTopics">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="15" height="13" rx="3"/><rect x="27" y="8" width="15" height="13" rx="3"/><rect x="6" y="27" width="15" height="13" rx="3"/><rect x="27" y="27" width="15" height="13" rx="3"/><path d="M10 14.5l3 3 5-6M31 33.5l3 3 5-6" stroke-linecap="round"/></svg>
+          <h2>Choose topics</h2>
+          <p>Tick syllabus topics and practise every past-paper question on them.</p>
+          <span class="go">Open the topic map →</span>
+        </a>
       </div>
-
-      <div class="browse-head" id="browse">
-        <h2>Browse questions</h2>
-      </div>
-      <div class="filters" id="filters">
-        <div style="position:relative">
-          <button id="codesBtn" aria-haspopup="true" aria-expanded="false" aria-controls="codePanel">All syllabus codes</button>
-          <div id="codePanel" class="pop" hidden>
-            <input id="codeSearch" type="search" placeholder="Search codes, e.g. 4.17 or Poisson" aria-label="Search syllabus codes">
-            <div id="codeList"></div>
-            <div class="twobtn"><button id="codeClear">Clear</button><button class="primary" id="codeDone">Done</button></div>
-          </div>
-        </div>
-        <select id="fSession" aria-label="Session"></select>
-        <select id="fPaper" aria-label="Paper"><option value="">All papers</option><option value="1">Paper 1</option><option value="2">Paper 2</option><option value="3">Paper 3</option></select>
-        <button class="ghost" id="fClear">Clear filters</button>
-        <span class="count" id="count" role="status"></span>
-        <span class="spacer"></span>
-        <button id="startMatches" class="primary"></button>
-        <div class="chips" id="chips"></div>
-      </div>
-      <div class="grid" id="cards"></div>
-      <p class="note">Ticks are saved in this browser.</p>
+      <p class="resume-row"><button id="resume" hidden></button></p>
     </div>
   </main>
-  <div class="tray" id="tray" hidden>
-    <strong id="trayText"></strong><span class="muted" id="trayMeta" style="font-size:13px"></span>
-    <button id="trayClear">Clear</button>
-    <button class="primary" id="trayStart">Start my set</button>
+</section>
+
+<!-- ======================= FULL PAPER ======================= -->
+<section id="papers" class="view" aria-label="Choose a paper" hidden>
+  <div class="bar">
+    <a href="#home" class="backlink">← Back</a>
+    <span class="brand">Full paper</span>
+    <span class="spacer"></span>
+    <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
   </div>
+  <main class="pane">
+    <div class="wrap narrow">
+      <div class="hero"><h1>Choose a paper</h1><p class="lede">Newest sessions first. The paper opens at question 1.</p></div>
+      <div id="paperGrid"></div>
+    </div>
+  </main>
+</section>
+
+<!-- ======================= TOPICS ======================= -->
+<section id="topics" class="view" aria-label="Choose topics" hidden>
+  <div class="bar">
+    <button id="mapBack" class="ghost backlink" style="padding:0 6px">← Back</button>
+    <span class="brand" id="mapBrand">Choose topics</span>
+    <span class="spacer"></span>
+    <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
+  </div>
+  <main class="pane">
+    <div class="wrap">
+      <div class="hero"><h1 id="mapTitle">Choose your topics</h1></div>
+      <div class="tsum">
+        <span class="count" id="mapSum" role="status"></span>
+        <button class="ghost" id="mapClear">Clear selections</button>
+        <span class="spacer"></span>
+        <label class="switch"><input type="checkbox" id="partialT"> Include partial matches</label>
+        <button class="primary" id="mapGo">Show questions →</button>
+      </div>
+      <p class="muted hint" id="mapHint"></p>
+      <div id="strands"></div>
+    </div>
+  </main>
 </section>
 
 <!-- ======================= PRACTISE ======================= -->
 <section id="practise" class="view" aria-label="Practise" hidden>
   <div class="bar">
-    <button id="back" title="Back to Find questions">←<span class="long">&nbsp;Change questions</span></button>
+    <button id="back" title="Back to the start">←<span class="long">&nbsp;Change questions</span></button>
     <div class="setname"><b id="setName"></b><span id="setPos"></span></div>
     <nav id="stops" aria-label="Questions in this set"></nav>
+    <button id="addQ" class="editbtn" aria-label="Add questions to this set" title="Add questions"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+    <button id="delQ" class="editbtn" aria-label="Delete this question from the set" title="Delete this question from the set"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V3.8h4v1.7M5.5 5.5l.8 11h7.4l.8-11M8.5 8.5v5.5M11.5 8.5v5.5"/></svg></button>
     <button id="prevQ" aria-label="Previous question" style="width:44px;padding:0">←</button>
     <button id="nextQ" aria-label="Next question" style="width:44px;padding:0">→</button>
     <button id="qrBtn" aria-haspopup="dialog" aria-label="Open this set on your phone" title="Open this set on your phone" style="width:44px;padding:0"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M2 2h7v7H2zm1.6 1.6v3.8h3.8V3.6zM11 2h7v7h-7zm1.6 1.6v3.8h3.8V3.6zM2 11h7v7H2zm1.6 1.6v3.8h3.8v-3.8zM4.6 4.6h1.8v1.8H4.6zm8 0h1.8v1.8h-1.8zm-8 8h1.8v1.8H4.6zM11 11h2v2h-2zm2 2h2v2h-2zm2-2h3v2h-3zm-4 4h2v3h-2zm4 0h3v3h-2v-1h-1z"/></svg></button>
     <button id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-label="More options" style="width:44px;padding:0">⋯</button>
   </div>
   <div id="tip" hidden></div>
+  <span id="stopHint" hidden>Drag to reorder, or use Alt and the arrow keys. The context menu has more.</span>
+  <div class="pop" id="stopMenu" hidden>
+    <button data-sm="left">Move earlier</button>
+    <button data-sm="right">Move later</button>
+    <button data-sm="group" id="smGroup">Mark as partial match</button>
+  </div>
   <div class="pop menu" id="menu" hidden>
     <button data-act="theme">Theme…</button>
     <button data-act="print">Print this question</button>
     <button data-act="link">Copy set link</button>
     <button data-act="keys">Keyboard: ← → move, M markscheme</button>
+    <button data-act="keys">Reorder: drag a number, or Alt + ← →</button>
   </div>
   <article id="work" aria-label="Current question">
     <section id="stem" tabindex="0" aria-labelledby="qTitle">
@@ -339,7 +384,6 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
     <section id="partsCol" tabindex="0" aria-label="Parts and markscheme">
       <div class="actions">
         <div class="timer"><span id="clock">0:00</span><span id="target"></span><button id="tick">Start</button><button id="reset" class="icon" aria-label="Reset timer">↺</button></div>
-        <label class="check" title="Add to custom set"><input type="checkbox" id="inSet"> <span class="ctext">Add to custom set</span><svg class="cicon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></label>
         <span class="spacer"></span>
         <button class="primary" id="reveal" aria-pressed="false">Show markscheme</button>
       </div>
@@ -352,7 +396,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
       <div class="ms-body"></div>
     </section>
   </article>
-  <div id="done" hidden><div class="box"><h2>Set complete</h2><p class="muted" id="doneText"></p><button class="primary" id="doneFind">Choose more questions</button><button id="doneStay">Stay on this question</button></div></div>
+  <div id="done" hidden><div class="box"><h2>Set complete</h2><p class="muted" id="doneText"></p><button class="primary" id="doneFind">Choose more questions</button><button id="doneAdd">Add more to this set</button><button id="doneStay">Stay on this question</button></div></div>
 </section>
 
 <div class="pop themes" id="themes" hidden></div>
@@ -363,11 +407,13 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   <p class="qrwarn" id="qrLocal" hidden>This page is running on this computer (localhost), so the code will only open once the site is published.</p>
   <button class="primary" value="close">Done</button>
 </form></dialog>
+<dialog id="delDlg" aria-labelledby="delTitle"><form method="dialog" style="display:grid;gap:12px"><h2 id="delTitle" style="margin:0;font-size:19px">Delete this question?</h2><p class="muted" id="delText" style="margin:0;font-size:14.5px"></p><div class="row"><button value="cancel" autofocus>Cancel</button><button value="delete" class="danger">Delete question</button></div></form></dialog>
 <dialog id="share"><form method="dialog" style="display:grid;gap:10px"><h2 style="margin:0;font-size:18px">Set link</h2><p class="muted" style="margin:0;font-size:13.5px">On your published site this link opens straight into this set. Copy it from the box.</p><input id="shareUrl" readonly aria-label="Set link"><button class="primary">Done</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
 <dialog id="gate" aria-labelledby="gateTitle"><form id="gateForm" style="display:grid;gap:12px;padding:6px 4px">
-  <h2 id="gateTitle" style="margin:0;font-size:20px">IB MAI HL Past Papers</h2>
+  <svg class="lock" id="lock" viewBox="0 0 64 80" aria-hidden="true"><path class="shackle" d="M18 44V24a14 14 0 0 1 28 0v20" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><rect x="6" y="36" width="52" height="40" rx="10" fill="currentColor"/><g class="kh"><circle cx="32" cy="52" r="5.5" fill="var(--surface)"/><rect x="30" y="52" width="4" height="11" rx="2" fill="var(--surface)"/></g></svg>
+  <h2 id="gateTitle" style="margin:0;font-size:20px;text-align:center">IB MAI HL Past Papers</h2>
   <label for="gatePw" class="muted" style="font-size:14px">Enter the password to open the questions.</label>
   <input id="gatePw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
   <p id="gateErr" role="alert" style="margin:0;color:var(--warn);font-size:13.5px" hidden></p>
@@ -409,28 +455,42 @@ const vault = (() => {
   }
   const dlg = document.getElementById('gate'), pw = document.getElementById('gatePw'), err = document.getElementById('gateErr'), go = document.getElementById('gateGo');
   const say = m => { err.textContent = m; err.hidden = !m; };
-  async function attempt(value) {
+  const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function attempt(value, animate) {
     if (!value || !casing(value)) return false;
     key = await derive(value);
     try { await bytes('data/manifest.json'); }
     catch (e) { if (e.name === 'OperationError') return false; throw e; }
     try { sessionStorage.setItem('mai-pp:pw', value); } catch (e) {}
     open();
-    dlg.dataset.open = '1'; dlg.close();
+    dlg.dataset.open = '1';
+    if (animate && motion()) {
+      pw.blur(); dlg.classList.add('unlocking');
+      await wait(1350);
+      dlg.classList.add('fading');
+      await wait(720);
+    }
+    dlg.close(); dlg.classList.remove('unlocking', 'fading');
     return true;
   }
   dlg.addEventListener('cancel', e => e.preventDefault());
   dlg.addEventListener('close', () => { if (!dlg.dataset.open) dlg.showModal(); });
   document.getElementById('gateForm').addEventListener('submit', async e => {
     e.preventDefault(); say(''); go.disabled = true;
-    try { if (!await attempt(pw.value.trim())) { say('That password is not right.'); pw.select(); } }
+    try {
+      if (!await attempt(pw.value.trim(), true)) {
+        say('That password is not right.'); pw.select();
+        const l = document.getElementById('lock'); l.classList.remove('shake'); void l.getBoundingClientRect(); l.classList.add('shake');
+      }
+    }
     catch (x) { say('The questions could not load. Check your connection and try again.'); }
     go.disabled = false;
   });
   let kept = null;
   try { kept = sessionStorage.getItem('mai-pp:pw'); } catch (e) {}
   dlg.showModal();
-  if (kept) attempt(kept).catch(() => {});
+  if (kept) attempt(kept, false).catch(() => {});
   return {unlocked, json, hydrate};
 })();
 </script>
@@ -448,8 +508,7 @@ const store = {
 const THEMES = {exam:['Exam Paper','#eef0f3','#1d4f91'],night:['Night Study','#0e1115','#f2b84b'],mint:['Mint','#eaf4ef','#0b7350'],blueprint:['Blueprint','#0c2640','#7fd1ff'],sunrise:['Sunrise','#fff4e8','#b83d0b']};
 const TOPICS = {1:'Number and algebra',2:'Functions',3:'Geometry and trigonometry',4:'Statistics and probability',5:'Calculus'};
 const S = {
-  Q: [], SY: {}, byId: new Map(), full: new Map(), files: {}, loaded: new Set(), saved: new Set(store.get('saved', [])),
-  f: {codes: new Set(), session: '', paper: ''}, topic: null,
+  Q: [], SY: {}, byId: new Map(), full: new Map(), files: {}, loaded: new Set(),
   set: store.get('set', null), idx: 0, seen: new Set(), revealed: false,
   timer: {el: 0, t0: null}, theme: store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'exam')
 };
@@ -460,7 +519,7 @@ const topicOf = c => Math.floor(num(c) / 100);
 const top = q => q.topCode || q.codes.reduce((a, b) => (b.startsWith('AHL') * 1000 + num(b)) > (a.startsWith('AHL') * 1000 + num(a)) ? b : a);
 const short = s => s.replace('November', 'Nov');
 const src = q => [short(q.session), q.zone, 'Paper ' + q.paper, 'Q' + q.number].filter(Boolean).join(' · ');
-const toast = m => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); };
+const toast = (m, undo) => { const t = $('toast'); t.textContent = m; if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { t.hidden = true; undo(); }; t.append(b); } t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, undo ? 6000 : 2600); };
 function math(el) {
   if (!window.renderMathInElement) return;
   const D = '', w1 = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -500,92 +559,124 @@ function renderThemes() {
     `<button data-k="${k}" aria-pressed="${k === S.theme}"><span class="sw" style="background:${bg}"><i style="background:${ac}"></i></span>${n}</button>`).join('');
 }
 
-/* ---------- FIND ---------- */
-function matches() {
-  const {codes, session, paper} = S.f;
-  return S.Q.filter(q => (!session || q.session === session) && (!paper || String(q.paper) === paper) && (!codes.size || q.codes.some(c => codes.has(c))));
-}
-function sessions() { return [...new Set(S.Q.map(q => q.session))]; }
-function paperQs(s, z, p) { return S.Q.filter(q => q.session === s && (q.zone || '') === z && String(q.paper) === p).sort((a, b) => a.number - b.number); }
-function renderPaperTile() {
-  const s = $('pSession').value, zones = [...new Set(S.Q.filter(q => q.session === s).map(q => q.zone || ''))];
-  const avail = [1, 2, 3].filter(n => S.Q.some(q => q.session === s && q.paper === n)).map(String);
-  if (avail.length && !avail.includes($('pPaper').value)) $('pPaper').value = avail[0];
-  const zSel = $('pZone'), keepZ = zSel.value;
-  zSel.innerHTML = zones.map(z => `<option value="${esc(z)}">${z ? esc(z) : 'Single paper'}</option>`).join('');
-  zSel.value = zones.includes(keepZ) ? keepZ : zones[0]; zSel.disabled = zones.length < 2;
-  const qs = paperQs(s, zSel.value, $('pPaper').value), mk = qs.reduce((a, q) => a + q.marks, 0);
-  $('pStart').textContent = qs.length ? `Start · ${qs.length} questions · ${mk} marks` : 'No questions for this paper';
-  $('pStart').disabled = !qs.length;
-  $('pList').innerHTML = qs.slice(0, 5).map(q => `<li><span>Q${q.number} · ${esc(q.title)}</span><span class="muted mono" style="font-size:12px">${q.marks}</span></li>`).join('') + (qs.length > 5 ? `<li class="muted"><span>and ${qs.length - 5} more</span></li>` : '');
-}
-function renderTopics() {
-  $('topics').innerHTML = Object.entries(TOPICS).map(([t, n]) => {
-    const c = S.Q.filter(q => q.codes.some(x => topicOf(x) == t)).length;
-    return `<button data-t="${t}" aria-pressed="${S.topic == t}"><b>${t}</b><span>${n}</span><span class="n">${c} Qs</span></button>`;
-  }).join('');
-}
-function renderMine() {
-  const ids = [...S.saved].filter(id => S.byId.has(id)), qs = ids.map(id => S.byId.get(id));
-  $('mySub').textContent = qs.length ? `${qs.length} question${qs.length > 1 ? 's' : ''} ticked · ${qs.reduce((a, q) => a + q.marks, 0)} marks` : 'Tick questions in the list below to build your own set.';
-  $('myBody').innerHTML = qs.length
-    ? `<ul class="mylist">${qs.slice(0, 4).map(q => `<li><span>${esc(q.title)}</span><span class="muted mono" style="font-size:12px">${esc(top(q))}</span></li>`).join('')}${qs.length > 4 ? `<li class="muted"><span>and ${qs.length - 4} more</span></li>` : ''}</ul>
-       <div class="twobtn"><button id="myClear">Clear</button><button class="primary" id="myStart">Start my set</button></div>`
-    : `<div class="empty">Nothing ticked yet. Your ticks are kept on this device, so you can come back later.</div>`;
-  const tray = $('tray');
-  tray.hidden = !qs.length;
-  $('trayText').textContent = `${qs.length} in my set`;
-  $('trayMeta').textContent = `${qs.reduce((a, q) => a + q.marks, 0)} marks · about ${qs.reduce((a, q) => a + q.marks, 0)} min`;
-}
-function renderCodeList() {
-  const term = $('codeSearch').value.trim().toLowerCase();
-  const codes = Object.keys(S.SY).sort((a, b) => num(a) - num(b));
-  const html = Object.entries(TOPICS).map(([t, name]) => {
-    const list = codes.filter(c => topicOf(c) == t && (!term || (c + ' ' + S.SY[c]).toLowerCase().includes(term)));
-    if (!list.length) return '';
-    const all = list.every(c => S.f.codes.has(c));
-    return `<fieldset><legend class="muted" style="font-size:12px;font-weight:700;padding:4px 4px 0">Topic ${t} · ${name}</legend>
-      <label class="topicall"><input type="checkbox" data-topic="${t}" ${all ? 'checked' : ''}> All of topic ${t}</label>
-      ${list.map(c => `<label><input type="checkbox" value="${esc(c)}" ${S.f.codes.has(c) ? 'checked' : ''}><span><b class="code">${esc(c)}</b> · ${esc(S.SY[c])}</span><span class="n">${S.Q.filter(q => q.codes.includes(c)).length}</span></label>`).join('')}</fieldset>`;
-  }).join('');
-  $('codeList').innerHTML = html || '<p class="muted" style="padding:8px">No codes match.</p>';
-}
-function renderFilters() {
-  const n = S.f.codes.size;
-  $('codesBtn').textContent = n ? `${n} syllabus code${n > 1 ? 's' : ''}` : 'All syllabus codes';
-  const chips = [], used = new Set();
-  for (const t of Object.keys(TOPICS)) {
-    const all = Object.keys(S.SY).filter(c => topicOf(c) == t);
-    if (all.length && all.every(c => S.f.codes.has(c))) { all.forEach(c => used.add(c)); chips.push(`<button class="chip" data-topicchip="${t}" aria-label="Remove topic ${t}">Topic ${t} · ${esc(TOPICS[t])} ×</button>`); }
-  }
-  [...S.f.codes].filter(c => !used.has(c)).sort((a, b) => num(a) - num(b)).forEach(c => chips.push(`<button class="chip" data-code="${esc(c)}" aria-label="Remove ${esc(c)}">${esc(c)} · ${esc(S.SY[c])} ×</button>`));
-  $('chips').innerHTML = chips.join('');
-  $('fSession').value = S.f.session; $('fPaper').value = S.f.paper;
-}
-function renderCards() {
-  const m = matches();
-  $('count').textContent = `${m.length} of ${S.Q.length} questions`;
-  $('startMatches').textContent = `Practise these ${m.length}`;
-  $('startMatches').disabled = !m.length;
-  let html = '', last = '';
-  for (const q of m) {
-    const g = `${q.session}${q.zone ? ' · ' + q.zone : ''} · Paper ${q.paper}`;
-    if (g !== last) { html += `<div class="group-h"><span>${esc(g)}</span><hr><button data-tickgroup="${esc(g)}">Tick all</button></div>`; last = g; }
-    const t = top(q);
-    html += `<label class="card"><input type="checkbox" value="${esc(q.id)}" ${S.saved.has(q.id) ? 'checked' : ''}>
-      <span style="display:grid;gap:2px"><span class="d"><b class="code">${esc(t)}</b> · ${esc(S.SY[t])}</span>
-      <span class="t">${esc(q.title)}</span><span class="s">${esc(src(q))} · ${q.marks} marks</span>
-      <span class="c">${q.codes.length > 1 ? 'Also: ' + esc(q.codes.filter(c => c !== t).join(', ')) : ''}</span></span></label>`;
-  }
-  $('cards').innerHTML = html || '<div class="empty" style="grid-column:1/-1">No questions match these filters. Try clearing one.</div>';
-}
-function renderFind() {
+/* ---------- syllabus (full MAI list; the bank's own descriptions win) ---------- */
+const ALLCODES = {
+  'SL 1.1':'Standard form','SL 1.2':'Arithmetic sequences and series','SL 1.3':'Geometric sequences and series','SL 1.4':'Financial applications','SL 1.5':'Exponents and logarithms','SL 1.6':'Approximation and error','SL 1.7':'Amortization and annuities','SL 1.8':'Systems of linear equations',
+  'AHL 1.9':'Laws of logarithms','AHL 1.10':'Rational exponents','AHL 1.11':'Infinite geometric series','AHL 1.12':'Complex numbers: Cartesian form','AHL 1.13':'Complex numbers: polar and Euler form','AHL 1.14':'Matrices','AHL 1.15':'Eigenvalues and eigenvectors',
+  'SL 2.1':'Equations of straight lines','SL 2.2':'Functions, domain and range','SL 2.3':'Graphing functions','SL 2.4':'Key features of graphs','SL 2.5':'Modelling with functions','SL 2.6':'Modelling skills',
+  'AHL 2.7':'Composite and inverse functions','AHL 2.8':'Transformations of graphs','AHL 2.9':'Modelling with further functions','AHL 2.10':'Scaling and linearizing data',
+  'SL 3.1':'3D distance, volume and surface area','SL 3.2':'Trigonometry in triangles','SL 3.3':'Applications of trigonometry','SL 3.4':'Arcs and sectors','SL 3.5':'Perpendicular bisectors','SL 3.6':'Voronoi diagrams',
+  'AHL 3.7':'Radian measure','AHL 3.8':'Unit circle and trig equations','AHL 3.9':'Matrix transformations','AHL 3.10':'Vectors','AHL 3.11':'Vector equations of lines','AHL 3.12':'Vector kinematics','AHL 3.13':'Scalar and vector products','AHL 3.14':'Graph theory','AHL 3.15':'Adjacency matrices and walks','AHL 3.16':'Tree and cycle algorithms',
+  'SL 4.1':'Sampling and data','SL 4.2':'Presenting data','SL 4.3':'Measures of centre and spread','SL 4.4':'Linear correlation and regression','SL 4.5':'Probability concepts','SL 4.6':'Venn and tree diagrams','SL 4.7':'Discrete random variables','SL 4.8':'Binomial distribution','SL 4.9':'Normal distribution','SL 4.10':"Spearman's rank correlation",'SL 4.11':'χ² and t-tests',
+  'AHL 4.12':'Data collection design','AHL 4.13':'Non-linear regression','AHL 4.14':'Linear combinations of random variables','AHL 4.15':'Central limit theorem','AHL 4.16':'Confidence intervals','AHL 4.17':'Poisson distribution','AHL 4.18':'Further hypothesis testing','AHL 4.19':'Transition matrices and Markov chains',
+  'SL 5.1':'Limits and rates of change','SL 5.2':'Increasing and decreasing functions','SL 5.3':'Differentiating polynomials','SL 5.4':'Tangents and normals','SL 5.5':'Introduction to integration','SL 5.6':'Stationary points','SL 5.7':'Optimisation','SL 5.8':'Trapezoidal rule',
+  'AHL 5.9':'Further differentiation','AHL 5.10':'Second derivatives','AHL 5.11':'Further integration','AHL 5.12':'Areas and volumes of revolution','AHL 5.13':'Kinematics','AHL 5.14':'Differential equations','AHL 5.15':'Slope fields','AHL 5.16':"Euler's method",'AHL 5.17':'Phase portraits','AHL 5.18':'Second-order differential equations'
+};
+const allCodes = () => Object.keys(Object.assign({}, ALLCODES, S.SY)).filter(c => /^(SL|AHL) \d+\.\d+$/.test(c)).sort((a, b) => num(a) - num(b));
+const desc = c => S.SY[c] || ALLCODES[c] || '';
+const level = c => c.startsWith('AHL') ? 'HL' : 'SL';
+const sessKey = s => { const [m, y] = String(s).split(' '); return (+y || 0) * 12 + (/^N/.test(m) ? 11 : 5); };
+const saveSet = () => store.set('set', S.set);
+
+/* ---------- HOME ---------- */
+function sessions() { return [...new Set(S.Q.map(q => q.session))].sort((a, b) => sessKey(b) - sessKey(a)); }
+function renderHome() {
   $('bankInfo').textContent = `${S.Q.length} questions · ${sessions().map(short).join(', ')}`;
   const r = $('resume');
-  if (S.set && S.set.ids.length) { r.hidden = false; r.textContent = `Resume: ${S.set.name} (${S.set.idx + 1}/${S.set.ids.length})`; } else r.hidden = true;
-  renderTopics(); renderMine(); renderFilters(); renderCards(); renderPaperTile();
+  if (S.set && S.set.ids.length) { r.hidden = false; r.textContent = `Resume: ${S.set.name} · Q${S.set.idx + 1} of ${S.set.ids.length} →`; } else r.hidden = true;
 }
-function refreshFind() { renderTopics(); renderFilters(); renderCards(); }
+
+/* ---------- FULL PAPER ---------- */
+function paperQs(s, z, p) { return S.Q.filter(q => q.session === s && (q.zone || '') === z && String(q.paper) === String(p)).sort((a, b) => a.number - b.number); }
+/* one row per session; columns grouped by time zone, each with P1 P2 P3 */
+function renderPapers() {
+  const ss = sessions();
+  if (!ss.length) { $('paperGrid').innerHTML = '<div class="empty">No papers in the bank yet.</div>'; return; }
+  const zones = [...new Set(S.Q.map(q => q.zone || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, undefined, {numeric: true}));
+  const zname = z => z || 'One paper set';
+  const head = `<tr><th scope="col"><span class="sr">Session</span></th>${zones.map(z => `<th scope="colgroup" colspan="3" class="zh">${esc(zname(z))}</th>`).join('')}</tr>`;
+  const rows = ss.map(s => `<tr><th scope="row">${esc(s)}</th>${zones.map(z => [1, 2, 3].map((p, j) => `<td${j === 0 ? ' class="gs"' : ''}>${paperQs(s, z, p).length
+    ? `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}">P${p}</button>` : ''}</td>`).join('')).join('')}</tr>`).join('');
+  $('paperGrid').innerHTML = `<div class="ptable-wrap"><table class="ptable"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- TOPIC MAP ---------- */
+/* A question is a strong match when its main (most advanced) code is ticked,
+   and a partial match when a ticked code appears anywhere else in it. */
+const M = {codes: new Set(), partial: store.get('partial', true), add: false};
+const usable = c => M.partial ? S.Q.some(q => q.codes.includes(c)) : S.Q.some(q => top(q) === c);
+function topicSet(codes, partial, exclude) {
+  const key = (q, c) => [num(c), -sessKey(q.session), +q.paper, +q.number];
+  const cmp = (a, b) => { for (let i = 0; i < 4; i++) if (a.k[i] !== b.k[i]) return a.k[i] - b.k[i]; return 0; };
+  const strong = [], weak = [];
+  for (const q of S.Q) {
+    if (exclude && exclude.has(q.id)) continue;
+    const t = top(q);
+    if (codes.has(t)) strong.push({id: q.id, k: key(q, t)});
+    else if (partial) { const hit = q.codes.filter(c => codes.has(c)).sort((a, b) => num(a) - num(b))[0]; if (hit) weak.push({id: q.id, k: key(q, hit)}); }
+  }
+  return {strong: strong.sort(cmp).map(x => x.id), weak: weak.sort(cmp).map(x => x.id)};
+}
+/* ticks on dashed (unusable) topics are kept, so flipping the toggle back restores them, but they don't count */
+const ticked = () => new Set([...M.codes].filter(usable));
+const mapResult = () => topicSet(ticked(), M.partial, M.add && S.set ? new Set(S.set.ids) : null);
+function mapName(codes) {
+  const list = [...codes].sort((a, b) => num(a) - num(b));
+  for (const [t, n] of Object.entries(TOPICS)) {
+    const en = allCodes().filter(c => topicOf(c) == t && usable(c));
+    if (en.length && en.length === list.length && en.every(c => codes.has(c))) return `Topic ${t} · ${n}`;
+  }
+  if (list.length === 1) return `${list[0]} · ${desc(list[0])}`;
+  return list.length <= 3 ? list.join(', ') : `${list.length} topics`;
+}
+function renderMap(focusVal) {
+  const codes = allCodes();
+  $('mapTitle').textContent = M.add ? 'Add questions to your set' : 'Choose your topics';
+  $('mapBrand').textContent = M.add ? 'Add questions' : 'Choose topics';
+  $('mapBack').textContent = M.add ? '← Back to my set' : '← Back';
+  $('partialT').checked = M.partial;
+  $('mapHint').textContent = M.partial
+    ? 'Questions whose main topic you ticked come first. After a divider come partial matches: questions where a ticked topic appears in one part. Dashed topics have no past-paper questions yet.'
+    : 'Only questions whose main topic you ticked are included. Dashed topics have no questions with that main topic yet.';
+  const tickWord = (n, of) => n === of && of ? 'untick' : 'tick';
+  $('strands').innerHTML = Object.entries(TOPICS).map(([t, name]) => {
+    const inT = codes.filter(c => topicOf(c) == t), en = inT.filter(usable), tk = en.filter(c => M.codes.has(c)).length;
+    const col = lv => {
+      const list = inT.filter(c => level(c) === lv), le = list.filter(usable), lt = le.filter(c => M.codes.has(c)).length;
+      if (!list.length) return '<div class="col"></div>';
+      return `<div class="col"><button class="col-h" data-col="${t}|${lv}" ${le.length ? '' : 'disabled'}><b>${lv}</b><span>${lt} of ${le.length} ticked. Click to ${tickWord(lt, le.length)} all ${lv}</span></button>
+        ${list.map(c => { const ok = usable(c); return `<label class="ctile${ok ? '' : ' off'}"><input type="checkbox" value="${esc(c)}" ${ok && M.codes.has(c) ? 'checked' : ''} ${ok ? '' : 'disabled'}><span><span class="cd">${esc(c)}</span><span class="nm">${esc(desc(c))}</span>${ok ? '' : '<span class="ne">Not yet examined</span>'}</span></label>`; }).join('')}</div>`;
+    };
+    return `<section class="strand" aria-label="${esc(name)}"><button class="strand-h" data-strand="${t}" ${en.length ? '' : 'disabled'}><b>${esc(name)}</b><span>${tk} of ${en.length} ticked. Click to ${tickWord(tk, en.length)} the whole strand</span></button><div class="strand-cols">${col('SL')}${col('HL')}</div></section>`;
+  }).join('');
+  renderMapSum();
+  if (focusVal) { const el = $('strands').querySelector(`input[value="${CSS.escape(focusVal)}"]`) || $('strands').querySelector(`[data-strand="${CSS.escape(focusVal)}"],[data-col="${CSS.escape(focusVal)}"]`); if (el) el.focus(); }
+}
+function renderMapSum() {
+  const r = mapResult(), n = r.strong.length + r.weak.length, k = ticked().size;
+  $('mapSum').innerHTML = `<b>${k}</b> topic${k === 1 ? '' : 's'} ticked, <b>${n}</b> question${n === 1 ? '' : 's'}` + (M.partial && r.weak.length ? ` <span class="muted">(${r.strong.length} main, ${r.weak.length} partial)</span>` : '');
+  $('mapGo').textContent = M.add ? `Add ${n} question${n === 1 ? '' : 's'} →` : 'Show questions →';
+  $('mapGo').disabled = !n;
+  $('mapClear').disabled = !k;
+}
+function toggleCodes(list) {
+  const all = list.length && list.every(c => M.codes.has(c));  // list is already limited to usable topics
+  list.forEach(c => all ? M.codes.delete(c) : M.codes.add(c));
+}
+function mapGo() {
+  const r = mapResult(), n = r.strong.length + r.weak.length;
+  if (!n) return;
+  if (M.add && S.set) {
+    const s = S.set, curId = s.ids[s.idx];
+    if (s.split != null) { const strong = s.ids.slice(0, s.split).concat(r.strong); s.ids = strong.concat(s.ids.slice(s.split), r.weak); s.split = strong.length; }
+    else s.ids = s.ids.concat(r.strong, r.weak);
+    s.idx = Math.max(0, s.ids.indexOf(curId)); M.add = false; M.codes.clear(); saveSet();
+    location.hash = 'practise';
+    toast(`Added ${n} question${n === 1 ? '' : 's'} to the end of your set`);
+  } else {
+    startSet(r.strong.concat(r.weak), mapName(ticked()), 0, M.partial && r.weak.length ? r.strong.length : null);
+  }
+}
 
 /* ---------- PRACTISE ---------- */
 /* Set links are packed so the QR code stays easy to scan: m26z1p1.1-16_m25z2p2.3.5 */
@@ -618,12 +709,13 @@ function setLink() {
   const packed = packIds(S.set.ids);
   if (packed) u.searchParams.set('s', packed); else u.searchParams.set('set', S.set.ids.join(','));
   if (S.set.idx) u.searchParams.set('q', String(S.set.idx + 1));
+  if (S.set.split != null) u.searchParams.set('d', String(S.set.split));
   u.searchParams.set('n', S.set.name);
   return u.toString() + '#practise';
 }
-function startSet(ids, name, idx = 0) {
+function startSet(ids, name, idx = 0, split = null) {
   if (!ids.length) return;
-  S.set = {ids, name, idx}; S.seen = new Set(); S.revealed = false; store.set('set', S.set);
+  S.set = {ids, name, idx, split}; S.seen = new Set(); S.revealed = false; store.set('set', S.set);
   if (location.hash === '#practise') route(); else location.hash = 'practise';
 }
 const cur = () => S.full.get(S.set.ids[S.set.idx]);
@@ -636,10 +728,108 @@ function ensureData(ids) {
     S.loaded.add(f); for (const q of d.questions) S.full.set(q.id, q);
   })));
 }
-function renderStops() {
-  $('stops').innerHTML = S.set.ids.map((id, i) => `<button class="stop${S.seen.has(id) ? ' seen' : ''}" data-i="${i}" ${i === S.set.idx ? 'aria-current="step"' : ''} aria-label="Question ${i + 1}: ${esc(S.byId.get(id).title)}">${i + 1}</button>`).join('');
-  const c = $('stops').querySelector('[aria-current]');
-  if (c) c.scrollIntoView({inline: 'center', block: 'nearest'});
+/* one square marker before each group: two interlocking puzzle pieces, same colour for main matches, different colours for partial */
+const PZ = '<svg viewBox="0 0 44 44" aria-hidden="true"><path class="a" d="M10 0H21V17A5 5 0 0 1 21 27V44H10A10 10 0 0 1 0 34V10A10 10 0 0 1 10 0Z"/><path class="b" d="M23 0H34A10 10 0 0 1 44 10V34A10 10 0 0 1 34 44H23V28.708A7 7 0 0 0 23 15.292Z"/></svg>';
+function renderStops(focusI) {
+  const s = S.set, sp = s.split;
+  let h = '';
+  s.ids.forEach((id, i) => {
+    if (sp != null && i === 0 && sp > 0) h += `<span class="grp" role="img" aria-label="Main matches start here" title="Main matches: the question's main topic is one you ticked">${PZ}</span>`;
+    if (sp != null && i === sp) h += (i > 0 ? '<span class="divider" aria-hidden="true"></span>' : '') + `<span class="grp weak" role="img" aria-label="Partial matches start here" title="Partial matches: a ticked topic appears, but is not the main one">${PZ}</span>`;
+    const part = sp != null && i >= sp;
+    h += `<button class="stop${S.seen.has(id) ? ' seen' : ''}${part ? ' partial' : ''}" data-i="${i}" ${i === s.idx ? 'aria-current="step"' : ''} aria-describedby="stopHint" aria-label="Question ${i + 1}${sp == null ? '' : part ? ', partial match' : ', main match'}: ${esc(S.byId.get(id).title)}">${i + 1}</button>`;
+  });
+  $('stops').innerHTML = h;
+  $('delQ').disabled = s.ids.length < 2;
+  const c = focusI != null ? $('stops').querySelector(`.stop[data-i="${focusI}"]`) : $('stops').querySelector('[aria-current]');
+  if (c) { c.scrollIntoView({inline: 'center', block: 'nearest'}); if (focusI != null) c.focus(); }
+}
+function askDelete() {
+  const s = S.set; if (s.ids.length < 2) return;
+  $('delText').textContent = `Question ${s.idx + 1}, "${S.byId.get(s.ids[s.idx]).title}", will be removed from ${s.name}. You can undo straight after.`;
+  $('delDlg').returnValue = '';
+  $('delDlg').showModal();
+}
+/* ---------- editing the set ---------- */
+function snapshot() { const b = JSON.parse(JSON.stringify(S.set)); return () => { S.set = b; saveSet(); renderQuestion(); }; }
+/* move the question at `from` so it ends at index `to`; `group` ('s' or 'p') says which side of the divider it lands on */
+function moveStop(from, to, group, focus) {
+  const s = S.set, curId = s.ids[s.idx], id = s.ids[from], arr = s.ids.slice();
+  arr.splice(from, 1);
+  to = Math.max(0, Math.min(arr.length, to));
+  if (s.split != null) {
+    let sp = s.split - (from < s.split ? 1 : 0);
+    const strong = group ? group === 's' : to <= sp && !(to === sp && from >= s.split && to >= from);
+    to = strong ? Math.min(to, sp) : Math.max(to, sp);
+    s.split = strong ? sp + 1 : sp;
+  }
+  arr.splice(to, 0, id);
+  s.ids = arr; s.idx = arr.indexOf(curId); saveSet();
+  renderStops(focus ? to : null); $('setPos').textContent = `Q${s.idx + 1} of ${s.ids.length}`;
+}
+function regroup(i) {
+  const s = S.set; if (s.split == null) return;
+  const strong = i < s.split, undo = snapshot();
+  moveStop(i, strong ? s.split - 1 : s.split, strong ? 'p' : 's', true);
+  toast(strong ? 'Marked as a partial match' : 'Marked as a main match', undo);
+}
+function removeStop(i) {
+  const s = S.set;
+  if (s.ids.length < 2) return;
+  const undo = snapshot(), curId = s.ids[s.idx], title = S.byId.get(s.ids[i]).title;
+  s.ids.splice(i, 1);
+  if (s.split != null && i < s.split) s.split--;
+  if (s.ids.indexOf(curId) < 0) { s.idx = Math.min(i, s.ids.length - 1); S.revealed = false; saveSet(); renderQuestion(); }
+  else { s.idx = s.ids.indexOf(curId); saveSet(); renderStops(); $('setPos').textContent = `Q${s.idx + 1} of ${s.ids.length}`; }
+  toast(`Removed "${title}"`, undo);
+}
+function openStopMenu(i) {
+  S.menuI = i;
+  const b = $('stops').querySelector(`.stop[data-i="${i}"]`); if (!b) return;
+  $('stopMenu').querySelector('[data-sm="left"]').disabled = i === 0;
+  $('stopMenu').querySelector('[data-sm="right"]').disabled = i === S.set.ids.length - 1;
+  const g = $('smGroup'); g.hidden = S.set.split == null; g.textContent = i < S.set.split ? 'Mark as partial match' : 'Mark as main match';
+  $('tip').hidden = true;
+  popover($('stopMenu'), b, true);
+  const first = $('stopMenu').querySelector('button:not(:disabled):not([hidden])'); if (first) first.focus();
+}
+/* drag to reorder: mouse drags after a small move, touch after a long press (a long press without moving opens the menu) */
+const D = {};
+function dragStart(i, x, y) {
+  Object.assign(D, {on: true, from: i, target: null});
+  D.w = $('stops').querySelectorAll('.stop')[i]; D.w.classList.add('dragging');
+  D.g = document.createElement('div'); D.g.className = 'ghost-stop'; D.g.textContent = i + 1; document.body.append(D.g);
+  D.ins = document.createElement('span'); D.ins.id = 'ins'; $('stops').append(D.ins);
+  $('tip').hidden = true; closePops(); dragMove(x, y);
+}
+function dragMove(x, y) {
+  const bar = $('stops'), br = bar.getBoundingClientRect();
+  D.g.style.left = x + 'px'; D.g.style.top = y + 'px';
+  if (x < br.left + 40) bar.scrollLeft -= 14; else if (x > br.right - 40) bar.scrollLeft += 14;
+  const others = [...bar.querySelectorAll('.stop')].filter(w => w !== D.w);
+  let k = others.filter(w => { const r = w.getBoundingClientRect(); return r.left + r.width / 2 < x; }).length, group = null;
+  const s = S.set;
+  if (s.split != null) {
+    const dv = bar.querySelector('.divider');
+    group = dv ? (x < dv.getBoundingClientRect().left + dv.offsetWidth / 2 ? 's' : 'p') : 's';
+    const sp = s.split - (D.from < s.split ? 1 : 0);
+    k = group === 's' ? Math.min(k, sp) : Math.max(k, sp);
+  }
+  D.target = {k, group};
+  const left = (group === 's' && s.split != null && k === s.split - (D.from < s.split ? 1 : 0) && k > 0) || k >= others.length
+    ? (others[k - 1] ? others[k - 1].offsetLeft + others[k - 1].offsetWidth + 1 : 0)
+    : others[k].offsetLeft - 4;
+  D.ins.style.left = left + 'px';
+}
+function dragEnd(apply) {
+  if (!D.on) return;
+  D.on = false; D.w.classList.remove('dragging'); D.g.remove(); D.ins.remove();
+  D.just = true; setTimeout(() => D.just = false, 60);
+  if (apply && D.target) {
+    const s = S.set, before = s.ids.join() + '|' + s.split, undo = snapshot();
+    moveStop(D.from, D.target.k, D.target.group);
+    if (s.ids.join() + '|' + s.split !== before) toast('Set reordered', undo);
+  }
 }
 function renderQuestion() {
   const q = cur(), t = top(q);
@@ -674,7 +864,6 @@ function renderQuestion() {
   if (q.tail && q.tail.length) rows += `<div class="lead">${q.tail.map(block).join('')}</div>`;
   $('parts').innerHTML = rows;
   math($('stem')); math($('parts'));
-  $('inSet').checked = S.saved.has(q.id);
   $('nextB').textContent = S.set.idx < S.set.ids.length - 1 ? 'Next question →' : 'Finish set';
   $('prevB').disabled = $('prevQ').disabled = S.set.idx === 0;
   S.timer = {el: 0, t0: null}; renderTimer();
@@ -752,20 +941,29 @@ function renderTimer() {
 }
 function showTip(btn) {
   const q = S.byId.get(S.set.ids[+btn.dataset.i]), t = top(q), tip = $('tip');
-  tip.innerHTML = `<span class="code">Q${+btn.dataset.i + 1} · ${esc(t)}</span><span class="muted">${esc(S.SY[t])}</span><span class="s">${esc(src(q))} · ${q.marks} marks</span><span class="t">${esc(q.title)}</span>`;
+  tip.innerHTML = `<span class="code">Q${+btn.dataset.i + 1} · ${esc(t)}</span><span class="muted">${esc(S.SY[t])}</span><span class="s">${esc(src(q))} · ${q.marks} marks</span><span class="t">${esc(q.title)}</span>${S.set.split == null ? '' : +btn.dataset.i >= S.set.split ? '<span class="muted">Partial match: a ticked topic appears, but is not the main one</span>' : '<span class="muted">Main match: the question\'s main topic is one you ticked</span>'}`;
   tip.hidden = false;
   const r = btn.getBoundingClientRect();
   tip.style.top = (r.bottom + 8) + 'px'; tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - 150, innerWidth - 308)) + 'px';
 }
 
 /* ---------- routing ---------- */
+const VIEWS = ['home', 'papers', 'topics', 'practise'];
 function route() {
   closePops(); $('tip').hidden = true; $('done').hidden = true;
-  const practise = location.hash === '#practise' && S.set && S.set.ids.length;
-  $('find').hidden = !!practise; $('practise').hidden = !practise;
-  if (practise) ensure(S.set.ids).then(() => { S.set.ids = S.set.ids.filter(id => S.full.has(id)); renderQuestion(); })
-    .catch(() => toast('This set could not load. Check your connection and try again.'));
-  else renderFind();
+  let v = location.hash.slice(1) || 'home';
+  if (!VIEWS.includes(v)) v = 'home';
+  if (v === 'practise' && !(S.set && S.set.ids.length)) v = 'home';
+  if (v !== 'topics') M.add = false;
+  for (const x of VIEWS) $(x).hidden = x !== v;
+  if (v === 'practise') ensure(S.set.ids).then(() => {
+    const keep = S.set.ids.map(id => S.full.has(id));
+    if (S.set.split != null) S.set.split = keep.slice(0, S.set.split).filter(Boolean).length;
+    S.set.ids = S.set.ids.filter((id, i) => keep[i]); renderQuestion();
+  }).catch(() => toast('This set could not load. Check your connection and try again.'));
+  else if (v === 'papers') renderPapers();
+  else if (v === 'topics') renderMap();
+  else renderHome();
 }
 
 /* ---------- events ---------- */
@@ -773,43 +971,29 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!e.target.closest('.pop') && !e.target.closest('[aria-haspopup]')) closePops();
   if (!e.target.closest('.qinfo')) document.querySelectorAll('.qinfo.open').forEach(x => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  if (e.target.closest('#toTopics')) M.add = false;
   if (!b) return;
   if (b.classList.contains('qinfo-btn')) { const w = b.parentElement, o = !w.classList.contains('open'); w.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); }
   else if (b.classList.contains('themeBtn')) popover($('themes'), b, true);
   else if (b.closest('#themes')) { applyTheme(b.dataset.k); }
-  else if (b.id === 'codesBtn') { popover($('codePanel'), b); renderCodeList(); $('codeSearch').focus(); }
-  else if (b.id === 'codeDone') closePops();
-  else if (b.id === 'codeClear') { S.f.codes.clear(); S.topic = null; renderCodeList(); refreshFind(); }
-  else if (b.dataset.topicchip) { for (const c of Object.keys(S.SY).filter(c => topicOf(c) == b.dataset.topicchip)) S.f.codes.delete(c); S.topic = null; refreshFind(); }
-  else if (b.dataset.code) { S.f.codes.delete(b.dataset.code); S.topic = null; refreshFind(); }
-  else if (b.id === 'fClear') { S.f = {codes: new Set(), session: '', paper: ''}; S.topic = null; refreshFind(); }
-  else if (b.dataset.t) {
-    const t = b.dataset.t;
-    S.topic = S.topic == t ? null : t;
-    S.f.codes = new Set(S.topic ? Object.keys(S.SY).filter(c => topicOf(c) == t) : []);
-    refreshFind();
-    if (S.topic) $('browse').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  else if (b.id === 'mapBack') location.hash = M.add ? 'practise' : 'home';
+  else if (b.id === 'mapClear') { M.codes.clear(); renderMap(); }
+  else if (b.id === 'mapGo') mapGo();
+  else if (b.dataset.strand) { const t = b.dataset.strand; toggleCodes(allCodes().filter(c => topicOf(c) == t && usable(c))); renderMap(t); }
+  else if (b.dataset.col) { const [t, lv] = b.dataset.col.split('|'); toggleCodes(allCodes().filter(c => topicOf(c) == t && level(c) === lv && usable(c))); renderMap(b.dataset.col); }
+  else if (b.classList.contains('ptile')) { const {s, z, p} = b.dataset; startSet(paperQs(s, z, p).map(q => q.id), [short(s), z, 'Paper ' + p].filter(Boolean).join(' · ')); }
+  else if (b.id === 'addQ' || b.id === 'doneAdd') { M.add = true; M.codes.clear(); location.hash = 'topics'; if (b.id === 'doneAdd') route(); }
+  else if (b.id === 'delQ') askDelete();
+  else if (b.dataset.sm) {
+    const i = S.menuI; closePops();
+    if (b.dataset.sm === 'left') moveStop(i, i - 1, null, true);
+    else if (b.dataset.sm === 'right') moveStop(i, i + 1, null, true);
+    else if (b.dataset.sm === 'group') regroup(i);
   }
-  else if (b.dataset.tickgroup) {
-    const qs = matches().filter(q => `${q.session}${q.zone ? ' · ' + q.zone : ''} · Paper ${q.paper}` === b.dataset.tickgroup);
-    const all = qs.every(q => S.saved.has(q.id));
-    qs.forEach(q => all ? S.saved.delete(q.id) : S.saved.add(q.id)); store.set('saved', [...S.saved]); renderCards(); renderMine();
-  }
-  else if (b.id === 'pStart') { const qs = paperQs($('pSession').value, $('pZone').value, $('pPaper').value); startSet(qs.map(q => q.id), [short($('pSession').value), $('pZone').value, 'Paper ' + $('pPaper').value].filter(Boolean).join(' · ')); }
-  else if (b.id === 'startMatches') {
-    const m = matches(); let name = 'Filtered set';
-    if (S.topic) name = `Topic ${S.topic} · ${TOPICS[S.topic]}`;
-    else if (S.f.codes.size === 1) name = [...S.f.codes][0] + ' · ' + S.SY[[...S.f.codes][0]];
-    else if (S.f.codes.size) name = `${S.f.codes.size} syllabus codes`;
-    if (S.f.paper) name += ` · P${S.f.paper}`;
-    startSet(m.map(q => q.id), name);
-  }
-  else if (b.id === 'myStart' || b.id === 'trayStart') startSet(S.Q.filter(q => S.saved.has(q.id)).map(q => q.id), 'My set');
-  else if (b.id === 'myClear' || b.id === 'trayClear') { S.saved.clear(); store.set('saved', []); renderMine(); renderCards(); }
   else if (b.id === 'resume') { location.hash = 'practise'; route(); }
-  else if (b.id === 'back' || b.id === 'doneFind') { location.hash = 'find'; route(); }
+  else if (b.id === 'back' || b.id === 'doneFind') { location.hash = 'home'; route(); }
   else if (b.id === 'doneStay') $('done').hidden = true;
-  else if (b.classList.contains('stop')) go(+b.dataset.i);
+  else if (b.classList.contains('stop')) { if (!D.just) go(+b.dataset.i); }
   else if (b.id === 'prevQ' || b.id === 'prevB') go(S.set.idx - 1);
   else if (b.id === 'nextQ' || b.id === 'nextB') go(S.set.idx + 1);
   else if (b.id === 'reveal' || b.id === 'msClose') { S.revealed = !S.revealed; renderReveal(); }
@@ -835,31 +1019,52 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.closest('#cards') && el.type === 'checkbox') { el.checked ? S.saved.add(el.value) : S.saved.delete(el.value); store.set('saved', [...S.saved]); renderMine(); }
-  else if (el.id === 'inSet') { const id = cur().id; el.checked ? S.saved.add(id) : S.saved.delete(id); store.set('saved', [...S.saved]); toast(el.checked ? 'Added to my set' : 'Removed from my set'); }
-  else if (el.closest('#codeList')) {
-    if (el.dataset.topic) { const t = el.dataset.topic; for (const c of Object.keys(S.SY).filter(c => topicOf(c) == t)) el.checked ? S.f.codes.add(c) : S.f.codes.delete(c); }
-    else el.checked ? S.f.codes.add(el.value) : S.f.codes.delete(el.value);
-    S.topic = null; renderCodeList(); refreshFind();
-  }
-  else if (el.id === 'fSession') { S.f.session = el.value; refreshFind(); }
-  else if (el.id === 'fPaper') { S.f.paper = el.value; refreshFind(); }
-  else if (el.id === 'pSession' || el.id === 'pZone' || el.id === 'pPaper') renderPaperTile();
+  if (el.id === 'partialT') { M.partial = el.checked; store.set('partial', M.partial); renderMap(); }
+  else if (el.closest('#strands') && el.type === 'checkbox') { el.checked ? M.codes.add(el.value) : M.codes.delete(el.value); renderMap(el.value); }
 });
-$('codeSearch').addEventListener('input', renderCodeList);
-$('stops').addEventListener('pointerover', e => { const b = e.target.closest('.stop'); if (b) showTip(b); });
+$('stops').addEventListener('pointerover', e => { const b = e.target.closest('.stop'); if (b && !D.on && e.pointerType !== 'touch') showTip(b); });
+$('stops').addEventListener('pointerdown', e => { const b = e.target.closest('.stop'); if (b && e.pointerType !== 'touch' && e.button === 0) D.pend = {i: +b.dataset.i, x: e.clientX, y: e.clientY}; });
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  if (D.pend && !D.on && Math.hypot(e.clientX - D.pend.x, e.clientY - D.pend.y) > 6) dragStart(D.pend.i, e.clientX, e.clientY);
+  if (D.on) dragMove(e.clientX, e.clientY);
+});
+addEventListener('pointerup', e => { if (e.pointerType === 'touch') return; D.pend = null; dragEnd(true); });
+$('stops').addEventListener('touchstart', e => {
+  const b = e.target.closest('.stop'); if (!b || e.touches.length > 1) return;
+  const t = e.touches[0]; D.tp = {i: +b.dataset.i, x: t.clientX, y: t.clientY}; D.tmoved = false;
+  clearTimeout(D.timer);
+  D.timer = setTimeout(() => { try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} dragStart(D.tp.i, D.tp.x, D.tp.y); }, 380);
+}, {passive: true});
+$('stops').addEventListener('touchmove', e => {
+  if (!D.tp) return;
+  const t = e.touches[0], far = Math.hypot(t.clientX - D.tp.x, t.clientY - D.tp.y);
+  if (D.on) { e.preventDefault(); if (far > 6) D.tmoved = true; dragMove(t.clientX, t.clientY); }
+  else if (far > 8) { clearTimeout(D.timer); D.tp = null; }
+}, {passive: false});
+$('stops').addEventListener('touchend', e => {
+  clearTimeout(D.timer);
+  if (D.on) { e.preventDefault(); const i = D.from; if (D.tmoved) dragEnd(true); else { dragEnd(false); openStopMenu(i); } }
+  D.tp = null;
+});
+$('stops').addEventListener('touchcancel', () => { clearTimeout(D.timer); dragEnd(false); D.tp = null; });
+$('stops').addEventListener('contextmenu', e => { const b = e.target.closest('.stop'); if (b) { e.preventDefault(); if (!D.on) openStopMenu(+b.dataset.i); } });
 $('stops').addEventListener('pointerout', () => $('tip').hidden = true);
 $('stops').addEventListener('focusin', e => { const b = e.target.closest('.stop'); if (b) showTip(b); });
 $('stops').addEventListener('focusout', () => $('tip').hidden = true);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('msFull').hidden) { S.revealed = false; renderReveal(); $('reveal').focus(); return; }
   if (e.key === 'Escape') { const open = [...document.querySelectorAll('.pop')].find(p => !p.hidden); closePops(); if (open && open._btn) open._btn.focus(); return; }
+  if (e.key === 'Escape' && D.on) { dragEnd(false); return; }
   if ($('practise').hidden || e.target.closest('input,select,textarea,dialog')) return;
+  const st = e.target.closest('.stop');
+  if (st && e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); const i = +st.dataset.i, j = i + (e.key === 'ArrowRight' ? 1 : -1); if (j >= 0 && j < S.set.ids.length) moveStop(i, j, null, true); return; }
   if (e.key === 'ArrowRight') { e.preventDefault(); go(S.set.idx + 1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.set.idx - 1); }
   else if (e.key.toLowerCase() === 'm' && !e.repeat) { S.revealed = !S.revealed; renderReveal(); }
 });
 addEventListener('hashchange', route);
+$('delDlg').addEventListener('close', () => { if ($('delDlg').returnValue === 'delete') removeStop(S.set.idx); $('delQ').focus(); });
 PHONE.addEventListener('change', () => { if (S.set && !$('practise').hidden) { renderReveal(); S.figAt = -1; $('stemPad').style.height = '0px'; } });
 $('parts').addEventListener('click', e => { const el = e.target.closest('[data-pi]'); if (el && !e.target.closest('a,button,input')) { S.figAt = -2; syncStem(+el.dataset.pi); } });
 $('partsCol').addEventListener('scroll', () => { if (!S.syncing) { S.syncing = true; requestAnimationFrame(() => { S.syncing = false; syncStem(); }); } }, {passive: true});
@@ -874,18 +1079,21 @@ vault.unlocked.then(() => vault.json('data/manifest.json')).then(d => {
     const ids = (packed ? unpackIds(packed) : plain.split(',')).filter(id => S.byId.has(id));
     if (ids.length) {
       const idx = Math.min(ids.length - 1, Math.max(0, (parseInt(qs.get('q'), 10) || 1) - 1));
-      S.set = {ids, name: (qs.get('n') || 'Shared set').slice(0, 80), idx}; store.set('set', S.set);
+      const d = parseInt(qs.get('d'), 10);
+      S.set = {ids, name: (qs.get('n') || 'Shared set').slice(0, 80), idx, split: d >= 0 && d <= ids.length ? d : null}; store.set('set', S.set);
       history.replaceState(null, '', location.pathname + '#practise');
     }
   }
-  if (S.set) S.set.ids = S.set.ids.filter(id => S.byId.has(id));
-  const ss = sessions();
-  $('pSession').innerHTML = ss.map(s => `<option>${esc(s)}</option>`).join('');
-  $('pPaper').innerHTML = [1, 2, 3].map(p => `<option value="${p}">Paper ${p}</option>`).join('');
-  $('fSession').innerHTML = '<option value="">All sessions</option>' + ss.map(s => `<option>${esc(s)}</option>`).join('');
+  if (S.set) {
+    if (S.set.split === undefined) S.set.split = null;
+    const keep = S.set.ids.map(id => S.byId.has(id));
+    if (S.set.split != null) S.set.split = keep.slice(0, S.set.split).filter(Boolean).length;
+    S.set.ids = S.set.ids.filter((id, i) => keep[i]);
+    if (location.hash === '#find') history.replaceState(null, '', location.pathname + location.search + '#home');
+  }
   applyTheme(S.theme);
   route();
-}).catch(() => { document.querySelector('#find main .wrap').insertAdjacentHTML('afterbegin', '<div class="empty" style="margin-top:20px">The question bank could not load.</div>'); });
+}).catch(() => { document.querySelector('#home .wrap').insertAdjacentHTML('afterbegin', '<div class="empty" style="margin-top:20px">The question bank could not load.</div>'); });
 }
 </script>
 </body>
