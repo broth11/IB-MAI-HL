@@ -246,7 +246,9 @@ figcaption{color:var(--muted);font-size:.85em;text-align:center;margin-top:4px}
 table{border-collapse:collapse;margin-inline:auto;font-size:.94em}
 th,td{padding:.25em .55em;border:1px solid var(--line);text-align:center}
 th{background:var(--accent-soft)}
-.katex{color:var(--ink)}
+/* KaTeX defaults to 1.21em, which reads much larger than the body serif; 1.1em keeps maths a touch larger without bulging */
+.katex{color:var(--ink);font-size:1.1em}
+.katex-display>.katex{font-size:1.15em}
 .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .cell,.steps li div{min-width:0;overflow-x:auto}
 #done{position:absolute;inset:56px 0 0;z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);display:grid;place-items:center;padding:20px}
