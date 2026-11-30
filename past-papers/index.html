@@ -66,6 +66,29 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .bigcard .go{margin-top:auto;color:var(--accent);font-weight:700}
 .resume-row{margin:18px 0 0}
 #resume{font-weight:600}
+.papers-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+@media(max-width:1180px){.papers-layout{grid-template-columns:minmax(0,1fr)}.lpane{position:static!important;max-height:none!important}}
+.lpane{position:sticky;top:16px;max-height:calc(100vh - 56px - 32px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lp-h{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.lp-h h2{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.lp-h p{margin:0 0 10px;font-size:13px}
+.lp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lp-top button{min-height:38px;font-size:13.5px}
+.lp-list{overflow-y:auto;padding:4px 10px 12px;scrollbar-width:thin}
+.lp-strand{padding-top:8px}
+.lp-sh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px;background:var(--surface);border-bottom:1px solid var(--line);margin-bottom:4px}
+.lp-sh b{font-size:14px}
+.lp-sh button{min-height:32px;padding:0 10px;font-size:12.5px}
+.lp-code{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;width:100%;min-height:40px;padding:4px 8px;margin:2px 0;border-color:transparent;background:transparent;text-align:left;font-weight:500;font-size:13.5px}
+.lp-code .tick{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center}
+.lp-code .tick svg{width:12px;height:12px;opacity:0}
+.lp-code[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lp-code[aria-pressed=true] .tick svg{opacity:1}
+.lp-code[aria-pressed=false]{color:var(--muted)}
+.lp-code[aria-pressed=false] .nm{text-decoration:line-through;text-decoration-color:var(--line)}
+.lp-code .cd{font:700 11.5px var(--mono);color:var(--accent);margin-right:6px}
+.lp-code[aria-pressed=false] .cd{color:var(--muted)}
+.ptile:disabled{opacity:.4;border-style:dashed}
 .ptable-wrap{overflow-x:auto}
 .ptable{border-collapse:collapse;margin:0}
 .ptable th,.ptable td{border:0;background:none;padding:0}
@@ -277,7 +300,6 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
 <!-- ======================= HOME ======================= -->
 <section id="home" class="view" aria-label="Past papers">
   <div class="bar">
-    <a href="../index.html" class="backlink">← Home</a>
     <span class="brand">IB MAI HL Past Papers</span>
     <span class="muted" id="bankInfo" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
     <span class="spacer"></span>
@@ -317,9 +339,19 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
     <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
   </div>
   <main class="pane">
-    <div class="wrap narrow">
-      <div class="hero"><h1>Choose a paper</h1><p class="lede">Newest sessions first. The paper opens at question 1.</p></div>
-      <div id="paperGrid"></div>
+    <div class="wrap">
+      <div class="hero"><h1>Choose a paper</h1></div>
+      <div class="papers-layout">
+        <div id="paperGrid"></div>
+        <aside class="lpane" aria-labelledby="learnTitle">
+          <div class="lp-h">
+            <h2 id="learnTitle">Topics you've learned</h2>
+            <p class="muted">Full papers skip any question that uses a topic you haven't ticked. Saved on this device.</p>
+            <div class="lp-top"><span id="learnCount" class="count"></span><button id="learnAll"></button></div>
+          </div>
+          <div class="lp-list" id="learnList"></div>
+        </aside>
+      </div>
     </div>
   </main>
 </section>
@@ -418,7 +450,6 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   <input id="gatePw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
   <p id="gateErr" role="alert" style="margin:0;color:var(--warn);font-size:13.5px" hidden></p>
   <button class="primary" id="gateGo">Open</button>
-  <a href="../index.html" style="font-size:13.5px;color:var(--accent);text-align:center">Back to the course site</a>
 </form></dialog>
 <script>
 const vault = (() => {
@@ -588,6 +619,26 @@ function renderHome() {
 
 /* ---------- FULL PAPER ---------- */
 function paperQs(s, z, p) { return S.Q.filter(q => q.session === s && (q.zone || '') === z && String(q.paper) === String(p)).sort((a, b) => a.number - b.number); }
+/* "Topics you've learned" profile: stored as the topics NOT learned, so new topics count as learned by default */
+const L = {off: new Set(store.get('unlearned', []))};
+const saveL = () => store.set('unlearned', [...L.off]);
+const learnedQ = q => q.codes.every(c => !L.off.has(c));
+const fullPaperQs = (s, z, p) => paperQs(s, z, p).filter(learnedQ);
+function renderLearn(focusKey) {
+  const codes = allCodes(), on = codes.filter(c => !L.off.has(c)).length;
+  $('learnCount').innerHTML = `<b>${on}</b> of ${codes.length} topics`;
+  $('learnAll').textContent = on === codes.length ? 'Deselect all' : 'Select all';
+  const tick = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
+  const keepTop = $('learnList').scrollTop;
+  $('learnList').innerHTML = Object.entries(TOPICS).map(([t, name]) => {
+    const list = codes.filter(c => topicOf(c) == t), all = list.every(c => !L.off.has(c));
+    return `<div class="lp-strand" role="group" aria-label="${esc(name)}"><div class="lp-sh"><b>${esc(name)}</b><button data-ls="${t}">${all ? 'Deselect all' : 'Select all'}</button></div>${list.map(c =>
+      `<button class="lp-code" data-lc="${esc(c)}" aria-pressed="${!L.off.has(c)}"><span class="tick">${tick}</span><span><span class="cd">${esc(c)}</span><span class="nm">${esc(desc(c))}</span></span></button>`).join('')}</div>`;
+  }).join('');
+  $('learnList').scrollTop = keepTop;
+  if (focusKey) { const el = $('learnList').querySelector(`[data-lc="${CSS.escape(focusKey)}"],[data-ls="${CSS.escape(focusKey)}"]`); if (el) el.focus({preventScroll: true}); }
+}
+
 /* one row per session; columns grouped by time zone, each with P1 P2 P3 */
 function renderPapers() {
   const ss = sessions();
@@ -596,8 +647,9 @@ function renderPapers() {
   const zname = z => z || 'One paper set';
   const head = `<tr><th scope="col"><span class="sr">Session</span></th>${zones.map(z => `<th scope="colgroup" colspan="3" class="zh">${esc(zname(z))}</th>`).join('')}</tr>`;
   const rows = ss.map(s => `<tr><th scope="row">${esc(s)}</th>${zones.map(z => [1, 2, 3].map((p, j) => `<td${j === 0 ? ' class="gs"' : ''}>${paperQs(s, z, p).length
-    ? `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}">P${p}</button>` : ''}</td>`).join('')).join('')}</tr>`).join('');
+    ? (n => `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" ${n ? '' : 'disabled title="Every question uses a topic you haven\'t learned"'} aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}${n ? '' : ', no questions on topics you have learned'}">P${p}</button>`)(fullPaperQs(s, z, p).length) : ''}</td>`).join('')).join('')}</tr>`).join('');
   $('paperGrid').innerHTML = `<div class="ptable-wrap"><table class="ptable"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+  renderLearn();
 }
 
 /* ---------- TOPIC MAP ---------- */
@@ -981,7 +1033,14 @@ document.addEventListener('click', e => {
   else if (b.id === 'mapGo') mapGo();
   else if (b.dataset.strand) { const t = b.dataset.strand; toggleCodes(allCodes().filter(c => topicOf(c) == t && usable(c))); renderMap(t); }
   else if (b.dataset.col) { const [t, lv] = b.dataset.col.split('|'); toggleCodes(allCodes().filter(c => topicOf(c) == t && level(c) === lv && usable(c))); renderMap(b.dataset.col); }
-  else if (b.classList.contains('ptile')) { const {s, z, p} = b.dataset; startSet(paperQs(s, z, p).map(q => q.id), [short(s), z, 'Paper ' + p].filter(Boolean).join(' · ')); }
+  else if (b.classList.contains('ptile')) {
+    const {s, z, p} = b.dataset, all = paperQs(s, z, p), keep = all.filter(learnedQ), skip = all.length - keep.length;
+    startSet(keep.map(q => q.id), [short(s), z, 'Paper ' + p].filter(Boolean).join(' · ') + (skip ? ` · ${skip} skipped` : ''));
+    if (skip) toast(`Skipped ${skip} question${skip === 1 ? '' : 's'} on topics you haven't learned`);
+  }
+  else if (b.id === 'learnAll') { const codes = allCodes(); if (codes.every(c => !L.off.has(c))) codes.forEach(c => L.off.add(c)); else L.off.clear(); saveL(); renderPapers(); $('learnAll').focus(); }
+  else if (b.dataset.ls) { const list = allCodes().filter(c => topicOf(c) == b.dataset.ls), all = list.every(c => !L.off.has(c)); list.forEach(c => all ? L.off.add(c) : L.off.delete(c)); saveL(); const k = b.dataset.ls; renderPapers(); renderLearn(k); }
+  else if (b.dataset.lc) { const c = b.dataset.lc; L.off.has(c) ? L.off.delete(c) : L.off.add(c); saveL(); renderPapers(); renderLearn(c); }
   else if (b.id === 'addQ' || b.id === 'doneAdd') { M.add = true; M.codes.clear(); location.hash = 'topics'; if (b.id === 'doneAdd') route(); }
   else if (b.id === 'delQ') askDelete();
   else if (b.dataset.sm) {
