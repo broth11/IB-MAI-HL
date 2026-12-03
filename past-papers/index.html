@@ -71,6 +71,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .lp-h p{margin:0 0 10px;font-size:13px}
 .lp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lp-top button{min-height:38px;font-size:13.5px}
+.lp-copy{margin-top:8px;min-height:38px;font-size:13.5px;border-color:var(--line)}
 .lp-list{overflow-y:auto;padding:4px 10px 12px;scrollbar-width:thin}
 .lp-strand{padding-top:8px}
 .lp-sh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px;background:var(--surface);border-bottom:1px solid var(--line);margin-bottom:4px}
@@ -186,6 +187,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 #qTitle{position:relative;margin:0 0 14px;font:700 clamp(24px,2.8vw,34px)/1.1 var(--ui);letter-spacing:-.035em;text-wrap:balance}
 #stemBody,#parts{font:400 clamp(16px,1.45vw,18px)/1.55 var(--body)}
 #stemBody p{margin:0 0 .8em}
+/* list rows: fractions and roots are taller than a text line, so rows need room or they clip into each other */
+#stemBody ul,#stemBody ol,.cell ul,.cell ol{margin:.3em 0 .9em;padding-left:1.5em}
+#stemBody li,.cell li{line-height:1.75;margin:.6em 0}
+#stemBody li:has(.mfrac,.sqrt),.cell li:has(.mfrac,.sqrt){margin:.95em 0}
 .actions{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px clamp(10px,1.6vw,18px);background:var(--surface);border-bottom:1px solid var(--line)}
 .timer{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:0 2px 0 10px;min-height:44px}
 #clock{font:700 15px var(--mono);min-width:52px}
@@ -252,6 +257,7 @@ th{background:var(--accent-soft)}
 #done{position:absolute;inset:56px 0 0;z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);display:grid;place-items:center;padding:20px}
 #done .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:460px;display:grid;gap:12px;text-align:center}
 #done h2{margin:0;font-size:24px;letter-spacing:-.02em}
+#done .box p,.qrbox h2,.qrbox p,#delText,#shareText{margin:0;text-wrap:balance}
 dialog{width:min(520px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}
 #qrDlg{width:min(560px,calc(100vw - 24px))}
 .qrbox{display:grid;gap:12px;justify-items:center;text-align:center;padding:6px 4px}
@@ -354,6 +360,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
             <h2 id="learnTitle">Topics you've learned</h2>
             <p class="muted">Full papers skip any question that uses a topic you haven't ticked. Saved on this device.</p>
             <div class="lp-top"><span id="learnCount" class="count"></span><button id="learnAll"></button></div>
+            <button id="copyLearn" class="ghost lp-copy" title="Copy a link that gives students these same ticked topics">Copy settings link</button>
           </div>
           <div class="lp-list" id="learnList"></div>
         </aside>
@@ -376,6 +383,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
       <div class="tsum">
         <span class="count" id="mapSum" role="status"></span>
         <button class="ghost" id="mapClear">Clear selections</button>
+        <button class="ghost" id="copyTopics" title="Copy a link that opens this page with the same topics ticked">Copy settings link</button>
         <span class="spacer"></span>
         <label class="switch"><input type="checkbox" id="partialT"> Include partial matches</label>
         <button class="primary" id="mapGo">Show questions →</button>
@@ -446,7 +454,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   <button class="primary" value="close">Done</button>
 </form></dialog>
 <dialog id="delDlg" aria-labelledby="delTitle"><form method="dialog" style="display:grid;gap:12px"><h2 id="delTitle" style="margin:0;font-size:19px">Delete this question?</h2><p class="muted" id="delText" style="margin:0;font-size:14.5px"></p><div class="row"><button value="cancel" autofocus>Cancel</button><button value="delete" class="danger">Delete question</button></div></form></dialog>
-<dialog id="share"><form method="dialog" style="display:grid;gap:10px"><h2 style="margin:0;font-size:18px">Set link</h2><p class="muted" style="margin:0;font-size:13.5px">On your published site this link opens straight into this set. Copy it from the box.</p><input id="shareUrl" readonly aria-label="Set link"><button class="primary">Done</button></form></dialog>
+<dialog id="share"><form method="dialog" style="display:grid;gap:10px"><h2 id="shareTitle" style="margin:0;font-size:18px">Set link</h2><p class="muted" id="shareText" style="font-size:13.5px">On your published site this link opens straight into this set. Copy it from the box.</p><input id="shareUrl" readonly aria-label="Set link"><button class="primary">Done</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
 <dialog id="gate" aria-labelledby="gateTitle"><form id="gateForm" style="display:grid;gap:12px;padding:6px 4px">
@@ -734,6 +742,7 @@ function renderMapSum() {
   $('mapGo').textContent = M.add ? `Add ${n} question${n === 1 ? '' : 's'} →` : 'Show questions →';
   $('mapGo').disabled = !n;
   $('mapClear').disabled = !k;
+  $('copyTopics').disabled = !k;
 }
 function toggleCodes(list) {
   const all = list.length && list.every(c => M.codes.has(c));  // list is already limited to usable topics
@@ -788,6 +797,20 @@ function setLink() {
   if (S.set.split != null) u.searchParams.set('d', String(S.set.split));
   u.searchParams.set('n', S.set.name);
   return u.toString() + '#practise';
+}
+/* Settings links: topic ticks travel in the address, written without the space (SL1.1,AHL2.9). Papers mode carries the topics NOT learned (the stored form), so a topic added later counts as learned. */
+const codeKey = c => c.replace(' ', '');
+const parseCodes = text => { const ok = new Set(allCodes()); return text.split(',').map(k => /^(SL|AHL)(\d+\.\d+)$/.exec(k.trim())).filter(Boolean).map(m => m[1] + ' ' + m[2]).filter(c => ok.has(c)); };
+function settingsLink(kind) {
+  const base = location.origin + location.pathname, byNum = (a, b) => num(a) - num(b);
+  if (kind === 'papers') return `${base}?off=${allCodes().filter(c => L.off.has(c)).sort(byNum).map(codeKey).join(',')}#papers`;
+  return `${base}?t=${[...ticked()].sort(byNum).map(codeKey).join(',')}&partial=${M.partial ? 1 : 0}#topics`;
+}
+function copySettings(kind) {
+  const url = settingsLink(kind), what = kind === 'papers' ? 'Full paper settings link' : 'Topic settings link';
+  const show = () => { $('shareTitle').textContent = what; $('shareText').textContent = 'Copy this link and send it to students. It opens this page with the same topics ticked.'; $('shareUrl').value = url; $('share').showModal(); $('shareUrl').select(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(() => toast('Link copied. Anyone who opens it gets these topics ticked.'), show);
+  else show();
 }
 function startSet(ids, name, idx = 0, split = null, extra = {}) {
   if (!ids.length) return;
@@ -1006,7 +1029,7 @@ function go(i) {
 }
 function finish() {
   S.seen.add(S.set.ids[S.set.idx]); renderStops();
-  $('doneText').textContent = `You worked through all ${S.set.ids.length} questions in ${S.set.name}.`;
+  $('doneText').textContent = `You worked through all ${S.set.ids.length} questions in ${S.set.name.replace(/Paper (\d)/g, 'Paper\u00a0$1')}.`;
   $('done').hidden = false; $('doneFind').focus();
 }
 function elapsed() { return S.timer.el + (S.timer.t0 ? Date.now() - S.timer.t0 : 0); }
@@ -1103,7 +1126,9 @@ document.addEventListener('click', e => {
   else if (b.id === 'moreBtn') popover($('menu'), b, true);
   else if (b.dataset.act === 'theme') popover($('themes'), $('moreBtn'), true);
   else if (b.dataset.act === 'print') { closePops(); try { window.print(); } catch (err) {} toast('Printing works on your published site.'); }
-  else if (b.dataset.act === 'link') { closePops(); $('shareUrl').value = setLink(); $('share').showModal(); $('shareUrl').select(); }
+  else if (b.id === 'copyLearn') copySettings('papers');
+  else if (b.id === 'copyTopics') copySettings('topics');
+  else if (b.dataset.act === 'link') { closePops(); $('shareTitle').textContent = 'Set link'; $('shareText').textContent = 'On your published site this link opens straight into this set. Copy it from the box.'; $('shareUrl').value = setLink(); $('share').showModal(); $('shareUrl').select(); }
   else if (b.dataset.act === 'keys') closePops();
 });
 document.addEventListener('change', e => {
@@ -1173,6 +1198,9 @@ vault.unlocked.then(() => vault.json('data/manifest.json')).then(d => {
       history.replaceState(null, '', location.pathname + '#practise');
     }
   }
+  let loaded = '';
+  if (qs.has('off')) { L.off = new Set(parseCodes(qs.get('off'))); saveL(); history.replaceState(null, '', location.pathname + '#papers'); loaded = 'Full paper settings loaded from the link.'; }
+  else if (qs.has('t')) { M.codes = new Set(parseCodes(qs.get('t'))); M.partial = qs.get('partial') !== '0'; store.set('partial', M.partial); history.replaceState(null, '', location.pathname + '#topics'); loaded = 'Topic settings loaded from the link.'; }
   if (S.set) {
     if (S.set.split === undefined) S.set.split = null;
     const keep = S.set.ids.map(id => S.byId.has(id));
@@ -1182,6 +1210,7 @@ vault.unlocked.then(() => vault.json('data/manifest.json')).then(d => {
   }
   applyTheme(S.theme);
   route();
+  if (loaded) toast(loaded);
 }).catch(() => { document.querySelector('#home .wrap').insertAdjacentHTML('afterbegin', '<div class="empty" style="margin-top:20px">The question bank could not load.</div>'); });
 }
 </script>
