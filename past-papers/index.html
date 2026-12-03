@@ -71,7 +71,9 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .lp-h p{margin:0 0 10px;font-size:13px}
 .lp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lp-top button{min-height:38px;font-size:13.5px}
-.lp-copy{margin-top:8px;min-height:38px;font-size:13.5px;border-color:var(--line)}
+#copyLearn,#copyTopics{white-space:nowrap;flex:none}
+.cl-short{display:none}
+@media(max-width:599px){.cl-long{display:none}.cl-short{display:inline}#copyLearn,#copyTopics,.bar .themeBtn{padding:0 10px}#mapBack{white-space:nowrap}.bar .themeBtn{flex:none}#mapBrand{display:none}}
 .lp-list{overflow-y:auto;padding:4px 10px 12px;scrollbar-width:thin}
 .lp-strand{padding-top:8px}
 .lp-sh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px;background:var(--surface);border-bottom:1px solid var(--line);margin-bottom:4px}
@@ -348,6 +350,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
     <a href="#home" class="backlink">← Back</a>
     <span class="brand">Full paper</span>
     <span class="spacer"></span>
+    <button id="copyLearn" title="Copy a link that gives students these same ticked topics"><span class="cl-long">Copy settings link</span><span class="cl-short">Copy link</span></button>
     <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
   </div>
   <main class="pane">
@@ -360,7 +363,6 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
             <h2 id="learnTitle">Topics you've learned</h2>
             <p class="muted">Full papers skip any question that uses a topic you haven't ticked. Saved on this device.</p>
             <div class="lp-top"><span id="learnCount" class="count"></span><button id="learnAll"></button></div>
-            <button id="copyLearn" class="ghost lp-copy" title="Copy a link that gives students these same ticked topics">Copy settings link</button>
           </div>
           <div class="lp-list" id="learnList"></div>
         </aside>
@@ -375,6 +377,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
     <button id="mapBack" class="ghost backlink" style="padding:0 6px">← Back</button>
     <span class="brand" id="mapBrand">Choose topics</span>
     <span class="spacer"></span>
+    <button id="copyTopics" title="Copy a link that opens this page with the same topics ticked"><span class="cl-long">Copy settings link</span><span class="cl-short">Copy link</span></button>
     <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
   </div>
   <main class="pane">
@@ -383,7 +386,6 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
       <div class="tsum">
         <span class="count" id="mapSum" role="status"></span>
         <button class="ghost" id="mapClear">Clear selections</button>
-        <button class="ghost" id="copyTopics" title="Copy a link that opens this page with the same topics ticked">Copy settings link</button>
         <span class="spacer"></span>
         <label class="switch"><input type="checkbox" id="partialT"> Include partial matches</label>
         <button class="primary" id="mapGo">Show questions →</button>
