@@ -471,7 +471,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
 const vault = (() => {
   const cache = new Map();
   const casing = v => { const l = v.toLowerCase(); return v === l || v === v.toUpperCase() || v === l.charAt(0).toUpperCase() + l.slice(1); };
-  let key, open;
+  let key, open, base = '';  // base is 'b/' when the password opens Version B
   const unlocked = new Promise(r => open = r);
   async function derive(pw) {
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.toLowerCase()), 'PBKDF2', false, ['deriveKey']);
@@ -479,7 +479,7 @@ const vault = (() => {
       base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
   }
   async function bytes(path) {
-    const r = await fetch(path + '.enc');
+    const r = await fetch(base + path + '.enc');
     if (!r.ok) throw new Error(path + ' ' + r.status);
     const b = new Uint8Array(await r.arrayBuffer());
     return crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
@@ -507,8 +507,13 @@ const vault = (() => {
   async function attempt(value, animate) {
     if (!value || !casing(value)) return false;
     key = await derive(value);
-    try { await bytes('data/manifest.json'); }
-    catch (e) { if (e.name === 'OperationError') return false; throw e; }
+    let found = false;
+    for (const b of ['', 'b/']) {
+      base = b;
+      try { await bytes('data/manifest.json'); found = true; break; }
+      catch (e) { if (e.name !== 'OperationError') throw e; }
+    }
+    if (!found) { base = ''; return false; }
     try { sessionStorage.setItem('mai-pp:pw', value); } catch (e) {}
     open();
     dlg.dataset.open = '1';
@@ -565,7 +570,7 @@ const num = c => { const [a, b] = c.split(' ')[1].split('.').map(Number); return
 const topicOf = c => Math.floor(num(c) / 100);
 const top = q => q.topCode || q.codes.reduce((a, b) => (b.startsWith('AHL') * 1000 + num(b)) > (a.startsWith('AHL') * 1000 + num(a)) ? b : a);
 const short = s => s.replace('November', 'Nov');
-const src = q => [short(q.session), q.zone, 'Paper ' + q.paper, 'Q' + q.number].filter(Boolean).join(' · ');
+const src = q => [short(q.session), q.zone, 'Paper ' + q.paper, 'Q' + q.number, q.version && 'Version ' + q.version].filter(Boolean).join(' · ');
 const toast = (m, undo) => { const t = $('toast'); t.textContent = m; if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { t.hidden = true; undo(); }; t.append(b); } t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, undo ? 6000 : 2600); };
 function math(el) {
   if (!window.renderMathInElement) return;
@@ -939,6 +944,7 @@ function renderQuestion() {
   $('setPos').textContent = posText();
   renderStops();
   const info = `<span class="src">${esc(src(q))} · ${q.marks} marks</span>` +
+    (q.version ? `<span class="src">A practice version written from this IB question, with new numbers. It is not an IB question.</span>` : '') +
     [t, ...q.codes.filter(c => c !== t)].map((c, i) => `<span class="tag${i ? '' : ' top'}">${esc(c)} · ${esc(S.SY[c])}</span>`).join('');
   $('qTitle').innerHTML = `${q.title}<span class="qinfo"><button class="qinfo-btn" aria-label="Question details" aria-describedby="qinfoTip" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9v5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="qinfo-tip" role="tooltip" id="qinfoTip">${info}</span></span>`;
   // Figures that belong to a part are shown in the stem pane only (with their "not to scale" line)
