@@ -114,11 +114,12 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ptile{width:60px;min-height:52px;padding:0;font-size:16px;border-radius:12px}
 .ptile:hover{background:var(--accent-soft)}
-.tsum{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:10px}
-#topics .wrap{container-type:inline-size}
-#mapSum{white-space:normal}
-@container (max-width:1160px){#mapSum{order:1;flex-basis:100%}}
-@container (max-width:760px){.tsum .spacer{display:none}#mapGo{margin-left:auto}}
+.tsum{position:sticky;top:0;z-index:5;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:10px}
+.topic-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.topic-actions .spacer{min-width:0}
+#mapGo{margin-left:auto}
+#mapSum{display:block;white-space:normal;margin-top:8px}
+@media(max-width:760px){.topic-actions .spacer{display:none}}
 .switch{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .hint{font-size:13.5px;margin:0 0 16px;max-width:80ch}
 .strand{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden}
@@ -405,12 +406,14 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
     <div class="wrap">
       <div class="hero"><h1 id="mapTitle">Choose your topics</h1></div>
       <div class="tsum">
-        <span class="count" id="mapSum" role="status"></span>
+        <div class="topic-actions">
         <button id="mapClear">Clear selections</button>
         <button id="copyFromPapers">Copy skills from Past Paper mode</button>
         <span class="spacer"></span>
         <label class="switch"><input type="checkbox" id="partialT"> Include partial matches</label>
         <button class="primary" id="mapGo">Show questions →</button>
+        </div>
+        <span class="count" id="mapSum" role="status"></span>
       </div>
       <p class="muted hint" id="mapHint"></p>
       <div id="strands"></div>
