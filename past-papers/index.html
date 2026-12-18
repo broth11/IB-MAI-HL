@@ -379,6 +379,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
             <h2 id="learnTitle">Topics you've learned</h2>
             <p class="muted">Full papers skip any question that uses a topic you haven't ticked. Saved on this device.</p>
             <div class="lp-top"><span id="learnCount" class="count"></span><button id="learnAll"></button></div>
+            <button id="copyFromTopics" style="margin-top:10px">Copy skills from Syllabus Topic mode</button>
           </div>
           <div class="lp-list" id="learnList"></div>
         </aside>
@@ -402,6 +403,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
       <div class="tsum">
         <span class="count" id="mapSum" role="status"></span>
         <button class="ghost" id="mapClear">Clear selections</button>
+        <button id="copyFromPapers">Copy skills from Past Paper mode</button>
         <span class="spacer"></span>
         <label class="switch"><input type="checkbox" id="partialT"> Include partial matches</label>
         <button class="primary" id="mapGo">Show questions →</button>
@@ -711,7 +713,8 @@ function renderPick() {
 /* ---------- TOPIC MAP ---------- */
 /* A question is a strong match when its main (most advanced) code is ticked,
    and a partial match when a ticked code appears anywhere else in it. */
-const M = {codes: new Set(), partial: store.get('partial', true), add: false};
+const M = {codes: new Set(store.get('topicCodes', [])), partial: store.get('partial', true), add: false};
+const saveTopics = () => { if (!M.add) store.set('topicCodes', [...M.codes]); };
 const usable = c => M.partial ? S.Q.some(q => q.codes.includes(c)) : S.Q.some(q => top(q) === c);
 function topicSet(codes, partial, exclude) {
   const key = (q, c) => [num(c), -sessKey(q.session), +q.paper, +q.number];
@@ -739,6 +742,8 @@ function mapName(codes) {
 }
 function renderMap(focusVal) {
   const codes = allCodes();
+  saveTopics();
+  $('copyFromPapers').hidden = M.add;
   $('mapTitle').textContent = M.add ? 'Add questions to your set' : 'Choose your topics';
   $('mapBrand').textContent = M.add ? 'Add questions' : 'Choose topics';
   $('mapBack').textContent = M.add ? '← Back to my set' : '← Back';
@@ -779,7 +784,7 @@ function mapGo() {
     const s = S.set, curId = s.ids[s.idx];
     if (s.split != null) { const strong = s.ids.slice(0, s.split).concat(r.strong); s.ids = strong.concat(s.ids.slice(s.split), r.weak); s.split = strong.length; }
     else s.ids = s.ids.concat(r.strong, r.weak);
-    s.idx = Math.max(0, s.ids.indexOf(curId)); M.add = false; M.codes.clear(); saveSet();
+    s.idx = Math.max(0, s.ids.indexOf(curId)); M.add = false; M.codes = new Set(store.get('topicCodes', [])); saveSet();
     location.hash = 'practise';
     toast(`Added ${n} question${n === 1 ? '' : 's'} to the end of your set`);
   } else {
@@ -1084,7 +1089,7 @@ function route() {
   let v = location.hash.slice(1) || 'home';
   if (!VIEWS.includes(v)) v = 'home';
   if (v === 'practise' && !(S.set && S.set.ids.length)) v = 'home';
-  if (v !== 'topics') M.add = false;
+  if (v !== 'topics' && M.add) { M.add = false; M.codes = new Set(store.get('topicCodes', [])); }
   for (const x of VIEWS) $(x).hidden = x !== v;
   if (v === 'practise') ensure(S.set.ids).then(() => {
     const keep = S.set.ids.map(id => S.full.has(id));
@@ -1108,6 +1113,16 @@ document.addEventListener('click', e => {
   else if (b.closest('#themes')) { applyTheme(b.dataset.k); }
   else if (b.id === 'mapBack') location.hash = M.add ? 'practise' : 'home';
   else if (b.id === 'mapClear') { M.codes.clear(); renderMap(); }
+  else if (b.id === 'copyFromPapers') {
+    const previous = new Set(M.codes);
+    M.codes = new Set(allCodes().filter(c => !L.off.has(c)));
+    renderMap(); toast('Skills copied from Past Paper mode', () => { M.codes = previous; renderMap(); });
+  }
+  else if (b.id === 'copyFromTopics') {
+    const previous = new Set(L.off), selected = new Set(store.get('topicCodes', []));
+    L.off = new Set(allCodes().filter(c => !selected.has(c)));
+    saveL(); renderPapers(); toast('Skills copied from Syllabus Topic mode', () => { L.off = previous; saveL(); renderPapers(); });
+  }
   else if (b.id === 'mapGo') mapGo();
   else if (b.dataset.strand) { const t = b.dataset.strand; toggleCodes(allCodes().filter(c => topicOf(c) == t && usable(c))); renderMap(t); }
   else if (b.dataset.col) { const [t, lv] = b.dataset.col.split('|'); toggleCodes(allCodes().filter(c => topicOf(c) == t && level(c) === lv && usable(c))); renderMap(b.dataset.col); }
@@ -1230,7 +1245,7 @@ vault.unlocked.then(() => vault.json('data/manifest.json')).then(d => {
   }
   let loaded = '';
   if (qs.has('off')) { L.off = new Set(parseCodes(qs.get('off'))); saveL(); history.replaceState(null, '', location.pathname + '#papers'); loaded = 'Full paper settings loaded from the link.'; }
-  else if (qs.has('t')) { M.codes = new Set(parseCodes(qs.get('t'))); M.partial = qs.get('partial') !== '0'; store.set('partial', M.partial); history.replaceState(null, '', location.pathname + '#topics'); loaded = 'Topic settings loaded from the link.'; }
+  else if (qs.has('t')) { M.codes = new Set(parseCodes(qs.get('t'))); M.partial = qs.get('partial') !== '0'; saveTopics(); store.set('partial', M.partial); history.replaceState(null, '', location.pathname + '#topics'); loaded = 'Topic settings loaded from the link.'; }
   if (S.set) {
     if (S.set.split === undefined) S.set.split = null;
     const keep = S.set.ids.map(id => S.byId.has(id));
