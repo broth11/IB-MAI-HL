@@ -115,6 +115,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none
 .ptile{width:60px;min-height:52px;padding:0;font-size:16px;border-radius:12px}
 .ptile:hover{background:var(--accent-soft)}
 .tsum{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:10px}
+#topics .wrap{container-type:inline-size}
+#mapSum{white-space:normal}
+@container (max-width:1160px){#mapSum{order:1;flex-basis:100%}}
+@container (max-width:760px){.tsum .spacer{display:none}#mapGo{margin-left:auto}}
 .switch{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .hint{font-size:13.5px;margin:0 0 16px;max-width:80ch}
 .strand{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden}
@@ -402,7 +406,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
       <div class="hero"><h1 id="mapTitle">Choose your topics</h1></div>
       <div class="tsum">
         <span class="count" id="mapSum" role="status"></span>
-        <button class="ghost" id="mapClear">Clear selections</button>
+        <button id="mapClear">Clear selections</button>
         <button id="copyFromPapers">Copy skills from Past Paper mode</button>
         <span class="spacer"></span>
         <label class="switch"><input type="checkbox" id="partialT"> Include partial matches</label>
