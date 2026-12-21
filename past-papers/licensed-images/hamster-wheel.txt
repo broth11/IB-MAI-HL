@@ -1,0 +1,4 @@
+Running hamster, adapted from "Phodopus sungorus - Hamsterkraftwerk.jpg" (Doenertier82, Wikimedia Commons).
+https://commons.wikimedia.org/wiki/File:Phodopus_sungorus_-_Hamsterkraftwerk.jpg
+Changes: crop, reflection, grayscale conversion, placement in schematic exercise wheel with arrow.
+Licensed CC BY-SA 3.0 Unported: https://creativecommons.org/licenses/by-sa/3.0/
