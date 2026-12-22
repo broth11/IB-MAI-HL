@@ -263,10 +263,27 @@ th{background:var(--accent-soft)}
 .katex-display>.katex{font-size:1.15em}
 .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .cell,.steps li div{min-width:0;overflow-x:auto}
-#done{position:absolute;inset:56px 0 0;z-index:8;background:color-mix(in srgb,var(--bg) 92%,transparent);display:grid;place-items:center;padding:20px}
-#done .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:460px;display:grid;gap:12px;text-align:center}
-#done h2{margin:0;font-size:24px;letter-spacing:-.02em}
-#done .box p,.qrbox h2,.qrbox p,#delText,#shareText{margin:0;text-wrap:balance}
+/* End-of-set actions are in the existing toolbar, not an overlay. */
+#completionActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}
+#completeStatus{color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
+#completionActions button{font-size:13px;line-height:1.2;white-space:normal;padding:6px 12px}
+#completionActions .secondary{background:var(--accent-soft);border-color:var(--line);color:var(--accent)}
+#completionActions .secondary:hover{border-color:var(--accent)}
+#practise .bar.is-complete{height:auto;min-height:56px;padding-top:4px;padding-bottom:4px}
+#practise .bar.is-complete #stops{min-width:44px}
+#practise.complete-jiggle{animation:complete-jiggle .28s ease-out}
+@keyframes complete-jiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}65%{transform:translateX(3px)}}
+@media(max-width:1200px){
+  #practise .bar.is-complete{flex-wrap:wrap;row-gap:6px}
+  #completionActions{order:1;flex:1 0 100%;padding:2px 0 4px;justify-content:flex-end}
+}
+@media(max-width:599px){
+  #completionActions{flex-wrap:wrap;gap:6px}
+  #completeStatus{flex-basis:100%;text-align:right}
+  #completionActions button{flex:1 1 0;font-size:13px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){#practise.complete-jiggle{animation:none}}
+.qrbox h2,.qrbox p,#delText,#shareText{margin:0;text-wrap:balance}
 dialog{width:min(520px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}
 #qrDlg{width:min(560px,calc(100vw - 24px))}
 .qrbox{display:grid;gap:12px;justify-items:center;text-align:center;padding:6px 4px}
@@ -427,7 +444,12 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
     <button id="back" title="Back to the start">←<span class="long">&nbsp;Change questions</span></button>
     <div class="setname"><b id="setName"></b><span id="setPos"></span></div>
     <nav id="stops" aria-label="Questions in this set"></nav>
-    <button id="addQ" class="editbtn" aria-label="Add questions to this set" title="Add questions"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+    <button id="addQ" class="editbtn" aria-label="Extend this set" title="Extend this set"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+    <div id="completionActions" hidden>
+      <span id="completeStatus" role="status" aria-live="polite"></span>
+      <button class="secondary" id="doneFind">Start a new set</button>
+      <button id="doneAdd">Extend this set</button>
+    </div>
     <button id="delQ" class="editbtn" aria-label="Delete this question from the set" title="Delete this question from the set"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V3.8h4v1.7M5.5 5.5l.8 11h7.4l.8-11M8.5 8.5v5.5M11.5 8.5v5.5"/></svg></button>
     <button id="prevQ" aria-label="Previous question" style="width:44px;padding:0">←</button>
     <button id="nextQ" aria-label="Next question" style="width:44px;padding:0">→</button>
@@ -470,7 +492,6 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
       <div class="ms-body"></div>
     </section>
   </article>
-  <div id="done" hidden><div class="box"><h2>Set complete</h2><p class="muted" id="doneText"></p><button class="primary" id="doneFind">Choose more questions</button><button id="doneAdd">Add more to this set</button><button id="doneStay">Stay on this question</button></div></div>
 </section>
 
 <div class="pop themes" id="themes" hidden></div>
@@ -720,7 +741,19 @@ function renderPick() {
 /* ---------- TOPIC MAP ---------- */
 /* A question is a strong match when its main (most advanced) code is ticked,
    and a partial match when a ticked code appears anywhere else in it. */
-const M = {codes: new Set(store.get('topicCodes', [])), partial: store.get('partial', true), add: false};
+const M = {codes: new Set(store.get('topicCodes', [])), partial: store.get('partial', true), add: false, replace: false};
+/* Remember selections on the individual set rather than only in the general topic picker. */
+function setTopics(s) {
+  if (Array.isArray(s.topicCodes)) return s.topicCodes.filter(c => allCodes().includes(c));
+  // Sets made before this feature have no exact filter history. Restore the saved topics,
+  // then infer additional main topics only for questions those settings do not cover.
+  const saved = new Set(store.get('topicCodes', []).filter(c => allCodes().includes(c)));
+  const partial = store.get('partial', true);
+  for (const id of s.ids) { const q = S.byId.get(id); if (q && !saved.has(top(q)) && !(partial && q.codes.some(c => saved.has(c)))) saved.add(top(q)); }
+  return [...saved];
+}
+function setPartial(s) { return typeof s.topicPartial === 'boolean' ? s.topicPartial : store.get('partial', true); }
+function resetAddPicker() { M.add = false; M.codes = new Set(store.get('topicCodes', [])); M.partial = store.get('partial', true); }
 const saveTopics = () => { if (!M.add) store.set('topicCodes', [...M.codes]); };
 const usable = c => M.partial ? S.Q.some(q => q.codes.includes(c)) : S.Q.some(q => top(q) === c);
 function topicSet(codes, partial, exclude) {
@@ -751,13 +784,14 @@ function renderMap(focusVal) {
   const codes = allCodes();
   saveTopics();
   $('copyFromPapers').hidden = M.add;
-  $('mapTitle').textContent = M.add ? 'Add questions to your set' : 'Choose your topics';
+  $('mapTitle').textContent = M.add ? 'Extend this set' : M.replace ? 'Start a new set' : 'Choose your topics';
   $('mapBrand').textContent = M.add ? 'Add questions' : 'Choose topics';
-  $('mapBack').textContent = M.add ? '← Back to my set' : '← Back';
+  $('mapBack').textContent = M.add || M.replace ? '← Back to my set' : '← Back';
   $('partialT').checked = M.partial;
-  $('mapHint').textContent = M.partial
+  const matchHint = M.partial
     ? 'Questions whose main topic you ticked come first. After a divider come partial matches: questions where a ticked topic appears in one part. Dashed topics have no past-paper questions yet.'
     : 'Only questions whose main topic you ticked are included. Dashed topics have no questions with that main topic yet.';
+  $('mapHint').textContent = (M.add ? 'Your existing questions stay in the set. Select more topics or change partial matches to find additional questions. Questions already in your set are excluded. ' : M.replace ? 'Starting a new set replaces your current set and starts at Question 1. ' : '') + matchHint;
   const tickWord = (n, of) => n === of && of ? 'untick' : 'tick';
   $('strands').innerHTML = Object.entries(TOPICS).map(([t, name]) => {
     const inT = codes.filter(c => topicOf(c) == t), en = inT.filter(usable), tk = en.filter(c => M.codes.has(c)).length;
@@ -774,8 +808,8 @@ function renderMap(focusVal) {
 }
 function renderMapSum() {
   const r = mapResult(), n = r.strong.length + r.weak.length, k = ticked().size;
-  $('mapSum').innerHTML = `<b>${k}</b> topic${k === 1 ? '' : 's'} ticked, <b>${n}</b> question${n === 1 ? '' : 's'}` + (M.partial && r.weak.length ? ` <span class="muted">(${r.strong.length} main, ${r.weak.length} partial)</span>` : '');
-  $('mapGo').textContent = M.add ? `Add ${n} question${n === 1 ? '' : 's'} →` : 'Show questions →';
+  $('mapSum').innerHTML = `<b>${k}</b> topic${k === 1 ? '' : 's'} ticked, ` + (M.add && S.set ? `<b>${S.set.ids.length}</b> in your set · <b>${n}</b> new question${n === 1 ? '' : 's'} to add` : `<b>${n}</b> question${n === 1 ? '' : 's'}`) + (M.partial && r.weak.length ? ` <span class="muted">(${r.strong.length} main, ${r.weak.length} partial)</span>` : '');
+  $('mapGo').textContent = M.add ? `Add ${n} new question${n === 1 ? '' : 's'} →` : M.replace ? 'Start new set →' : 'Show questions →';
   $('mapGo').disabled = !n;
   $('mapClear').disabled = !k;
   $('copyTopics').disabled = !k;
@@ -789,13 +823,15 @@ function mapGo() {
   if (!n) return;
   if (M.add && S.set) {
     const s = S.set, curId = s.ids[s.idx];
+    s.topicCodes = [...new Set([...setTopics(s), ...M.codes])]; s.topicPartial = M.partial;
     if (s.split != null) { const strong = s.ids.slice(0, s.split).concat(r.strong); s.ids = strong.concat(s.ids.slice(s.split), r.weak); s.split = strong.length; }
     else s.ids = s.ids.concat(r.strong, r.weak);
-    s.idx = Math.max(0, s.ids.indexOf(curId)); M.add = false; M.codes = new Set(store.get('topicCodes', [])); saveSet();
+    s.idx = Math.max(0, s.ids.indexOf(curId)); s.completed = false; resetAddPicker(); saveSet();
     location.hash = 'practise';
-    toast(`Added ${n} question${n === 1 ? '' : 's'} to the end of your set`);
+    toast(`Added ${n} new question${n === 1 ? '' : 's'} to your set`);
   } else {
-    startSet(r.strong.concat(r.weak), mapName(ticked()), 0, M.partial && r.weak.length ? r.strong.length : null, {from: 'topics'});
+    M.replace = false;
+    startSet(r.strong.concat(r.weak), mapName(ticked()), 0, M.partial && r.weak.length ? r.strong.length : null, {from: 'topics', topicCodes: [...M.codes], topicPartial: M.partial});
   }
 }
 
@@ -832,6 +868,8 @@ function setLink() {
   if (S.set.idx) u.searchParams.set('q', String(S.set.idx + 1));
   if (S.set.split != null) u.searchParams.set('d', String(S.set.split));
   u.searchParams.set('n', S.set.name);
+  const mode = setMode(); if (mode) u.searchParams.set('from', mode);
+  if (mode === 'topics' && Array.isArray(S.set.topicCodes)) { u.searchParams.set('tc', S.set.topicCodes.map(codeKey).join(',')); u.searchParams.set('tp', setPartial(S.set) ? '1' : '0'); }
   return u.toString() + '#practise';
 }
 /* Settings links: topic ticks travel in the address, written without the space (SL1.1,AHL2.9). Papers mode carries the topics NOT learned (the stored form), so a topic added later counts as learned. */
@@ -854,6 +892,31 @@ function startSet(ids, name, idx = 0, split = null, extra = {}) {
   if (location.hash === '#practise') route(); else location.hash = 'practise';
 }
 const cur = () => S.full.get(S.set.ids[S.set.idx]);
+function setMode(s = S.set) {
+  if (!s) return null;
+  if (s.from === 'papers' || s.from === 'topics') return s.from;
+  const q = S.byId.get(s.ids[0]);
+  if (q && s.name === paperName(q.session, q.zone || '', q.paper) && s.ids.every(id => {
+    const x = S.byId.get(id); return x && x.session === q.session && x.zone === q.zone && x.paper === q.paper;
+  })) return 'papers';
+  return null;
+}
+function setDestination() { return setMode() || 'home'; }
+function renderCompletion() {
+  const s = S.set, paper = setMode(s) === 'papers', last = s.idx === s.ids.length - 1;
+  const complete = !!s.completed && last;
+  $('practise').querySelector('.bar').classList.toggle('is-complete', complete);
+  $('completionActions').hidden = !complete;
+  $('addQ').hidden = paper || complete;
+  $('doneAdd').hidden = paper;
+  $('doneFind').textContent = paper ? 'Choose another past paper' : 'Start a new set';
+  $('completeStatus').textContent = complete ? 'Set complete' : '';
+  $('nextQ').hidden = complete;
+  $('nextQ').setAttribute('aria-label', last ? 'Finish set' : 'Next question');
+  $('nextQ').title = last ? 'Finish set' : 'Next question';
+  $('nextB').disabled = complete;
+  $('nextB').textContent = complete ? 'Set complete' : last ? 'Finish set' : 'Next question →';
+}
 const posText = () => `Q${S.set.idx + 1} of ${S.set.ids.length}` + (S.set.skipped ? ` · ${S.set.skipped} skipped` : '');
 function ensure(ids) {
   return ensureData(ids).then(() => Promise.all(ids.map(id => vault.hydrate(S.full.get(id)))));
@@ -877,6 +940,7 @@ function renderStops(focusI) {
   });
   $('stops').innerHTML = h;
   $('delQ').disabled = s.ids.length < 2;
+  renderCompletion();
   const c = focusI != null ? $('stops').querySelector(`.stop[data-i="${focusI}"]`) : $('stops').querySelector('[aria-current]');
   if (c) { c.scrollIntoView({inline: 'center', block: 'nearest'}); if (focusI != null) c.focus(); }
 }
@@ -900,7 +964,7 @@ function moveStop(from, to, group, focus) {
     s.split = strong ? sp + 1 : sp;
   }
   arr.splice(to, 0, id);
-  s.ids = arr; s.idx = arr.indexOf(curId); saveSet();
+  s.ids = arr; s.idx = arr.indexOf(curId); s.completed = false; saveSet();
   renderStops(focus ? to : null); $('setPos').textContent = posText();
 }
 function regroup(i) {
@@ -913,7 +977,7 @@ function removeStop(i) {
   const s = S.set;
   if (s.ids.length < 2) return;
   const undo = snapshot(), curId = s.ids[s.idx], title = S.byId.get(s.ids[i]).title;
-  s.ids.splice(i, 1);
+  s.ids.splice(i, 1); s.completed = false;
   if (s.split != null && i < s.split) s.split--;
   if (s.ids.indexOf(curId) < 0) { s.idx = Math.min(i, s.ids.length - 1); S.revealed = false; saveSet(); renderQuestion(); }
   else { s.idx = s.ids.indexOf(curId); saveSet(); renderStops(); $('setPos').textContent = posText(); }
@@ -1006,7 +1070,6 @@ function renderQuestion() {
   if (q.tail && q.tail.length) rows += `<div class="lead">${q.tail.map(block).join('')}</div>`;
   $('parts').innerHTML = rows;
   math($('stem')); math($('parts'));
-  $('nextB').textContent = S.set.idx < S.set.ids.length - 1 ? 'Next question →' : 'Finish set';
   $('prevB').disabled = $('prevQ').disabled = S.set.idx === 0;
   S.timer = {el: 0, t0: null}; renderTimer();
   renderReveal();
@@ -1067,12 +1130,19 @@ function go(i) {
   if (!S.set) return;
   if (i >= S.set.ids.length) { finish(); return; }
   if (i < 0) return;
-  S.seen.add(S.set.ids[S.set.idx]); S.set.idx = i; S.revealed = false; store.set('set', S.set); renderQuestion();
+  if (i === S.set.idx && S.set.completed) return;
+  S.seen.add(S.set.ids[S.set.idx]); S.set.idx = i; S.set.completed = false; S.revealed = false; store.set('set', S.set); renderQuestion();
 }
 function finish() {
-  S.seen.add(S.set.ids[S.set.idx]); renderStops();
-  $('doneText').textContent = `You worked through all ${S.set.ids.length} questions in ${S.set.name.replace(/Paper (\d)/g, 'Paper\u00a0$1')}.`;
-  $('done').hidden = false; $('doneFind').focus();
+  if (S.set.completed) return;
+  const moveFocus = ['nextQ', 'nextB'].includes(document.activeElement.id);
+  S.seen.add(S.set.ids[S.set.idx]); S.set.completed = true; saveSet(); renderStops();
+  const view = $('practise'); view.classList.remove('complete-jiggle');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    void view.offsetWidth; view.classList.add('complete-jiggle');
+    setTimeout(() => view.classList.remove('complete-jiggle'), 300);
+  }
+  if (moveFocus) $('doneFind').focus({preventScroll:true});
 }
 function elapsed() { return S.timer.el + (S.timer.t0 ? Date.now() - S.timer.t0 : 0); }
 function renderTimer() {
@@ -1092,11 +1162,11 @@ function showTip(btn) {
 /* ---------- routing ---------- */
 const VIEWS = ['home', 'papers', 'topics', 'practise'];
 function route() {
-  closePops(); $('tip').hidden = true; $('done').hidden = true;
+  closePops(); $('tip').hidden = true;
   let v = location.hash.slice(1) || 'home';
   if (!VIEWS.includes(v)) v = 'home';
   if (v === 'practise' && !(S.set && S.set.ids.length)) v = 'home';
-  if (v !== 'topics' && M.add) { M.add = false; M.codes = new Set(store.get('topicCodes', [])); }
+  if (v !== 'topics') { if (M.add) resetAddPicker(); M.replace = false; }
   for (const x of VIEWS) $(x).hidden = x !== v;
   if (v === 'practise') ensure(S.set.ids).then(() => {
     const keep = S.set.ids.map(id => S.full.has(id));
@@ -1113,12 +1183,12 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!e.target.closest('.pop') && !e.target.closest('[aria-haspopup]')) closePops();
   if (!e.target.closest('.qinfo')) document.querySelectorAll('.qinfo.open').forEach(x => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
-  if (e.target.closest('#toTopics')) M.add = false;
+  if (e.target.closest('#toTopics')) { if (M.add) resetAddPicker(); M.replace = false; }
   if (!b) return;
   if (b.classList.contains('qinfo-btn')) { const w = b.parentElement, o = !w.classList.contains('open'); w.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); }
   else if (b.classList.contains('themeBtn')) popover($('themes'), b, true);
   else if (b.closest('#themes')) { applyTheme(b.dataset.k); }
-  else if (b.id === 'mapBack') location.hash = M.add ? 'practise' : 'home';
+  else if (b.id === 'mapBack') location.hash = M.add || M.replace ? 'practise' : 'home';
   else if (b.id === 'mapClear') { M.codes.clear(); renderMap(); }
   else if (b.id === 'copyFromPapers') {
     const previous = new Set(M.codes);
@@ -1146,7 +1216,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'learnAll') { const codes = allCodes(); if (codes.every(c => !L.off.has(c))) codes.forEach(c => L.off.add(c)); else L.off.clear(); saveL(); renderPapers(); $('learnAll').focus(); }
   else if (b.dataset.ls) { const list = allCodes().filter(c => topicOf(c) == b.dataset.ls), all = list.every(c => !L.off.has(c)); list.forEach(c => all ? L.off.add(c) : L.off.delete(c)); saveL(); const k = b.dataset.ls; renderPapers(); renderLearn(k); }
   else if (b.dataset.lc) { const c = b.dataset.lc; L.off.has(c) ? L.off.delete(c) : L.off.add(c); saveL(); renderPapers(); renderLearn(c); }
-  else if (b.id === 'addQ' || b.id === 'doneAdd') { M.add = true; M.codes.clear(); location.hash = 'topics'; if (b.id === 'doneAdd') route(); }
+  else if (b.id === 'addQ' || b.id === 'doneAdd') { if (!S.set || setMode() === 'papers') return; M.add = true; M.replace = false; M.codes = new Set(setTopics(S.set)); M.partial = setPartial(S.set); location.hash = 'topics'; }
   else if (b.id === 'delQ') askDelete();
   else if (b.dataset.sm) {
     const i = S.menuI; closePops();
@@ -1155,8 +1225,7 @@ document.addEventListener('click', e => {
     else if (b.dataset.sm === 'group') regroup(i);
   }
   else if (b.id === 'resume') { location.hash = 'practise'; route(); }
-  else if (b.id === 'back' || b.id === 'doneFind') { location.hash = {papers: 'papers', topics: 'topics'}[S.set && S.set.from] || 'home'; route(); }
-  else if (b.id === 'doneStay') $('done').hidden = true;
+  else if (b.id === 'back' || b.id === 'doneFind') { M.replace = b.id === 'doneFind' && setMode() === 'topics'; location.hash = setDestination(); route(); }
   else if (b.classList.contains('stop')) { if (!D.just) go(+b.dataset.i); }
   else if (b.id === 'prevQ' || b.id === 'prevB') go(S.set.idx - 1);
   else if (b.id === 'nextQ' || b.id === 'nextB') go(S.set.idx + 1);
@@ -1185,7 +1254,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.id === 'partialT') { M.partial = el.checked; store.set('partial', M.partial); renderMap(); }
+  if (el.id === 'partialT') { M.partial = el.checked; if (!M.add) store.set('partial', M.partial); renderMap(); }
   else if (el.closest('#strands') && el.type === 'checkbox') { el.checked ? M.codes.add(el.value) : M.codes.delete(el.value); renderMap(el.value); }
 });
 $('stops').addEventListener('pointerover', e => { const b = e.target.closest('.stop'); if (b && !D.on && e.pointerType !== 'touch') showTip(b); });
@@ -1246,7 +1315,11 @@ vault.unlocked.then(() => vault.json('data/manifest.json')).then(d => {
     if (ids.length) {
       const idx = Math.min(ids.length - 1, Math.max(0, (parseInt(qs.get('q'), 10) || 1) - 1));
       const d = parseInt(qs.get('d'), 10);
-      S.set = {ids, name: (qs.get('n') || 'Shared set').slice(0, 80), idx, split: d >= 0 && d <= ids.length ? d : null}; store.set('set', S.set);
+      const from = qs.get('from');
+      S.set = {ids, name: (qs.get('n') || 'Shared set').slice(0, 80), idx, split: d >= 0 && d <= ids.length ? d : null};
+      if (from === 'papers' || from === 'topics') S.set.from = from;
+      if (from === 'topics' && qs.has('tc')) { S.set.topicCodes = parseCodes(qs.get('tc')); S.set.topicPartial = qs.get('tp') !== '0'; }
+      store.set('set', S.set);
       history.replaceState(null, '', location.pathname + '#practise');
     }
   }
