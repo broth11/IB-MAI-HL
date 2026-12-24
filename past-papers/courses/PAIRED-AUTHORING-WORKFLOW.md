@@ -1,6 +1,6 @@
 # Paired A/B authoring workflow (revision after contact-sheet feedback, 2026-12-24)
 
-Status: May 2026 TZ1 MAI SL P1 is a draft, NOT approved for publishing. The course-selector development branch remains separate from main. Do not upload this draft before corrected contact sheet and user approval.
+Status: May 2026 TZ1 MAI SL P1 and P2 are approved for the development branch. The course-selector development branch remains separate from main.
 
 ## Search before authoring
 1. Find the English-only official SL question paper and markscheme. Extract question and markscheme data by question number.
@@ -38,3 +38,19 @@ For new Version B contextual photos, use original AI-generated photographic-qual
 
 ## Question titles (24 Dec 2026)
 Use short context-based question titles for both versions: people, places, objects or scenario details when available. For abstract questions, describe the object or given information rather than identifying the requested technique, calculation or conclusion. Never reveal the solution method in the student-facing title. Check the title against the final question text (including reused HL content) and synchronize the session data and manifest index. Example: "Otto’s food truck", not "Closest point on a road to a factory". Review all question titles during each paper's paired A/B quality gate.
+
+## May 2026 TZ1 SL P2 — awaiting approval (24 Dec 2026)
+- P1 approved and committed to the separate course-selector branch; main remains untouched.
+- Search complete HL bank: SL Q2 matches HL TZ1 P2 Q1; SL Q4 matches HL TZ1 P2 Q2 (SL markscheme route only); SL Q3 partly matches HL TZ1 P2 Q3 (tree and binomial parts reused, three SL normal distribution parts authored). Q1 and Q5 are new paired questions.
+- All five pairs total 80 marks per version. Part structures, all markscheme routes, source metadata, SL tags, context titles, figure refs, numerical checks (including original HL solvers), and KaTeX passed. Official Q4(e) printed cosine typo corrected with explicit editorial note; answer unchanged. P2 contains no photographic-style asset.
+- All nine image pairs independently blind-reviewed twice; all B scores now >=8.5/10 (six 9s, three 8.5s). Revised B pyramid and clock pair after first blind round, corrected clipped A tray crop. Reused HL figure generator audits passed, plus all new/revised B drawings. Full decoded log in review/p2/figure-reviews.md.
+- Staged exclusively in p2-draft/ pending user approval. Contact sheet is outputs/MAI_SL_2026_TZ1_P2_Figure_Contact_Sheet.pdf. Integrate with P1 approved bank, run encrypted browser/print checks and commit to feature branch only AFTER approval.
+
+## Approved reuse-first diagram policy (24 Dec 2026)
+- Reuse previously approved matching diagrams unchanged by default, along with the matching Version A/B question material. Maintain shared provenance across courses.
+- Subject genuinely new diagrams and images to the full collision audit, mathematical verification, randomized independent blind review, revision and contact-sheet approval process.
+- If a review or mathematical check identifies a defect in an existing approved shared diagram, record the defect and any proposed revision and seek explicit user approval before replacing the asset in either course. Do not silently fork an approved shared asset. Where a course-specific change is mathematically necessary, flag the difference and request approval.
+- Once approved, apply a shared diagram correction consistently to every matching course, preserving source and review history. For SL 2026 TZ1 P2 Q4 / HL 2026 TZ1 P2 Q2, Ben approved the revised clock drawings on 24 Dec 2026; apply the same two approved drawings to both the SL and HL versions on this branch. Main remains untouched.
+
+## Approval — 24 Dec 2026
+Ben approved P2 and the revised shared clock figures, and authorized pushing P2 to the existing development branch only. TZ2 P1/P2 are next.

@@ -9,7 +9,7 @@ The existing shared exam engine, past-papers/index.html, provides a course selec
 - English source: Mathematics_applications_and_interpretation_paper_1_TZ1_SL.pdf and matching _markscheme.pdf.
 - All marks, alternate routes, numerical checks, KaTeX and image counts/locations checked. Actual blind review: B 9.0, 8.5, 8.5, 8.5; all preferred over A. AI-generated original photographic jar approved.
 - Browser clickthrough pending: local server binding and headless launch restricted in authoring environment. Review locally before merge.
-- May 2026 TZ1 Paper 2: next; source English-only Paper 2 and markscheme; 5 questions, 80 marks. Then TZ2 P1/P2, TZ3 P1/P2, prior years in reverse chronological order.
+- May 2026 TZ1 Paper 2: both versions approved; five questions, 80 marks each; 18 questions across both papers per version. Two full HL matches, one partial HL match, two newly authored pairs. Nine independent figure pairs reviewed twice; final B scores six 9.0, three 8.5. Shared HL/SL clock diagrams updated consistently. Next: TZ2 P1/P2, TZ3 P1/P2, prior years in reverse chronological order.
 
 ## Workflow
 Read the existing repo tools before authoring. Follow PAIRED-AUTHORING-WORKFLOW.md and MAI-SL-FIGURE-REVIEWS.md. Search existing HL A/B bank first and reuse exact shared material. Author remaining pairs together, verify and audit, conduct independent randomized blind reviews (record actual scores), obtain approval of a contact sheet. Original AI-generated contextual imagery can be used when blind-reviewed and approved; maintain provenance. Do not commit raw PDFs, unencrypted official question data or passwords. No main merge until separately approved.
