@@ -35,3 +35,6 @@ Read existing repo README, HANDOFF, VERSION-B, markscheme tally, build_b solver 
 
 ## Approved workflow rule (Ben, 24 Dec 2026)
 For new Version B contextual photos, use original AI-generated photographic-quality images when appropriate. Record generation provenance and original asset; require the genuine randomized blind review to pass the existing visual-quality gate. Use appropriately licensed stock imagery only when needed. Mathematical diagrams remain deterministic, data-driven and auditable. Ben approved the revised May 2026 TZ1 MAI SL P1 contact sheet and exam on 24 Dec 2026; no main merge is authorized.
+
+## Question titles (24 Dec 2026)
+Use short context-based question titles for both versions: people, places, objects or scenario details when available. For abstract questions, describe the object or given information rather than identifying the requested technique, calculation or conclusion. Never reveal the solution method in the student-facing title. Check the title against the final question text (including reused HL content) and synchronize the session data and manifest index. Example: "Otto’s food truck", not "Closest point on a road to a factory". Review all question titles during each paper's paired A/B quality gate.
