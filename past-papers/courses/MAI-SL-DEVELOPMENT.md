@@ -1,30 +1,15 @@
 # IB Mathematics multi-course development
 
 ## Branch and scope
+The existing shared exam engine, past-papers/index.html, provides a course selector. Legacy MAI HL URLs and shared-set links retain their existing course. MAI SL uses course-specific assets under courses/mai-sl/; MAI HL assets stay at their original paths. MAA SL and HL are planned. Existing separate encrypted A/B bank format, themes and course-specific storage remain. SL uses only SL syllabus codes and Papers 1 and 2.
 
-The course selector lives in the existing shared exam engine, `past-papers/index.html`. With no legacy hash or shared-set parameters, the landing page shows four course choices. Legacy MAI HL URLs with their existing hashes and share parameters still use the HL bank. MAI SL is a development preview; MAA HL and MAA SL remain planned.
+## Status: 24 December 2026
+- May 2026 TZ1 MAI SL Paper 1: both versions, 13 questions and 80 marks each, approved by Ben.
+- Reused five matching pairs from May 2026 TZ1 MAI HL, verified SL question numbers/marks and removed the HL-only vector route from Q13.
+- English source: Mathematics_applications_and_interpretation_paper_1_TZ1_SL.pdf and matching _markscheme.pdf.
+- All marks, alternate routes, numerical checks, KaTeX and image counts/locations checked. Actual blind review: B 9.0, 8.5, 8.5, 8.5; all preferred over A. AI-generated original photographic jar approved.
+- Browser clickthrough pending: local server binding and headless launch restricted in authoring environment. Review locally before merge.
+- May 2026 TZ1 Paper 2: next; source English-only Paper 2 and markscheme; 5 questions, 80 marks. Then TZ2 P1/P2, TZ3 P1/P2, prior years in reverse chronological order.
 
-Course-specific assets are isolated below `past-papers/courses/mai-sl/`. The HL assets remain unchanged at their original paths. Both bank versions use the prior encrypted bank format; the same password selection behavior is retained, and themes are shared. Saved sets, learned topics and topic selections use course-specific storage. SL shows only SL codes and Papers 1 and 2. Shared URLs carry the selected course.
-
-## May 2026 TZ1 source intake (English only)
-
-| Paper | Official question file | Official markscheme | Questions | Marks |
-|---|---|---|---:|---:|
-| P1 | Mathematics_applications_and_interpretation_paper_1_TZ1_SL.pdf | Mathematics_applications_and_interpretation_paper_1_TZ1_SL_markscheme.pdf | 13 | 80 |
-| P2 | Mathematics_applications_and_interpretation_paper_2_TZ1_SL.pdf | Mathematics_applications_and_interpretation_paper_2_TZ1_SL_markscheme.pdf | 5 | 80 |
-
-Confirmed files from the school's supplied 2026 May Past Papers collection. Exclude suffixes for non-English files. Do not commit raw source PDFs or passwords; use the existing encrypted bank format.
-
-## Current status
-
-- Shared course-selector and routing foundation implemented.
-- Pilot: TZ1 Paper 1 Q1 transcribed into Version A; separate independently calculated Version B question in the same schema. Both have marks, SL 3.1 tagging and M/A marking steps.
-- P1 Q2–Q13 and P2 Q1–Q5 are not yet authored; the UI explicitly marks the SL bank as incomplete.
-- Validate the full P1 and P2 before removing the preview notice.
-- Next: May 2026 TZ2, then TZ3, then prior years in reverse chronology.
-
-## Quality gate
-
-Apply the existing HL bank-tools process: verbatim English official transcription, exact marks/part labels and markscheme alternatives, course-correct syllabus tags, checks against source pages, independent calculations, KaTeX validation, figure crop review for A and freshly drawn, independently reviewed figures for B, contact sheets, and full browser clickthrough. Do not publish a full paper until all questions and marks reconcile. Target the same diagram quality and review standard as the earlier MAI HL batches.
-
-During this pilot, Q1 A/B numerical values and mark totals were independently checked, and all math fragments passed strict KaTeX parsing. Browser regression testing is still required. No change to main or live deployment.
+## Workflow
+Read the existing repo tools before authoring. Follow PAIRED-AUTHORING-WORKFLOW.md and MAI-SL-FIGURE-REVIEWS.md. Search existing HL A/B bank first and reuse exact shared material. Author remaining pairs together, verify and audit, conduct independent randomized blind reviews (record actual scores), obtain approval of a contact sheet. Original AI-generated contextual imagery can be used when blind-reviewed and approved; maintain provenance. Do not commit raw PDFs, unencrypted official question data or passwords. No main merge until separately approved.
