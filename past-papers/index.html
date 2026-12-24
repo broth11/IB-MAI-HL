@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IB MAI HL Past Papers</title>
+<title>IB Mathematics Past Papers</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lexend:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -350,14 +350,45 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   .print-info-topic strong{flex:0 0 50pt}
   .print-info-topic span{flex:1 1 150pt}
 }
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}.course-tile{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:155px}.course-tile:not([aria-disabled=true]):hover{border-color:var(--accent)}.course-tile h2{font-size:27px;margin:0 0 4px;letter-spacing:-.025em}.course-tile p{margin:8px 0 0}.course-tile[aria-disabled=true]{opacity:.58}.course-status{font-size:13px;font-weight:600;color:var(--accent)}.course-grid .course-tile:nth-child(n+3){border-style:dashed}html[data-course=mai-sl] .strand-cols{grid-template-columns:1fr}#courseSwitch{font-size:13px}@media(max-width:600px){.course-grid{grid-template-columns:1fr}.course-tile{min-height:0;padding:18px}#home .bar .brand{font-size:14px}#bankInfo{display:none}#courseSwitch{font-size:12px}}
 </style>
 </head>
 <body>
+<script>
+const COURSE_CONFIGS = {
+  'mai-hl': { label:'IB MAI HL', title:'IB MAI HL Past Papers', prefix:'', storage:'mai-pp:', papers:[1,2,3], levels:['SL','HL'] },
+  'mai-sl': { label:'IB MAI SL', title:'IB MAI SL Past Papers', prefix:'courses/mai-sl/', storage:'mai-sl-pp:', papers:[1,2], levels:['SL'] }
+};
+const courseParams = new URLSearchParams(location.search);
+const requestedCourse = courseParams.get('course');
+const knownCourse = Object.prototype.hasOwnProperty.call(COURSE_CONFIGS, requestedCourse);
+const COURSE_SELECT = !knownCourse && ((!location.hash && !['s','set','off','t'].some(k=>courseParams.has(k))) || !!requestedCourse);
+const COURSE_ID = knownCourse ? requestedCourse : 'mai-hl';
+const COURSE = COURSE_CONFIGS[COURSE_ID];
+const coursePath = () => location.pathname + (COURSE_ID === 'mai-hl' && !requestedCourse ? '' : '?course=' + COURSE_ID);
+const courseUrl = () => new URL(coursePath(), location.origin);
+const courseHash = h => coursePath() + '#' + h;
+document.documentElement.dataset.course = COURSE_ID;
+document.title = COURSE_SELECT ? 'IB Mathematics Past Papers' : COURSE.title;
+</script>
+<section id="courseSelect" class="view" aria-label="Choose your IB mathematics course" hidden>
+  <div class="bar"><span class="brand">IB Mathematics</span></div>
+  <main class="pane"><div class="wrap narrow">
+    <div class="hero"><h1>Choose your course</h1><p class="muted">Past papers and syllabus-based practice.</p></div>
+    <div class="course-grid">
+      <a class="course-tile" href="?course=mai-hl#home"><h2>MAI HL</h2><strong>Applications &amp; Interpretation</strong><p class="muted">Higher Level</p></a>
+      <a class="course-tile" href="?course=mai-sl#home"><h2>MAI SL</h2><strong>Applications &amp; Interpretation</strong><p class="muted">Standard Level</p><p class="course-status">May 2026 TZ1 · in development</p></a>
+      <div class="course-tile" aria-disabled="true"><h2>MAA HL</h2><strong>Analysis &amp; Approaches</strong><p class="muted">Higher Level · planned</p></div>
+      <div class="course-tile" aria-disabled="true"><h2>MAA SL</h2><strong>Analysis &amp; Approaches</strong><p class="muted">Standard Level · planned</p></div>
+    </div>
+  </div></main>
+</section>
 
 <!-- ======================= HOME ======================= -->
 <section id="home" class="view" aria-label="Past papers">
   <div class="bar">
-    <span class="brand">IB MAI HL Past Papers</span>
+    <a class="backlink" id="courseSwitch" href="index.html">← Courses</a>
+    <span class="brand" id="courseBrand">IB MAI HL Past Papers</span>
     <span class="muted" id="bankInfo" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
     <span class="spacer"></span>
     <button class="themeBtn" aria-haspopup="true" aria-expanded="false">Theme</button>
@@ -367,6 +398,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
       <div class="hero">
         <h1>What do you want to practice?</h1>
       </div>
+      <p id="coursePilot" class="muted" hidden>Development preview: May 2026 TZ1 is being transcribed. This is not yet a complete paper.</p>
       <div class="cards2">
         <a class="bigcard" href="#papers">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 22h14M18 29h14M18 36h9"/></svg>
@@ -393,7 +425,7 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   </div>
   <main class="pane">
     <div class="wrap">
-      <div class="hero"><h1>Choose a paper</h1></div>
+      <div class="hero"><h1>Choose a paper</h1><p id="coursePilotPapers" class="muted" hidden>Development preview: only verified pilot questions are shown. This is not yet a complete paper.</p></div>
       <div class="papers-layout">
         <div><div id="paperGrid"></div><section id="paperPick" class="pick" aria-live="polite" hidden></section></div>
         <aside class="lpane" aria-labelledby="learnTitle">
@@ -515,7 +547,14 @@ dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radi
   <button class="primary" id="gateGo">Open</button>
 </form></dialog>
 <script>
+document.getElementById("home").hidden = COURSE_SELECT;
+document.getElementById("courseSelect").hidden = !COURSE_SELECT;
+document.getElementById("courseBrand").textContent = COURSE.title;
+document.getElementById("gateTitle").textContent = COURSE.title;
+for (const id of ["coursePilot","coursePilotPapers"]) document.getElementById(id).hidden = COURSE_ID !== "mai-sl";
+if (COURSE_SELECT) { try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("mai-pp:theme")) || "exam"; } catch {} }
 const vault = (() => {
+  if (COURSE_SELECT) return null;
   const cache = new Map();
   const casing = v => { const l = v.toLowerCase(); return v === l || v === v.toUpperCase() || v === l.charAt(0).toUpperCase() + l.slice(1); };
   let key, open, base = '';  // base is 'b/' when the password opens Version B
@@ -526,7 +565,7 @@ const vault = (() => {
       base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
   }
   async function bytes(path) {
-    const r = await fetch(base + path + '.enc', path.endsWith('.json') ? {cache: 'no-cache'} : {});  // data revalidates, so a new publish shows at once
+    const r = await fetch(COURSE.prefix + base + path + '.enc', path.endsWith('.json') ? {cache: 'no-cache'} : {});  // data revalidates, so a new publish shows at once
     if (!r.ok) throw new Error(path + ' ' + r.status);
     const b = new Uint8Array(await r.arrayBuffer());
     return crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
@@ -558,7 +597,7 @@ const vault = (() => {
     for (const b of ['', 'b/']) {
       base = b;
       try { await bytes('data/manifest.json'); found = true; break; }
-      catch (e) { if (e.name !== 'OperationError') throw e; }
+      catch (e) { if (e.name !== 'OperationError' && !/ 404$/.test(e.message)) throw e; }
     }
     if (!found) { base = ''; return false; }
     try { sessionStorage.setItem('mai-pp:pw', value); } catch (e) {}
@@ -597,12 +636,12 @@ const vault = (() => {
 <script src="auto-render.js"></script>
 <script src="qr.js"></script>
 <script>
-{
+if (!COURSE_SELECT) {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
-  get(k, f) { try { const v = JSON.parse(localStorage.getItem('mai-pp:' + k)); return v ?? f; } catch (e) { return f; } },
-  set(k, v) { try { localStorage.setItem('mai-pp:' + k, JSON.stringify(v)); } catch (e) {} }
+  get(k, f) { try { const v = JSON.parse(localStorage.getItem((k === 'theme' ? 'mai-pp:' : COURSE.storage) + k)); return v ?? f; } catch (e) { return f; } },
+  set(k, v) { try { localStorage.setItem((k === 'theme' ? 'mai-pp:' : COURSE.storage) + k, JSON.stringify(v)); } catch (e) {} }
 };
 const THEMES = {exam:['Exam Paper','#eef0f3','#1d4f91'],night:['Night Study','#0e1115','#f2b84b'],mint:['Mint','#eaf4ef','#0b7350'],blueprint:['Blueprint','#0c2640','#7fd1ff'],sunrise:['Sunrise','#fff4e8','#b83d0b']};
 const TOPICS = {1:'Number and algebra',2:'Functions',3:'Geometry and trigonometry',4:'Statistics and probability',5:'Calculus'};
@@ -671,7 +710,7 @@ const ALLCODES = {
   'SL 5.1':'Limits and rates of change','SL 5.2':'Increasing and decreasing functions','SL 5.3':'Differentiating polynomials','SL 5.4':'Tangents and normals','SL 5.5':'Introduction to integration','SL 5.6':'Stationary points','SL 5.7':'Optimisation','SL 5.8':'Trapezoidal rule',
   'AHL 5.9':'Further differentiation','AHL 5.10':'Second derivatives','AHL 5.11':'Further integration','AHL 5.12':'Areas and volumes of revolution','AHL 5.13':'Kinematics','AHL 5.14':'Differential equations','AHL 5.15':'Slope fields','AHL 5.16':"Euler's method",'AHL 5.17':'Phase portraits','AHL 5.18':'Second-order differential equations'
 };
-const allCodes = () => Object.keys(Object.assign({}, ALLCODES, S.SY)).filter(c => /^(SL|AHL) \d+\.\d+$/.test(c)).sort((a, b) => num(a) - num(b));
+const allCodes = () => Object.keys(Object.assign({}, ALLCODES, S.SY)).filter(c => /^(SL|AHL) \d+\.\d+$/.test(c) && COURSE.levels.includes(c.startsWith('AHL') ? 'HL' : 'SL')).sort((a, b) => num(a) - num(b));
 const desc = c => S.SY[c] || ALLCODES[c] || '';
 const level = c => c.startsWith('AHL') ? 'HL' : 'SL';
 const sessKey = s => { const [m, y] = String(s).split(' '); return (+y || 0) * 12 + (/^N/.test(m) ? 11 : 5); };
@@ -716,8 +755,8 @@ function renderPapers() {
   /* a session with no time zones (November) sits under the first column */
   const zoneAt = (s, z, i) => timed.length && S.Q.every(q => q.session !== s || !q.zone) ? (i ? null : '') : z;
   const zname = z => z || 'One paper set';
-  const head = `<tr><th scope="col"><span class="sr">Session</span></th>${zones.map(z => `<th scope="colgroup" colspan="3" class="zh">${esc(zname(z))}</th>`).join('')}</tr>`;
-  const rows = ss.map(s => `<tr><th scope="row">${esc(s)}</th>${zones.map((col, i) => { const z = zoneAt(s, col, i); return [1, 2, 3].map((p, j) => `<td${j === 0 ? ' class="gs"' : ''}>${z !== null && paperQs(s, z, p).length
+  const head = `<tr><th scope="col"><span class="sr">Session</span></th>${zones.map(z => `<th scope="colgroup" colspan="${COURSE.papers.length}" class="zh">${esc(zname(z))}</th>`).join('')}</tr>`;
+  const rows = ss.map(s => `<tr><th scope="row">${esc(s)}</th>${zones.map((col, i) => { const z = zoneAt(s, col, i); return COURSE.papers.map((p, j) => `<td${j === 0 ? ' class="gs"' : ''}>${z !== null && paperQs(s, z, p).length
     ? ((n, tot) => `<button class="ptile" data-s="${esc(s)}" data-z="${esc(z)}" data-p="${p}" aria-pressed="${!!S.pick && S.pick.s === s && S.pick.z === z && S.pick.p == p}" ${n ? '' : 'disabled title="Every question uses a topic you haven\'t learned"'} aria-label="${esc(s + (z ? ' ' + z : ''))} Paper ${p}, ${n ? `${n} of ${tot} questions` : 'no questions on topics you have learned'}">P${p}<small>${n}/${tot}</small></button>`)(fullPaperQs(s, z, p).length, paperQs(s, z, p).length) : ''}</td>`).join(''); }).join('')}</tr>`).join('');
   $('paperGrid').innerHTML = `<div class="ptable-wrap"><table class="ptable"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
   renderLearn(); renderPick();
@@ -801,7 +840,7 @@ function renderMap(focusVal) {
       return `<div class="col"><button class="col-h" data-col="${t}|${lv}" ${le.length ? '' : 'disabled'}><b>${lv}</b><span>${lt} of ${le.length} ticked. Click to ${tickWord(lt, le.length)} all ${lv}</span></button>
         ${list.map(c => { const ok = usable(c); return `<label class="ctile${ok ? '' : ' off'}"><input type="checkbox" value="${esc(c)}" ${ok && M.codes.has(c) ? 'checked' : ''} ${ok ? '' : 'disabled'}><span><span class="cd">${esc(c)}</span><span class="nm">${esc(desc(c))}</span>${ok ? '' : '<span class="ne">Not yet examined</span>'}</span></label>`; }).join('')}</div>`;
     };
-    return `<section class="strand" aria-label="${esc(name)}"><button class="strand-h" data-strand="${t}" ${en.length ? '' : 'disabled'}><b>${esc(name)}</b><span>${tk} of ${en.length} ticked. Click to ${tickWord(tk, en.length)} the whole strand</span></button><div class="strand-cols">${col('SL')}${col('HL')}</div></section>`;
+    return `<section class="strand" aria-label="${esc(name)}"><button class="strand-h" data-strand="${t}" ${en.length ? '' : 'disabled'}><b>${esc(name)}</b><span>${tk} of ${en.length} ticked. Click to ${tickWord(tk, en.length)} the whole strand</span></button><div class="strand-cols">${COURSE.levels.map(col).join('')}</div></section>`;
   }).join('');
   renderMapSum();
   if (focusVal) { const el = $('strands').querySelector(`input[value="${CSS.escape(focusVal)}"]`) || $('strands').querySelector(`[data-strand="${CSS.escape(focusVal)}"],[data-col="${CSS.escape(focusVal)}"]`); if (el) el.focus(); }
@@ -862,7 +901,7 @@ function unpackIds(text) {
   });
 }
 function setLink() {
-  const u = new URL(location.origin + location.pathname);
+  const u = courseUrl();
   const packed = packIds(S.set.ids);
   if (packed) u.searchParams.set('s', packed); else u.searchParams.set('set', S.set.ids.join(','));
   if (S.set.idx) u.searchParams.set('q', String(S.set.idx + 1));
@@ -876,9 +915,10 @@ function setLink() {
 const codeKey = c => c.replace(' ', '');
 const parseCodes = text => { const ok = new Set(allCodes()); return text.split(',').map(k => /^(SL|AHL)(\d+\.\d+)$/.exec(k.trim())).filter(Boolean).map(m => m[1] + ' ' + m[2]).filter(c => ok.has(c)); };
 function settingsLink(kind) {
-  const base = location.origin + location.pathname, byNum = (a, b) => num(a) - num(b);
-  if (kind === 'papers') return `${base}?off=${allCodes().filter(c => L.off.has(c)).sort(byNum).map(codeKey).join(',')}#papers`;
-  return `${base}?t=${[...ticked()].sort(byNum).map(codeKey).join(',')}&partial=${M.partial ? 1 : 0}#topics`;
+  const u = courseUrl(), byNum = (a,b) => num(a)-num(b);
+  if (kind === 'papers') { u.searchParams.set('off', allCodes().filter(c=>L.off.has(c)).sort(byNum).map(codeKey).join(',')); u.hash = 'papers'; }
+  else { u.searchParams.set('t',[...ticked()].sort(byNum).map(codeKey).join(',')); u.searchParams.set('partial', M.partial ? '1' : '0'); u.hash = 'topics'; }
+  return u.toString();
 }
 function copySettings(kind) {
   const url = settingsLink(kind), what = kind === 'papers' ? 'Full paper settings link' : 'Topic settings link';
@@ -1320,18 +1360,18 @@ vault.unlocked.then(() => vault.json('data/manifest.json')).then(d => {
       if (from === 'papers' || from === 'topics') S.set.from = from;
       if (from === 'topics' && qs.has('tc')) { S.set.topicCodes = parseCodes(qs.get('tc')); S.set.topicPartial = qs.get('tp') !== '0'; }
       store.set('set', S.set);
-      history.replaceState(null, '', location.pathname + '#practise');
+      history.replaceState(null, '', courseHash('practise'));
     }
   }
   let loaded = '';
-  if (qs.has('off')) { L.off = new Set(parseCodes(qs.get('off'))); saveL(); history.replaceState(null, '', location.pathname + '#papers'); loaded = 'Full paper settings loaded from the link.'; }
-  else if (qs.has('t')) { M.codes = new Set(parseCodes(qs.get('t'))); M.partial = qs.get('partial') !== '0'; saveTopics(); store.set('partial', M.partial); history.replaceState(null, '', location.pathname + '#topics'); loaded = 'Topic settings loaded from the link.'; }
+  if (qs.has('off')) { L.off = new Set(parseCodes(qs.get('off'))); saveL(); history.replaceState(null, '', courseHash('papers')); loaded = 'Full paper settings loaded from the link.'; }
+  else if (qs.has('t')) { M.codes = new Set(parseCodes(qs.get('t'))); M.partial = qs.get('partial') !== '0'; saveTopics(); store.set('partial', M.partial); history.replaceState(null, '', courseHash('topics')); loaded = 'Topic settings loaded from the link.'; }
   if (S.set) {
     if (S.set.split === undefined) S.set.split = null;
     const keep = S.set.ids.map(id => S.byId.has(id));
     if (S.set.split != null) S.set.split = keep.slice(0, S.set.split).filter(Boolean).length;
     S.set.ids = S.set.ids.filter((id, i) => keep[i]);
-    if (location.hash === '#find') history.replaceState(null, '', location.pathname + location.search + '#home');
+    if (location.hash === '#find') history.replaceState(null, '', courseHash('home'));
   }
   applyTheme(S.theme);
   route();
